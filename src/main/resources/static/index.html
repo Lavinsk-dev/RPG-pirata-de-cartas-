@@ -374,6 +374,35 @@
       border-color: rgba(255, 228, 143, 0.42);
     }
 
+    /* Deixa o centro da arte em vitral livre e posiciona os inimigos nas laterais */
+    #mesa-batalha.com-playmat .palco-inimigos-vivos {
+      justify-content: space-between;
+      padding: 12px 24px 10px;
+    }
+
+    #mesa-batalha.com-playmat .palco-inimigos-vivos:has(.inimigo-palco-actor:only-of-type) {
+      justify-content: flex-end;
+      padding-right: 28px;
+    }
+
+    /* MODO INSPECIONAR VITRAL (OCULTA OS PAINÉIS PARA VER A ARTE LIMPA) */
+    #mesa-batalha.inspecionar-vitral .playmat-personagem::after {
+      opacity: 0.12;
+      transition: opacity 0.35s ease;
+    }
+
+    #mesa-batalha.inspecionar-vitral .coluna-comandantes,
+    #mesa-batalha.inspecionar-vitral .campo-central,
+    #mesa-batalha.inspecionar-vitral .zona-mao-jogador,
+    #mesa-batalha.inspecionar-vitral .placar-poder,
+    #mesa-batalha.inspecionar-vitral .medalhao-turno,
+    #mesa-batalha.inspecionar-vitral .barra-iniciativa {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cenografia-svg-fundo {
     .cenografia-svg-fundo {
       position: absolute;
       inset: 0;
@@ -1084,6 +1113,7 @@
         <div class="barra-iniciativa" id="barra-iniciativa"></div>
 
         <div style="display:flex; gap:5px;">
+          <button class="btn-pirata" id="btn-ver-vitral" style="display:none;" onclick="alternarInspecionarVitral()" title="Ver arte do vitral completa">👁️ Vitral</button>
           <button class="btn-pirata" id="btn-improviso-batalha" onclick="abrirModalSolicitarImproviso()">🎭 Improviso (1/1)</button>
           <button class="btn-pirata" onclick="toggleGaveta('gaveta-logs')">📜</button>
           <button class="btn-pirata" id="btn-painel-mestre" style="display:none; background:#7f1d1d; border-color:#f87171;" onclick="toggleGaveta('gaveta-mestre')">👑 Mestre</button>
@@ -1277,6 +1307,8 @@
     /* TAPETES DE BATALHA (PLAYMATS) POR PERSONAGEM */
     const PLAYMATS_PERSONAGENS = {
       lua: "/imagens/lua-vitral.jpg"
+      kyan: "/imagens/kyan-vitral.jpg",
+      zafira: "/imagens/zafira-vitral.jpg"
     };
 
     // Pré-carrega o tapete da Lua uma única vez para evitar engasgos na troca de turno
@@ -1300,9 +1332,25 @@
     let assinaturaEntidadesMestre = "";
     let ultimoPlaymatTurnoId = null;
 
+  let inspecionandoVitral = false;
+
+    function alternarInspecionarVitral() {
+      MotorAudioPirata.somCliqueBotao();
+      inspecionandoVitral = !inspecionandoVitral;
+      const mesaEl = document.getElementById("mesa-batalha");
+      const btn = document.getElementById("btn-ver-vitral");
+
+      mesaEl.classList.toggle("inspecionar-vitral", inspecionandoVitral);
+      if (btn) {
+        btn.textContent = inspecionandoVitral ? "⚔️ Voltar Mesa" : "👁️ Vitral";
+        btn.style.borderColor = inspecionandoVitral ? "#4ade80" : "";
+      }
+    }
+
     function atualizarPlaymatTurno() {
       const mesaEl = document.getElementById("mesa-batalha");
       const playmatEl = document.getElementById("playmat-personagem");
+      const btnVitral = document.getElementById("btn-ver-vitral");
       if (!mesaEl || !playmatEl || !estadoAtual) return;
 
       const emCombate = estadoAtual.faseJogo === "COMBATE";
@@ -1312,14 +1360,24 @@
       if (turnoId === ultimoPlaymatTurnoId) return;
       ultimoPlaymatTurnoId = turnoId;
 
+      // Reseta o modo de inspeção ao trocar de turno
+      inspecionandoVitral = false;
+      mesaEl.classList.remove("inspecionar-vitral");
+
       const imagemPlaymat = PLAYMATS_PERSONAGENS[turnoId];
       if (imagemPlaymat) {
         playmatEl.style.backgroundImage = `url('${imagemPlaymat}')`;
         playmatEl.classList.add("ativo");
         mesaEl.classList.add("com-playmat");
+        if (btnVitral) {
+          btnVitral.style.display = "inline-block";
+          btnVitral.textContent = "👁️ Vitral";
+          btnVitral.style.borderColor = "";
+        }
       } else {
         playmatEl.classList.remove("ativo");
         mesaEl.classList.remove("com-playmat");
+        if (btnVitral) btnVitral.style.display = "none";
       }
     }
 
