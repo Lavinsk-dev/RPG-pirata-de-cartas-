@@ -343,6 +343,20 @@
       background-repeat: no-repeat;
       background-position: center 44%;
       background-size: min(94vh, 94vw) auto;
+      overflow: hidden;
+    }
+
+    /* Preenche as faixas laterais escuras com extensão atmosférica do próprio vitral */
+    .playmat-personagem::before {
+      content: "";
+      position: absolute;
+      inset: -24px;
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
+      filter: blur(18px) brightness(0.34) saturate(1.25);
+      transform: scale(1.08);
+      z-index: -1;
     }
 
     .playmat-personagem::after {
@@ -350,8 +364,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.14) 0%, rgba(12, 7, 5, 0.46) 54%, rgba(8, 5, 3, 0.95) 86%),
-        linear-gradient(180deg, rgba(10, 6, 4, 0.62) 0%, rgba(10, 6, 4, 0.12) 34%, rgba(10, 6, 4, 0.22) 72%, rgba(8, 5, 3, 0.88) 100%);
+        radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.08) 0%, rgba(12, 7, 5, 0.34) 55%, rgba(8, 5, 3, 0.78) 92%),
+        linear-gradient(180deg, rgba(10, 6, 4, 0.52) 0%, rgba(10, 6, 4, 0.08) 34%, rgba(10, 6, 4, 0.16) 72%, rgba(8, 5, 3, 0.82) 100%);
       pointer-events: none;
       transition: opacity 0.35s ease;
     }
@@ -360,13 +374,100 @@
       opacity: 1;
     }
 
+    /* CAMADA DE RELÍQUIAS & ORNAMENTOS DE MESA (PREENCHE OS VAZIOS) */
+    .ornamentos-mesa-camada {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .reliquia-lateral {
+      position: absolute;
+      top: 50%;
+      width: 210px;
+      height: 360px;
+      transform: translateY(-50%);
+      opacity: 0.45;
+      transition: opacity 0.4s ease;
+    }
+
+    .reliquia-lateral.esq { left: 14px; }
+    .reliquia-lateral.dir { right: 14px; }
+
+    /* Moldura interna de pergaminho/madeira entalhada nas bordas da mesa */
+    .moldura-canto-mesa {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      opacity: 0.48;
+    }
+    .moldura-canto-mesa.be { bottom: 10px; left: 10px; }
+    .moldura-canto-mesa.bd { bottom: 10px; right: 10px; transform: scaleX(-1); }
+
+    /* Ornamento central da coluna esquerda (entre inimigo e herói) */
+    .ornamento-coluna-esq {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14), rgba(14, 9, 5, 0.58));
+      border: 1px dashed rgba(212, 175, 55, 0.38);
+      opacity: 0.9;
+    }
+
+    /* Ornamentos verticais da coluna direita (acima e abaixo do botão Passar Turno) */
+    .elo-corrente-direita {
+      width: 2px;
+      flex: 1;
+      max-height: 54px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.05), rgba(255, 228, 143, 0.55), rgba(212, 175, 55, 0.05));
+      position: relative;
+    }
+
+    .elo-corrente-direita::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--ouro);
+      font-size: 0.75rem;
+    }
+
+    /* Slots rúnicos decorativos nas fileiras centrais vazias */
+    .slots-vazios-decorativos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .slot-runico-fantasma {
+      width: 96px;
+      height: 52px;
+      border-radius: 8px;
+      border: 1px dashed rgba(212, 175, 55, 0.28);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.07), transparent 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 228, 143, 0.32);
+      font-size: 0.9rem;
+    }
+
     /* Deixa os painéis do tabuleiro translúcidos quando o tapete vitral está ativo */
     #mesa-batalha.com-playmat .cenografia-svg-fundo {
-      opacity: 0.05;
+      opacity: 0.08;
     }
 
     #mesa-batalha.com-playmat .palco-inimigos-vivos {
-      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.30) 76%);
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.24) 76%);
       border-color: rgba(255, 228, 143, 0.48);
       justify-content: space-between;
       padding: 12px 24px 10px;
@@ -379,7 +480,7 @@
     }
 
     #mesa-batalha.com-playmat .fileira-tabuleiro {
-      background: rgba(14, 9, 6, 0.30);
+      background: rgba(14, 9, 6, 0.26);
       border-color: rgba(255, 228, 143, 0.42);
     }
 
@@ -388,6 +489,7 @@
       opacity: 0.12;
     }
 
+    #mesa-batalha.inspecionar-vitral .ornamentos-mesa-camada,
     #mesa-batalha.inspecionar-vitral .coluna-comandantes,
     #mesa-batalha.inspecionar-vitral .campo-central,
     #mesa-batalha.inspecionar-vitral .zona-mao-jogador,
@@ -884,6 +986,9 @@
 
     /* ==================== RESPONSIVO CELULAR ==================== */
     @media (max-width: 850px) {
+      .reliquia-lateral, .ornamento-coluna-esq, .elo-corrente-direita, .moldura-canto-mesa {
+        display: none;
+      }
       .tabuleiro-arena {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto auto 1fr 222px;
@@ -1083,6 +1188,7 @@
   <div id="mesa-batalha" class="tema-porto">
     <!-- TAPETE DE BATALHA (PLAYMAT VITRAL DO PERSONAGEM ATIVO) -->
     <div id="playmat-personagem" class="playmat-personagem"></div>
+    <div id="ornamentos-mesa-camada" class="ornamentos-mesa-camada"></div>
 
     <svg class="cenografia-svg-fundo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <circle cx="600" cy="175" r="95" fill="#d4af37" fill-opacity="0.22" stroke="#ffe48f" stroke-width="1.5"/>
@@ -1123,6 +1229,10 @@
 
       <aside class="coluna-comandantes">
         <div id="card-comandante-inimigo"></div>
+        <div class="ornamento-coluna-esq" id="emblema-coluna-esq">
+          <span style="font-size:1.35rem; filter:drop-shadow(0 2px 4px #000);">🧭</span>
+          <span style="font-family:'Cinzel',serif; font-size:0.64rem; color:var(--ouro-brilho); letter-spacing:0.12em;">MARÉ DE BATALHA</span>
+        </div>
         <div id="card-comandante-heroi"></div>
       </aside>
 
@@ -1138,10 +1248,14 @@
           <div style="font-family:'Cinzel',serif; font-size:0.88rem; font-weight:700; color:var(--ouro-brilho); margin-top:2px;" id="nome-turno-lateral">Lua</div>
         </div>
 
+        <div class="elo-corrente-direita"></div>
+
         <button class="medalhao-turno" onclick="encerrarTurno()">
           <span style="font-size:1.65rem;">☸️</span>
           <span>PASSAR<br>TURNO</span>
         </button>
+
+        <div class="elo-corrente-direita"></div>
 
         <div class="placar-poder">
           <div style="font-family:'Cinzel',serif; font-size:0.68rem; color:var(--pergaminho-escuro);" id="badge-cenario-lateral">Porto Pirata</div>
@@ -1302,7 +1416,7 @@
   <div id="camada-vfx-texto"></div>
 
   <script>
-    const CHAVE_SAVE = "cronicas_sete_mares_save_v12";
+    const CHAVE_SAVE = "cronicas_sete_mares_save_v13";
     const CHAVE_SOM = "cronicas_sete_mares_som_ativo";
 
     /* TAPETES DE BATALHA (PLAYMATS) POR PERSONAGEM */
@@ -1310,6 +1424,46 @@
       lua: "/imagens/lua-vitral.jpg",
       kyan: "/imagens/kyan-vitral.jpg",
       zafira: "/imagens/zafira-vitral.jpg"
+    };
+
+    const RELIQUIAS_PERSONAGENS = {
+      lua: {
+        esq: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="95" r="56" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <circle cx="90" cy="95" r="42" stroke="#f43f5e" stroke-width="1.5"/>
+          <path d="M90 55 C106 72 106 98 90 112 C74 98 74 72 90 55 Z" fill="#be123c" fill-opacity="0.45" stroke="#fda4af" stroke-width="1.5"/>
+          <path d="M62 195 L118 195 L96 235 L118 275 L62 275 L84 235 Z" stroke="#ffe48f" stroke-width="2" fill="#78350f" fill-opacity="0.25"/>
+        </svg>`,
+        dir: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="160" r="68" stroke="#d4af37" stroke-width="1.5"/>
+          <polygon points="90,82 100,150 168,160 100,170 90,238 80,170 12,160 80,150" stroke="#ffe48f" stroke-width="1.5" fill="#d4af37" fill-opacity="0.15"/>
+          <circle cx="90" cy="160" r="18" stroke="#f43f5e" stroke-width="2"/>
+        </svg>`
+      },
+      kyan: {
+        esq: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="160" r="66" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <path d="M90 70 L90 250 M62 105 L118 145 M118 105 L62 145 M65 185 L115 225" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="90" cy="160" r="24" stroke="#d4af37" stroke-width="2"/>
+        </svg>`,
+        dir: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M55 95 L125 95 L125 135 L55 135 Z" fill="#0284c7" fill-opacity="0.25" stroke="#7dd3fc" stroke-width="2"/>
+          <rect x="84" y="135" width="12" height="115" rx="4" stroke="#d4af37" stroke-width="2" fill="#78350f" fill-opacity="0.35"/>
+          <circle cx="90" cy="115" r="12" stroke="#ffe48f" stroke-width="1.5"/>
+        </svg>`
+      },
+      zafira: {
+        esq: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="90,65 145,160 90,255 35,160" stroke="#c084fc" stroke-width="1.8" fill="#6b21a8" fill-opacity="0.18"/>
+          <circle cx="90" cy="160" r="44" stroke="#ffe48f" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="90" cy="160" r="16" stroke="#38bdf8" stroke-width="2"/>
+        </svg>`,
+        dir: `<svg viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="160" r="64" stroke="#a855f7" stroke-width="1.5"/>
+          <polygon points="90,96 145,192 35,192" stroke="#e9d5ff" stroke-width="1.5" fill="none"/>
+          <polygon points="90,224 145,128 35,128" stroke="#d4af37" stroke-width="1.5" fill="none"/>
+        </svg>`
+      }
     };
 
     // Pré-carrega os vitrais uma única vez para evitar engasgos na troca de turno
@@ -1333,6 +1487,24 @@
     let assinaturaEntidadesMestre = "";
     let ultimoPlaymatTurnoId = null;
     let inspecionandoVitral = false;
+
+    function atualizarOrnamentosMesa(turnoId) {
+      const camada = document.getElementById("ornamentos-mesa-camada");
+      if (!camada) return;
+      const rel = RELIQUIAS_PERSONAGENS[turnoId] || RELIQUIAS_PERSONAGENS.lua;
+      const cantoSvg = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 10 L6 94 L90 94" stroke="#d4af37" stroke-width="2.5"/>
+        <path d="M14 28 L14 86 L72 86" stroke="#ffe48f" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="14" cy="86" r="5" fill="#d4af37"/>
+      </svg>`;
+
+      camada.innerHTML = `
+        <div class="reliquia-lateral esq">${rel.esq}</div>
+        <div class="reliquia-lateral dir">${rel.dir}</div>
+        <div class="moldura-canto-mesa be">${cantoSvg}</div>
+        <div class="moldura-canto-mesa bd">${cantoSvg}</div>
+      `;
+    }
 
     function alternarInspecionarVitral() {
       MotorAudioPirata.somCliqueBotao();
@@ -1359,6 +1531,8 @@
 
       if (turnoId === ultimoPlaymatTurnoId) return;
       ultimoPlaymatTurnoId = turnoId;
+
+      atualizarOrnamentosMesa(turnoId);
 
       inspecionandoVitral = false;
       mesaEl.classList.remove("inspecionar-vitral");
@@ -2596,7 +2770,11 @@
       document.getElementById('fileira-armadilhas').innerHTML = `
         <span class="fileira-label">🪤 Emboscadas (${traps.length})</span>
         ${traps.length === 0
-          ? '<span style="font-size:0.76rem; color:rgba(244,230,200,0.52); text-shadow:0 1px 3px #000; font-style:italic;">Nenhuma armadilha oculta</span>'
+          ? `<div class="slots-vazios-decorativos">
+               <div class="slot-runico-fantasma">❖</div>
+               <span style="font-size:0.76rem; color:rgba(244,230,200,0.62); text-shadow:0 1px 3px #000; font-style:italic;">Nenhuma armadilha oculta</span>
+               <div class="slot-runico-fantasma">❖</div>
+             </div>`
           : traps.map(t => `
               <div class="carta-armadilha-mesa">
                 <span>🪤</span>
@@ -2609,15 +2787,21 @@
       const mesaCartas = estadoAtual.cartasNaMesa || [];
       document.getElementById('fileira-aliada').innerHTML = `
         <span class="fileira-label">⚓ Ações Manifestadas em Campo</span>
-        ${mesaCartas.map(c => `
-          <div class="carta-em-campo ${c.tipo === 'INIMIGO' ? 'inimiga' : ''}">
-            <div style="font-family:'Cinzel',serif; font-size:0.56rem; color:${c.tipo === 'INIMIGO' ? '#fca5a5' : '#fde68a'};">
-              ${c.autor.split('—')[0]} ➔ ${c.alvo ? c.alvo.split('—')[0] : ''}
-            </div>
-            <strong style="font-family:'Cinzel',serif; font-size:0.64rem; color:#fff;">${c.nome}</strong>
-            <div style="font-size:0.6rem; font-weight:700; color:#fbbf24;">${c.efeito}</div>
-          </div>
-        `).join('')}
+        ${mesaCartas.length === 0
+          ? `<div class="slots-vazios-decorativos">
+               <div class="slot-runico-fantasma">⚔️</div>
+               <div class="slot-runico-fantasma">🛡️</div>
+               <div class="slot-runico-fantasma">✨</div>
+             </div>`
+          : mesaCartas.map(c => `
+              <div class="carta-em-campo ${c.tipo === 'INIMIGO' ? 'inimiga' : ''}">
+                <div style="font-family:'Cinzel',serif; font-size:0.56rem; color:${c.tipo === 'INIMIGO' ? '#fca5a5' : '#fde68a'};">
+                  ${c.autor.split('—')[0]} ➔ ${c.alvo ? c.alvo.split('—')[0] : ''}
+                </div>
+                <strong style="font-family:'Cinzel',serif; font-size:0.64rem; color:#fff;">${c.nome}</strong>
+                <div style="font-size:0.6rem; font-weight:700; color:#fbbf24;">${c.efeito}</div>
+              </div>
+            `).join('')}
       `;
 
       const mostrandoMaoInimigo = modoMestre && (turno.tipo === 'INIMIGO');
