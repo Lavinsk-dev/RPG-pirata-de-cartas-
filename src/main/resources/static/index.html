@@ -329,7 +329,7 @@
         linear-gradient(180deg, #1f1109 0%, #361c0e 35%, #261309 75%, #0e0704 100%);
     }
 
-    /* TAPETE DE BATALHA (PLAYMAT VITRAL DA LUA) QUANDO FOR A VEZ DELA */
+    /* TAPETE DE BATALHA (PLAYMAT VITRAL DO PERSONAGEM ATIVO) */
     .playmat-personagem {
       position: absolute;
       inset: 0;
@@ -353,13 +353,14 @@
         radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.14) 0%, rgba(12, 7, 5, 0.46) 54%, rgba(8, 5, 3, 0.95) 86%),
         linear-gradient(180deg, rgba(10, 6, 4, 0.62) 0%, rgba(10, 6, 4, 0.12) 34%, rgba(10, 6, 4, 0.22) 72%, rgba(8, 5, 3, 0.88) 100%);
       pointer-events: none;
+      transition: opacity 0.35s ease;
     }
 
     .playmat-personagem.ativo {
       opacity: 1;
     }
 
-    /* Deixa os painéis do tabuleiro mais translúcidos quando o tapete vitral está ativo */
+    /* Deixa os painéis do tabuleiro translúcidos quando o tapete vitral está ativo */
     #mesa-batalha.com-playmat .cenografia-svg-fundo {
       opacity: 0.05;
     }
@@ -367,6 +368,14 @@
     #mesa-batalha.com-playmat .palco-inimigos-vivos {
       background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.30) 76%);
       border-color: rgba(255, 228, 143, 0.48);
+      justify-content: space-between;
+      padding: 12px 24px 10px;
+    }
+
+    /* Quando houver apenas 1 inimigo, joga ele para o canto direito para deixar o rosto do vitral livre */
+    #mesa-batalha.com-playmat .palco-inimigos-vivos:has(.inimigo-palco-actor:only-of-type) {
+      justify-content: flex-end;
+      padding-right: 28px;
     }
 
     #mesa-batalha.com-playmat .fileira-tabuleiro {
@@ -374,21 +383,9 @@
       border-color: rgba(255, 228, 143, 0.42);
     }
 
-    /* Deixa o centro da arte em vitral livre e posiciona os inimigos nas laterais */
-    #mesa-batalha.com-playmat .palco-inimigos-vivos {
-      justify-content: space-between;
-      padding: 12px 24px 10px;
-    }
-
-    #mesa-batalha.com-playmat .palco-inimigos-vivos:has(.inimigo-palco-actor:only-of-type) {
-      justify-content: flex-end;
-      padding-right: 28px;
-    }
-
     /* MODO INSPECIONAR VITRAL (OCULTA OS PAINÉIS PARA VER A ARTE LIMPA) */
     #mesa-batalha.inspecionar-vitral .playmat-personagem::after {
       opacity: 0.12;
-      transition: opacity 0.35s ease;
     }
 
     #mesa-batalha.inspecionar-vitral .coluna-comandantes,
@@ -402,7 +399,6 @@
       transition: opacity 0.3s ease;
     }
 
-    .cenografia-svg-fundo {
     .cenografia-svg-fundo {
       position: absolute;
       inset: 0;
@@ -487,6 +483,7 @@
       border-radius: 22px;
       overflow-x: auto;
       max-width: 44vw;
+      transition: opacity 0.3s ease;
     }
 
     .pill-turno {
@@ -526,6 +523,7 @@
       justify-content: space-between;
       padding: 4px 0 10px;
       z-index: 10;
+      transition: opacity 0.3s ease;
     }
 
     .comandante-card {
@@ -571,6 +569,7 @@
       justify-content: space-between;
       gap: 7px;
       padding: 2px 8px;
+      transition: opacity 0.3s ease;
     }
 
     .palco-inimigos-vivos {
@@ -767,6 +766,7 @@
       text-align: center;
       width: 100%;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
+      transition: opacity 0.3s ease;
     }
 
     .medalhao-turno {
@@ -787,7 +787,7 @@
       justify-content: center;
       text-align: center;
       gap: 2px;
-      transition: transform 0.16s ease;
+      transition: transform 0.16s ease, opacity 0.3s ease;
     }
     .medalhao-turno:hover { transform: scale3d(1.05, 1.05, 1); }
     .medalhao-turno:active { transform: scale3d(0.93, 0.93, 1); }
@@ -803,6 +803,7 @@
       padding-bottom: 4px;
       z-index: 20;
       position: relative;
+      transition: opacity 0.3s ease;
     }
 
     .aviso-trava-turno {
@@ -1301,17 +1302,17 @@
   <div id="camada-vfx-texto"></div>
 
   <script>
-    const CHAVE_SAVE = "cronicas_sete_mares_save_v11";
+    const CHAVE_SAVE = "cronicas_sete_mares_save_v12";
     const CHAVE_SOM = "cronicas_sete_mares_som_ativo";
 
     /* TAPETES DE BATALHA (PLAYMATS) POR PERSONAGEM */
     const PLAYMATS_PERSONAGENS = {
-      lua: "/imagens/lua-vitral.jpg"
+      lua: "/imagens/lua-vitral.jpg",
       kyan: "/imagens/kyan-vitral.jpg",
       zafira: "/imagens/zafira-vitral.jpg"
     };
 
-    // Pré-carrega o tapete da Lua uma única vez para evitar engasgos na troca de turno
+    // Pré-carrega os vitrais uma única vez para evitar engasgos na troca de turno
     Object.values(PLAYMATS_PERSONAGENS).forEach(src => {
       const img = new Image();
       img.src = src;
@@ -1331,8 +1332,7 @@
     let cartaEmHoverEl = null;
     let assinaturaEntidadesMestre = "";
     let ultimoPlaymatTurnoId = null;
-
-  let inspecionandoVitral = false;
+    let inspecionandoVitral = false;
 
     function alternarInspecionarVitral() {
       MotorAudioPirata.somCliqueBotao();
@@ -1360,7 +1360,6 @@
       if (turnoId === ultimoPlaymatTurnoId) return;
       ultimoPlaymatTurnoId = turnoId;
 
-      // Reseta o modo de inspeção ao trocar de turno
       inspecionandoVitral = false;
       mesaEl.classList.remove("inspecionar-vitral");
 
