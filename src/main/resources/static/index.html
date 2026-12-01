@@ -329,6 +329,51 @@
         linear-gradient(180deg, #1f1109 0%, #361c0e 35%, #261309 75%, #0e0704 100%);
     }
 
+    /* TAPETE DE BATALHA (PLAYMAT VITRAL DA LUA) QUANDO FOR A VEZ DELA */
+    .playmat-personagem {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateZ(0);
+      will-change: opacity;
+      transition: opacity 0.45s ease;
+      background-color: #110806;
+      background-repeat: no-repeat;
+      background-position: center 44%;
+      background-size: min(94vh, 94vw) auto;
+    }
+
+    .playmat-personagem::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.14) 0%, rgba(12, 7, 5, 0.46) 54%, rgba(8, 5, 3, 0.95) 86%),
+        linear-gradient(180deg, rgba(10, 6, 4, 0.62) 0%, rgba(10, 6, 4, 0.12) 34%, rgba(10, 6, 4, 0.22) 72%, rgba(8, 5, 3, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .playmat-personagem.ativo {
+      opacity: 1;
+    }
+
+    /* Deixa os painéis do tabuleiro mais translúcidos quando o tapete vitral está ativo */
+    #mesa-batalha.com-playmat .cenografia-svg-fundo {
+      opacity: 0.05;
+    }
+
+    #mesa-batalha.com-playmat .palco-inimigos-vivos {
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.30) 76%);
+      border-color: rgba(255, 228, 143, 0.48);
+    }
+
+    #mesa-batalha.com-playmat .fileira-tabuleiro {
+      background: rgba(14, 9, 6, 0.30);
+      border-color: rgba(255, 228, 143, 0.42);
+    }
+
     .cenografia-svg-fundo {
       position: absolute;
       inset: 0;
@@ -337,6 +382,7 @@
       pointer-events: none;
       z-index: 1;
       opacity: 0.26;
+      transition: opacity 0.4s ease;
     }
 
     #mesa-batalha::before {
@@ -513,6 +559,7 @@
       padding: 12px 16px 10px;
       position: relative;
       overflow-x: auto;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .inimigo-palco-actor {
@@ -619,6 +666,7 @@
       padding: 15px 12px 5px;
       position: relative;
       overflow-x: auto;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .fileira-label {
@@ -627,7 +675,8 @@
       top: 3px;
       font-family: 'Cinzel', serif;
       font-size: 0.6rem;
-      color: rgba(244, 230, 200, 0.55);
+      color: rgba(244, 230, 200, 0.68);
+      text-shadow: 0 1px 3px #000;
       text-transform: uppercase;
     }
 
@@ -643,7 +692,8 @@
       flex-shrink: 0;
       border-radius: 9px;
       border: 2px solid var(--ouro);
-      background: linear-gradient(180deg, #332012, #140c07);
+      background: linear-gradient(180deg, rgba(51, 32, 18, 0.94), rgba(20, 12, 7, 0.96));
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -655,7 +705,7 @@
 
     .carta-em-campo.inimiga {
       border-color: #f87171;
-      background: linear-gradient(180deg, #4c0519, #1c0505);
+      background: linear-gradient(180deg, rgba(76, 5, 25, 0.94), rgba(28, 5, 5, 0.96));
     }
 
     @keyframes manifestarCartaMesa {
@@ -1001,6 +1051,9 @@
 
   <!-- TELA 2: MESA DE BATALHA -->
   <div id="mesa-batalha" class="tema-porto">
+    <!-- TAPETE DE BATALHA (PLAYMAT VITRAL DO PERSONAGEM ATIVO) -->
+    <div id="playmat-personagem" class="playmat-personagem"></div>
+
     <svg class="cenografia-svg-fundo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <circle cx="600" cy="175" r="95" fill="#d4af37" fill-opacity="0.22" stroke="#ffe48f" stroke-width="1.5"/>
       <path d="M130 290 L270 290 L250 335 L150 335 Z" fill="#05070a"/>
@@ -1218,8 +1271,20 @@
   <div id="camada-vfx-texto"></div>
 
   <script>
-    const CHAVE_SAVE = "cronicas_sete_mares_save_v10";
+    const CHAVE_SAVE = "cronicas_sete_mares_save_v11";
     const CHAVE_SOM = "cronicas_sete_mares_som_ativo";
+
+    /* TAPETES DE BATALHA (PLAYMATS) POR PERSONAGEM */
+    const PLAYMATS_PERSONAGENS = {
+      lua: "/imagens/lua-vitral.jpg"
+    };
+
+    // Pré-carrega o tapete da Lua uma única vez para evitar engasgos na troca de turno
+    Object.values(PLAYMATS_PERSONAGENS).forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+
     let estadoAtual = null;
     let ultimoEstadoJson = "";
     let ultimoEventoIdExibido = 0;
@@ -1233,10 +1298,33 @@
     let ultimoAlvoAtingidoId = "";
     let cartaEmHoverEl = null;
     let assinaturaEntidadesMestre = "";
+    let ultimoPlaymatTurnoId = null;
+
+    function atualizarPlaymatTurno() {
+      const mesaEl = document.getElementById("mesa-batalha");
+      const playmatEl = document.getElementById("playmat-personagem");
+      if (!mesaEl || !playmatEl || !estadoAtual) return;
+
+      const emCombate = estadoAtual.faseJogo === "COMBATE";
+      const turno = estadoAtual.turnoAtual;
+      const turnoId = (emCombate && turno && turno.tipo === "HEROI") ? turno.id : "";
+
+      if (turnoId === ultimoPlaymatTurnoId) return;
+      ultimoPlaymatTurnoId = turnoId;
+
+      const imagemPlaymat = PLAYMATS_PERSONAGENS[turnoId];
+      if (imagemPlaymat) {
+        playmatEl.style.backgroundImage = `url('${imagemPlaymat}')`;
+        playmatEl.classList.add("ativo");
+        mesaEl.classList.add("com-playmat");
+      } else {
+        playmatEl.classList.remove("ativo");
+        mesaEl.classList.remove("com-playmat");
+      }
+    }
 
     /* =====================================================================
        MOTOR DE ÁUDIO PIRATA & FANTASIA (WEB AUDIO API — ZERO TRAVAMENTOS)
-       Roda na thread dedicada de áudio do navegador com buffers reutilizáveis.
        ===================================================================== */
     const MotorAudioPirata = (() => {
       let ctx = null;
@@ -1245,19 +1333,17 @@
       let sfxGain = null;
       let bufferRuido = null;
       let ativo = localStorage.getItem(CHAVE_SOM) !== "0";
-      let trilhaAtual = ""; // "EXPLORACAO" | "COMBATE"
+      let trilhaAtual = "";
       let timerMusica = null;
       let passoSequencia = 0;
       let proximoTempoNota = 0;
       let ultimoHoverSom = 0;
 
-      // Escala Ré Dórico / Ré Menor Pirata (frequências em Hz)
       const NOTAS = {
         D2: 73.42, A2: 110.00, C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63,
         D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46
       };
 
-      // Tema 1: Aventura & Taverna Náutica (compasso 6/8 — Alaúde & Bordão)
       const MELODIA_EXPLORACAO = [
         { mel: NOTAS.D4, baix: NOTAS.D2, dur: 0.34 },
         { mel: NOTAS.F4, baix: 0, dur: 0.17 },
@@ -1278,7 +1364,6 @@
         { mel: 0, baix: NOTAS.A2, dur: 0.25 }
       ];
 
-      // Tema 2: Batalha Pirata (ritmo 6/8 acelerado com tambores e cordas)
       const MELODIA_COMBATE = [
         { mel: NOTAS.D4, baix: NOTAS.D2, tambor: "BUM", dur: 0.18 },
         { mel: NOTAS.D4, baix: 0, tambor: "TAK", dur: 0.18 },
@@ -1323,7 +1408,6 @@
           sfxGain.gain.value = 0.72;
           sfxGain.connect(masterGain);
 
-          // Pré-aloca buffer de ruído branco de 1.5s uma única vez (zero alocação em batalha)
           const tamanhoBuffer = Math.floor(ctx.sampleRate * 1.5);
           bufferRuido = ctx.createBuffer(1, tamanhoBuffer, ctx.sampleRate);
           const dados = bufferRuido.getChannelData(0);
@@ -1422,7 +1506,6 @@
         }
       }
 
-      /* ==================== EFEITOS SONOROS (SFX) ==================== */
       function tocarRuidoFiltrado(duracao, freqInicial, freqFinal, tipoFiltro, volume) {
         if (!ativo || !garantirContexto() || !bufferRuido) return;
         const agora = ctx.currentTime;
@@ -1663,7 +1746,6 @@
       }
     }
 
-    // Destrava o áudio no primeiro clique/toque na página sem interferir nos botões
     window.addEventListener("pointerdown", () => {
       MotorAudioPirata.desbloquearNoToque();
     }, { once: true });
@@ -2153,14 +2235,16 @@
       if (!estadoAtual) return;
       const emCombate = estadoAtual.faseJogo === 'COMBATE';
 
-      // Alterna automaticamente entre a trilha de Exploração e a trilha de Combate
       MotorAudioPirata.definirTrilha(emCombate ? "COMBATE" : "EXPLORACAO");
       atualizarBotoesAudio();
 
       document.getElementById('tela-exploracao').style.display = emCombate ? 'none' : 'block';
       const mesaEl = document.getElementById('mesa-batalha');
       mesaEl.style.display = emCombate ? 'block' : 'none';
-      mesaEl.className = `tema-${estadoAtual.cenario || 'porto'}`;
+      mesaEl.classList.remove('tema-porto', 'tema-conves', 'tema-ruinas', 'tema-taverna');
+      mesaEl.classList.add(`tema-${estadoAtual.cenario || 'porto'}`);
+
+      atualizarPlaymatTurno();
 
       document.getElementById('btn-painel-mestre').style.display = modoMestre ? 'inline-block' : 'none';
       document.getElementById('btn-mestre-exp').style.display = modoMestre ? 'inline-block' : 'none';
@@ -2455,7 +2539,7 @@
       document.getElementById('fileira-armadilhas').innerHTML = `
         <span class="fileira-label">🪤 Emboscadas (${traps.length})</span>
         ${traps.length === 0
-          ? '<span style="font-size:0.76rem; color:rgba(244,230,200,0.38); font-style:italic;">Nenhuma armadilha oculta</span>'
+          ? '<span style="font-size:0.76rem; color:rgba(244,230,200,0.52); text-shadow:0 1px 3px #000; font-style:italic;">Nenhuma armadilha oculta</span>'
           : traps.map(t => `
               <div class="carta-armadilha-mesa">
                 <span>🪤</span>
