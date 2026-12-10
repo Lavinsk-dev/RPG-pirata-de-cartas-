@@ -70,7 +70,7 @@ public class JogoController {
         }
 
         definirEventoExploracaoInterno("bau_trancado", "Baú Corsário Acorrentado", "Um baú reforçado com correntes de ferro repousa no convés.", "🔒", 6, 15);
-        adicionarInimigoInterno("Capitão Morgano — Corsário", 45, 5, 1, 4, "corsario");
+        adicionarInimigoInterno("Soldados da Marinha", 45, 5, 1, 4, "atirador");
         recalcularOrdemTurnos();
         registrarLog("🧭 Tripulação desembarcou em " + cenarioTitulo + ". Fase de Exploração ativa!");
     }
@@ -590,7 +590,7 @@ public class JogoController {
     public Map<String, Object> iniciarCombate(@RequestBody(required = false) Map<String, Object> payload) {
         if (inimigos.isEmpty() || !temInimigoVivo()) {
             inimigos.clear();
-            adicionarInimigoInterno("Capitão Morgano — Corsário", 45, 5, 1, 4, "corsario");
+            adicionarInimigoInterno("Soldados da Marinha", 45, 5, 1, 4, "atirador");
         }
 
         for (Personagem p : herois.values()) {
