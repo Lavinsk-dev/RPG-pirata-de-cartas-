@@ -25,7 +25,28 @@ public class Personagem {
     private int defTemp;
     private String frutaNome;
     private String frutaDescricao;
+
+    // Deck Builder & Combate
     private List<Carta> baralho = new ArrayList<>();
+    private List<Carta> pilhaCompra = new ArrayList<>();
+    private List<Carta> mao = new ArrayList<>();
+    private List<Carta> pilhaDescarte = new ArrayList<>();
+    private List<Carta> pilhaExilio = new ArrayList<>();
+    private int ancorasPermitidasTurno = 1;
+    private int cartasJogadasTurno = 0;
+    private int descontoProximoEp = 0;
+    private boolean provocarAtivo = false;
+    private int contraAtaqueDano = 0;
+    private boolean ignorarEscudoTurno = false;
+
+    // Taverna & Draft
+    private int queimasRealizadas = 0;
+    private List<Carta> draftOpcoes = new ArrayList<>();
+    private boolean draftConcluido = false;
+
+    // Morte Narrativa (Mestre)
+    private boolean mortoNarrativo = false;
+    private int pvAntesMorte = 0;
 
     public Personagem() {}
 
@@ -37,11 +58,11 @@ public class Personagem {
         this.imagemUrl = imagemUrl;
         this.nivel = 1;
         this.xp = 0;
-        this.ouro = 20;
+        this.ouro = 25;
         this.pvMax = pvMax;
         this.pv = pvMax;
-        this.epMax = 5;
-        this.ep = 5;
+        this.epMax = 4;
+        this.ep = 4;
         this.atk = atk;
         this.def = def;
         this.vlc = vlc;
@@ -51,6 +72,12 @@ public class Personagem {
         this.defTemp = 0;
         this.frutaNome = "";
         this.frutaDescricao = "";
+    }
+
+    public int getCustoProximaQueima() {
+        if (queimasRealizadas == 0) return 15;
+        if (queimasRealizadas == 1) return 25;
+        return 35;
     }
 
     public String getId() { return id; }
@@ -95,6 +122,39 @@ public class Personagem {
     public void setFrutaNome(String frutaNome) { this.frutaNome = frutaNome; }
     public String getFrutaDescricao() { return frutaDescricao; }
     public void setFrutaDescricao(String frutaDescricao) { this.frutaDescricao = frutaDescricao; }
+
     public List<Carta> getBaralho() { return baralho; }
     public void setBaralho(List<Carta> baralho) { this.baralho = baralho; }
+    public List<Carta> getPilhaCompra() { return pilhaCompra; }
+    public void setPilhaCompra(List<Carta> pilhaCompra) { this.pilhaCompra = pilhaCompra; }
+    public List<Carta> getMao() { return mao; }
+    public void setMao(List<Carta> mao) { this.mao = mao; }
+    public List<Carta> getPilhaDescarte() { return pilhaDescarte; }
+    public void setPilhaDescarte(List<Carta> pilhaDescarte) { this.pilhaDescarte = pilhaDescarte; }
+    public List<Carta> getPilhaExilio() { return pilhaExilio; }
+    public void setPilhaExilio(List<Carta> pilhaExilio) { this.pilhaExilio = pilhaExilio; }
+    public int getAncorasPermitidasTurno() { return ancorasPermitidasTurno; }
+    public void setAncorasPermitidasTurno(int ancorasPermitidasTurno) { this.ancorasPermitidasTurno = ancorasPermitidasTurno; }
+    public int getCartasJogadasTurno() { return cartasJogadasTurno; }
+    public void setCartasJogadasTurno(int cartasJogadasTurno) { this.cartasJogadasTurno = cartasJogadasTurno; }
+    public int getDescontoProximoEp() { return descontoProximoEp; }
+    public void setDescontoProximoEp(int descontoProximoEp) { this.descontoProximoEp = descontoProximoEp; }
+    public boolean isProvocarAtivo() { return provocarAtivo; }
+    public void setProvocarAtivo(boolean provocarAtivo) { this.provocarAtivo = provocarAtivo; }
+    public int getContraAtaqueDano() { return contraAtaqueDano; }
+    public void setContraAtaqueDano(int contraAtaqueDano) { this.contraAtaqueDano = contraAtaqueDano; }
+    public boolean isIgnorarEscudoTurno() { return ignorarEscudoTurno; }
+    public void setIgnorarEscudoTurno(boolean ignorarEscudoTurno) { this.ignorarEscudoTurno = ignorarEscudoTurno; }
+
+    public int getQueimasRealizadas() { return queimasRealizadas; }
+    public void setQueimasRealizadas(int queimasRealizadas) { this.queimasRealizadas = queimasRealizadas; }
+    public List<Carta> getDraftOpcoes() { return draftOpcoes; }
+    public void setDraftOpcoes(List<Carta> draftOpcoes) { this.draftOpcoes = draftOpcoes; }
+    public boolean isDraftConcluido() { return draftConcluido; }
+    public void setDraftConcluido(boolean draftConcluido) { this.draftConcluido = draftConcluido; }
+
+    public boolean isMortoNarrativo() { return mortoNarrativo; }
+    public void setMortoNarrativo(boolean mortoNarrativo) { this.mortoNarrativo = mortoNarrativo; }
+    public int getPvAntesMorte() { return pvAntesMorte; }
+    public void setPvAntesMorte(int pvAntesMorte) { this.pvAntesMorte = pvAntesMorte; }
 }
