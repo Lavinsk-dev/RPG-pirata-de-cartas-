@@ -309,11 +309,19 @@ public class JogoController {
         }
     }
 
+    private boolean temInimigoVivo() {
+        for (Object obj : inimigos) {
+            Map<String, Object> i = (Map<String, Object>) obj;
+            if ((int) i.get("pv") > 0) return true;
+        }
+        return false;
+    }
+
     private void verificarFimDeCombate() {
         if (!"COMBATE".equals(faseJogo)) return;
 
         boolean algumHeroiVivo = herois.values().stream().anyMatch(h -> !h.isMortoNarrativo() && h.getPv() > 0);
-        boolean algumInimigoVivo = inimigos.stream().anyMatch(i -> (int) i.get("pv") > 0);
+        boolean algumInimigoVivo = temInimigoVivo();
 
         if (!algumHeroiVivo) {
             this.faseJogo = "DERROTA";
@@ -431,7 +439,8 @@ public class JogoController {
     private void recalcularOrdemTurnos() {
         String idAtual = null;
         if (!ordemTurnos.isEmpty() && indiceTurnoAtual < ordemTurnos.size()) {
-            idAtual = ordemTurnos.get(indiceTurnoAtual).get("id").toString();
+            Map<String, Object> atual = (Map<String, Object>) ordemTurnos.get(indiceTurnoAtual);
+            idAtual = atual.get("id").toString();
         }
 
         List novaFila = new ArrayList<>();
@@ -446,7 +455,8 @@ public class JogoController {
                 novaFila.add(item);
             }
         }
-        for (Map<String, Object> ini : inimigos) {
+        for (Object obj : inimigos) {
+            Map<String, Object> ini = (Map<String, Object>) obj;
             if ((int) ini.get("pv") > 0) {
                 Map<String, Object> item = new LinkedHashMap<>();
                 item.put("id", ini.get("id"));
@@ -458,7 +468,10 @@ public class JogoController {
             }
         }
 
-        novaFila.sort((a, b) -> Integer.compare((int) b.get("vlc"), (int) a.get("vlc")));
+        novaFila.sort((a, b) -> Integer.compare(
+            (int) ((Map<String, Object>) b).get("vlc"),
+            (int) ((Map<String, Object>) a).get("vlc")
+        ));
         ordemTurnos.clear();
         ordemTurnos.addAll(novaFila);
 
@@ -467,7 +480,8 @@ public class JogoController {
         } else if (idAtual != null) {
             int idxEncontrado = 0;
             for (int i = 0; i < ordemTurnos.size(); i++) {
-                if (ordemTurnos.get(i).get("id").equals(idAtual)) {
+                Map<String, Object> itemTurno = (Map<String, Object>) ordemTurnos.get(i);
+                if (itemTurno.get("id").equals(idAtual)) {
                     idxEncontrado = i;
                     break;
                 }
@@ -482,7 +496,7 @@ public class JogoController {
         if (ordemTurnos.isEmpty()) recalcularOrdemTurnos();
         if (ordemTurnos.isEmpty()) return Map.of("id", "", "nome", "Ninguém", "tipo", "HEROI");
         if (indiceTurnoAtual >= ordemTurnos.size()) indiceTurnoAtual = 0;
-        return ordemTurnos.get(indiceTurnoAtual);
+        return (Map<String, Object>) ordemTurnos.get(indiceTurnoAtual);
     }
 
     private String getNomeTurnoAtual() {
@@ -574,7 +588,7 @@ public class JogoController {
 
     @PostMapping("/iniciar-combate")
     public Map<String, Object> iniciarCombate(@RequestBody(required = false) Map<String, Object> payload) {
-        if (inimigos.isEmpty() || inimigos.stream().noneMatch(i -> (int) i.get("pv") > 0)) {
+        if (inimigos.isEmpty() || !temInimigoVivo()) {
             inimigos.clear();
             adicionarInimigoInterno("Capitão Morgano — Corsário", 45, 5, 1, 4, "corsario");
         }
@@ -600,8 +614,9 @@ public class JogoController {
 
         if (!iniciadorId.isEmpty() && herois.containsKey(iniciadorId) && !herois.get(iniciadorId).isMortoNarrativo()) {
             for (int i = 0; i < ordemTurnos.size(); i++) {
-                if (iniciadorId.equals(ordemTurnos.get(i).get("id"))) {
-                    Map<String, Object> primeiro = ordemTurnos.remove(i);
+                Map<String, Object> itemTurno = (Map<String, Object>) ordemTurnos.get(i);
+                if (iniciadorId.equals(itemTurno.get("id"))) {
+                    Object primeiro = ordemTurnos.remove(i);
                     ordemTurnos.add(0, primeiro);
                     indiceTurnoAtual = 0;
                     break;
@@ -684,21 +699,32 @@ public class JogoController {
                 boolean isAoe = ef.startsWith("AOE_");
                 List alvos = new ArrayList<>();
                 if (isAoe) {
-                    for (Map<String, Object> ini : inimigos) {
+                    for (Object obj : inimigos) {
+                        Map<String, Object> ini = (Map<String, Object>) obj;
                         if ((int) ini.get("pv") > 0) alvos.add(ini);
                     }
                 } else {
-                    Map<String, Object> alvoIni = inimigos.stream()
-                        .filter(i -> i.get("id").equals(inimigoAlvoId) && (int) i.get("pv") > 0)
-                        .findFirst()
-                        .orElse(inimigos.stream().filter(i -> (int) i.get("pv") > 0).findFirst().orElse(null));
+                    Map<String, Object> alvoIni = null;
+                    Map<String, Object> primeiroVivo = null;
+                    for (Object obj : inimigos) {
+                        Map<String, Object> ini = (Map<String, Object>) obj;
+                        if ((int) ini.get("pv") > 0) {
+                            if (primeiroVivo == null) primeiroVivo = ini;
+                            if (ini.get("id").equals(inimigoAlvoId)) {
+                                alvoIni = ini;
+                                break;
+                            }
+                        }
+                    }
+                    if (alvoIni == null) alvoIni = primeiroVivo;
                     if (alvoIni != null) alvos.add(alvoIni);
                 }
 
                 if (alvos.isEmpty()) return Map.of("erro", "Não há inimigos vivos na arena!");
 
                 int totalDanoExibido = 0;
-                for (Map<String, Object> alvoIni : alvos) {
+                for (Object objAlvo : alvos) {
+                    Map<String, Object> alvoIni = (Map<String, Object>) objAlvo;
                     alvoId = alvoIni.get("id").toString();
                     alvoNome = isAoe ? "Todos os Inimigos" : alvoIni.get("nome").toString();
                     int defInimigo = (int) alvoIni.get("def");
@@ -789,10 +815,19 @@ public class JogoController {
                 resumo = "🪤 " + p.getNome() + " armou [" + carta.getNome() + "] na mesa!";
             }
             case "CONTROLE" -> {
-                Map<String, Object> alvoIni = inimigos.stream()
-                    .filter(i -> i.get("id").equals(inimigoAlvoId) && (int) i.get("pv") > 0)
-                    .findFirst()
-                    .orElse(inimigos.stream().filter(i -> (int) i.get("pv") > 0).findFirst().orElse(null));
+                Map<String, Object> alvoIni = null;
+                Map<String, Object> primeiroVivo = null;
+                for (Object obj : inimigos) {
+                    Map<String, Object> ini = (Map<String, Object>) obj;
+                    if ((int) ini.get("pv") > 0) {
+                        if (primeiroVivo == null) primeiroVivo = ini;
+                        if (ini.get("id").equals(inimigoAlvoId)) {
+                            alvoIni = ini;
+                            break;
+                        }
+                    }
+                }
+                if (alvoIni == null) alvoIni = primeiroVivo;
                 if (alvoIni == null) return Map.of("erro", "Nenhum inimigo alvo disponível!");
 
                 alvoId = alvoIni.get("id").toString();
@@ -919,7 +954,8 @@ public class JogoController {
                 }
             }
         } else if ("INIMIGO".equals(turnoAtual.get("tipo"))) {
-            for (Map<String, Object> ini : inimigos) {
+            for (Object obj : inimigos) {
+                Map<String, Object> ini = (Map<String, Object>) obj;
                 if (ini.get("id").equals(turnoAtual.get("id")) && (int) ini.get("pv") > 0) {
                     int queim = (int) ini.getOrDefault("queimadura", 0);
                     if (queim > 0) {
@@ -972,8 +1008,14 @@ public class JogoController {
             return Map.of("erro", "Não é a vez deste inimigo! Turno atual: " + turno.get("nome"));
         }
 
-        Map<String, Object> iniAtivo = inimigos.stream()
-            .filter(i -> i.get("id").equals(inimigoId)).findFirst().orElse(null);
+        Map<String, Object> iniAtivo = null;
+        for (Object obj : inimigos) {
+            Map<String, Object> ini = (Map<String, Object>) obj;
+            if (ini.get("id").equals(inimigoId)) {
+                iniAtivo = ini;
+                break;
+            }
+        }
         if (iniAtivo == null) return Map.of("erro", "Inimigo não encontrado.");
 
         if ((boolean) iniAtivo.getOrDefault("atordoado", false)) {
@@ -1024,7 +1066,7 @@ public class JogoController {
             msg = "💀 INIMIGO: " + autorNome + " usou [" + carta.getNome() + "] (" + efeitoTexto + ")!";
         } else {
             if (!armadilhasAtivas.isEmpty()) {
-                Map<String, Object> trap = armadilhasAtivas.remove(0);
+                Map<String, Object> trap = (Map<String, Object>) armadilhasAtivas.remove(0);
                 int danoTrap = (int) trap.get("poder");
                 iniAtivo.put("pv", Math.max(0, (int) iniAtivo.get("pv") - danoTrap));
                 if ("ARMADILHA_VULN".equals(trap.get("efeitoEspecial"))) {
@@ -1278,7 +1320,8 @@ public class JogoController {
             return Map.of("ok", true);
         }
 
-        for (Map<String, Object> ini : inimigos) {
+        for (Object obj : inimigos) {
+            Map<String, Object> ini = (Map<String, Object>) obj;
             if (alvoId.equals(ini.get("id"))) {
                 String nomeIni = ini.get("nome").toString();
                 String msg;
@@ -1354,7 +1397,7 @@ public class JogoController {
     @PostMapping("/mestre/remover-inimigo")
     public Map<String, Object> removerInimigo(@RequestBody Map<String, Object> payload) {
         String inimigoId = payload.get("inimigoId").toString();
-        inimigos.removeIf(i -> inimigoId.equals(i.get("id")));
+        inimigos.removeIf(i -> inimigoId.equals(((Map<String, Object>) i).get("id")));
         recalcularOrdemTurnos();
         registrarLog("🗑️ Mestre removeu um oponente do campo.");
         verificarFimDeCombate();
@@ -1403,7 +1446,8 @@ public class JogoController {
         if (save.get("inimigos") instanceof List) {
             this.inimigos.clear();
             List listaIni = (List) save.get("inimigos");
-            for (Map<String, Object> m : listaIni) {
+            for (Object objM : listaIni) {
+                Map<String, Object> m = (Map<String, Object>) objM;
                 String arq = String.valueOf(m.getOrDefault("arquetipo", "corsario"));
                 int atk = Integer.parseInt(m.get("atk").toString());
                 m.put("baralho", gerarBaralhoInimigo(arq, atk));
@@ -1412,7 +1456,8 @@ public class JogoController {
         }
         if (save.get("herois") instanceof List) {
             List listaHerois = (List) save.get("herois");
-            for (Map<String, Object> dadosH : listaHerois) {
+            for (Object objH : listaHerois) {
+                Map<String, Object> dadosH = (Map<String, Object>) objH;
                 Personagem p = herois.get(dadosH.get("id").toString());
                 if (p != null) {
                     p.setNivel(Integer.parseInt(dadosH.get("nivel").toString()));
@@ -1434,7 +1479,8 @@ public class JogoController {
                         List listaCartas = (List) dadosH.get("baralho");
                         if (!listaCartas.isEmpty()) {
                             p.getBaralho().clear();
-                            for (Map<String, Object> cDados : listaCartas) {
+                            for (Object objC : listaCartas) {
+                                Map<String, Object> cDados = (Map<String, Object>) objC;
                                 Carta c = new Carta(
                                     String.valueOf(cDados.getOrDefault("id", "c_save")),
                                     String.valueOf(cDados.getOrDefault("nome", "Carta")),
