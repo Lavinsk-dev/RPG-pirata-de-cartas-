@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Crônicas dos Sete Mares — Mesa Pirata &amp; Fantasia</title>
+  <title>Crônicas dos Sete Mares — Deck Builder &amp; Mesa Pirata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -17,7 +17,6 @@
       --pergaminho-escuro: #bfa06a;
       --madeira-escura: #1a0f09;
       --madeira-media: #2d1a10;
-      --tinta-preta: #140c07;
       --carmesim: #991b1b;
       --azul-arcano: #1d4ed8;
       --esmeralda: #15803d;
@@ -54,7 +53,6 @@
       filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.95));
     }
 
-    /* BOTÕES FORJADOS EM BRONZE & OURO */
     .btn-pirata {
       font-family: 'Cinzel', serif;
       font-weight: 700;
@@ -62,11 +60,11 @@
       color: var(--ouro-brilho);
       border: 1.5px solid var(--ouro);
       box-shadow: inset 0 1px 0 rgba(255, 232, 163, 0.35), 0 4px 10px rgba(0, 0, 0, 0.75);
-      padding: 8px 13px;
-      min-height: 38px;
+      padding: 7px 12px;
+      min-height: 36px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       transition: transform 0.14s ease, filter 0.14s ease;
     }
 
@@ -74,7 +72,7 @@
     .btn-pirata:active:not(:disabled) { transform: scale3d(0.95, 0.95, 1); }
     .btn-pirata:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    /* ==================== TELA 1: EXPLORAÇÃO & CARTA NÁUTICA ==================== */
+    /* ==================== TELA 1: EXPLORAÇÃO ==================== */
     #tela-exploracao {
       position: relative;
       height: 100dvh;
@@ -84,28 +82,7 @@
       background:
         radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.16), transparent 55%),
         radial-gradient(circle at 15% 85%, rgba(14, 116, 144, 0.18), transparent 50%),
-        linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
         radial-gradient(ellipse at center, #161c24 0%, #0a0d12 72%, #05070a 100%);
-      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px, 100% 100%;
-    }
-
-    .rosa-ventos-fundo {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: min(760px, 120vw);
-      height: min(760px, 120vw);
-      transform: translate(-50%, -50%);
-      opacity: 0.085;
-      pointer-events: none;
-      z-index: 0;
-      animation: girarRosaVentos 140s linear infinite;
-    }
-
-    @keyframes girarRosaVentos {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
     .conteudo-exploracao {
@@ -123,18 +100,14 @@
       gap: 10px;
       background: linear-gradient(180deg, rgba(38, 22, 12, 0.94), rgba(18, 10, 6, 0.96));
       border: 2px solid var(--ouro);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85), 0 10px 28px rgba(0, 0, 0, 0.85);
       padding: 12px 16px;
       border-radius: 14px;
       margin-bottom: 14px;
     }
 
-    /* PALCO DO BAÚ / ENIGMA DE EXPLORAÇÃO */
     .palco-objeto-exploracao {
       margin-bottom: 14px;
-      background:
-        radial-gradient(circle at 22% 50%, rgba(217, 119, 6, 0.25), transparent 55%),
-        linear-gradient(180deg, rgba(44, 24, 12, 0.95), rgba(20, 11, 6, 0.97));
+      background: linear-gradient(180deg, rgba(44, 24, 12, 0.95), rgba(20, 11, 6, 0.97));
       border: 2px solid #d97706;
       border-radius: 16px;
       padding: 14px 18px;
@@ -143,38 +116,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85), 0 12px 30px rgba(0, 0, 0, 0.85);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .objeto-cena-visual {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-align: left;
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .emblema-objeto {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 35% 30%, #78350f, #1c0d04 80%);
-      border: 2.5px solid #fbbf24;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9), inset 0 0 14px rgba(251, 191, 36, 0.35);
-      flex-shrink: 0;
     }
 
     .painel-acao-combate {
       margin-bottom: 16px;
-      background:
-        radial-gradient(circle at 80% 50%, rgba(185, 28, 28, 0.28), transparent 60%),
-        linear-gradient(180deg, rgba(48, 15, 17, 0.94), rgba(20, 9, 9, 0.96));
+      background: linear-gradient(180deg, rgba(48, 15, 17, 0.94), rgba(20, 9, 9, 0.96));
       border: 2px solid #dc2626;
       border-radius: 14px;
       padding: 12px 16px;
@@ -183,10 +129,8 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
     }
 
-    /* CARDS ORNAMENTADOS DE SELEÇÃO DE PERSONAGEM */
     .grid-herois {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
@@ -199,46 +143,27 @@
       border: 2px solid var(--ouro-escuro);
       border-radius: 16px;
       overflow: hidden;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease;
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.88);
-    }
-
-    .card-heroi-selecao:hover {
-      transform: translate3d(0, -4px, 0);
-      border-color: var(--ouro);
     }
 
     .card-heroi-selecao.focado {
       border: 2.5px solid var(--ouro-brilho);
-      box-shadow: 0 0 28px rgba(255, 228, 143, 0.42), 0 18px 36px rgba(0, 0, 0, 0.92);
+      box-shadow: 0 0 28px rgba(255, 228, 143, 0.42);
     }
 
-    .canto-ornamento {
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0.9;
+    .card-heroi-selecao.morto-narrativo {
+      filter: grayscale(0.95) brightness(0.6);
+      border-color: #7f1d1d;
     }
-    .canto-tl { top: 6px; left: 6px; }
-    .canto-tr { top: 6px; right: 6px; transform: scaleX(-1); }
 
     .moldura-retrato {
       position: relative;
-      height: 235px;
-      background: radial-gradient(circle at 50% 35%, #2a1b12, #090604);
+      height: 225px;
+      background: #090604;
       border-bottom: 2px solid var(--ouro);
       overflow: hidden;
       cursor: pointer;
-    }
-
-    .moldura-retrato::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 55%, rgba(12, 7, 4, 0.92) 100%);
-      pointer-events: none;
     }
 
     .moldura-retrato img {
@@ -246,11 +171,6 @@
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      transition: transform 0.35s ease;
-    }
-
-    .card-heroi-selecao:hover .moldura-retrato img {
-      transform: scale3d(1.04, 1.04, 1);
     }
 
     .tag-profissao {
@@ -258,22 +178,19 @@
       bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 4;
-      background: linear-gradient(180deg, #2d1b10, #120a05);
+      background: #120a05;
       border: 1.5px solid var(--ouro);
       color: var(--ouro-brilho);
-      padding: 4px 16px;
+      padding: 4px 14px;
       border-radius: 20px;
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.9);
     }
 
     .info-heroi-selecao { padding: 14px; }
-    .info-heroi-selecao h3 { font-size: 1.42rem; color: var(--ouro-brilho); }
-    .epitetos { color: var(--pergaminho-escuro); font-style: italic; font-size: 0.98rem; margin-bottom: 10px; }
+    .info-heroi-selecao h3 { font-size: 1.38rem; color: var(--ouro-brilho); }
 
     .atributos-mini {
       display: grid;
@@ -283,13 +200,13 @@
       border: 1px solid rgba(212, 175, 55, 0.4);
       border-radius: 10px;
       padding: 8px 6px;
-      margin-bottom: 12px;
+      margin: 10px 0;
       font-family: 'Cinzel', serif;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
-    /* ==================== TELA 2: MESA DE BATALHA TEMÁTICA ==================== */
+    /* ==================== TELA 2: MESA DE BATALHA ==================== */
     #mesa-batalha {
       display: none;
       position: relative;
@@ -299,45 +216,17 @@
       background-color: #0b0f14;
     }
 
-    #mesa-batalha.tema-porto {
-      background:
-        radial-gradient(ellipse at 50% 25%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 85%, rgba(14, 116, 144, 0.22) 0%, transparent 60%),
-        repeating-linear-gradient(90deg, rgba(42, 25, 14, 0.5) 0px, rgba(42, 25, 14, 0.5) 90px, rgba(16, 9, 5, 0.85) 91px, rgba(16, 9, 5, 0.85) 95px),
-        linear-gradient(180deg, #0c1f33 0%, #1c2430 28%, #28180e 52%, #1b1009 82%, #0c0704 100%);
-    }
+    #mesa-batalha.tema-porto { background: linear-gradient(180deg, #0c1f33 0%, #1c2430 28%, #28180e 52%, #0c0704 100%); }
+    #mesa-batalha.tema-conves { background: linear-gradient(180deg, #071926 0%, #0f2c3d 32%, #331e10 48%, #0f0804 100%); }
+    #mesa-batalha.tema-ruinas { background: linear-gradient(180deg, #091c18 0%, #132b24 35%, #19211e 65%, #090e0c 100%); }
+    #mesa-batalha.tema-taverna { background: linear-gradient(180deg, #1f1109 0%, #361c0e 35%, #261309 75%, #0e0704 100%); }
 
-    #mesa-batalha.tema-conves {
-      background:
-        radial-gradient(ellipse at 50% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 55%),
-        repeating-linear-gradient(0deg, rgba(58, 35, 18, 0.55) 0px, rgba(58, 35, 18, 0.55) 44px, rgba(20, 11, 5, 0.9) 45px, rgba(20, 11, 5, 0.9) 48px),
-        linear-gradient(180deg, #071926 0%, #0f2c3d 32%, #331e10 48%, #221309 85%, #0f0804 100%);
-    }
-
-    #mesa-batalha.tema-ruinas {
-      background:
-        radial-gradient(ellipse at 50% 30%, rgba(16, 185, 129, 0.22) 0%, transparent 58%),
-        radial-gradient(circle at 20% 65%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
-        repeating-linear-gradient(90deg, rgba(28, 37, 34, 0.45) 0px, rgba(28, 37, 34, 0.45) 110px, rgba(12, 18, 16, 0.85) 111px, rgba(12, 18, 16, 0.85) 115px),
-        linear-gradient(180deg, #091c18 0%, #132b24 35%, #19211e 65%, #090e0c 100%);
-    }
-
-    #mesa-batalha.tema-taverna {
-      background:
-        radial-gradient(ellipse at 50% 35%, rgba(234, 88, 12, 0.25) 0%, transparent 60%),
-        repeating-linear-gradient(90deg, rgba(60, 32, 16, 0.55) 0px, rgba(60, 32, 16, 0.55) 82px, rgba(24, 12, 6, 0.9) 83px, rgba(24, 12, 6, 0.9) 87px),
-        linear-gradient(180deg, #1f1109 0%, #361c0e 35%, #261309 75%, #0e0704 100%);
-    }
-
-    /* TAPETE DE BATALHA (PLAYMAT VITRAL DO PERSONAGEM ATIVO) */
     .playmat-personagem {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
-      transform: translateZ(0);
-      will-change: opacity;
       transition: opacity 0.45s ease;
       background-color: #160c07;
       background-repeat: no-repeat;
@@ -345,51 +234,19 @@
       background-size: min(94vh, 94vw) auto;
     }
 
-    /* Vinheta que integra o vitral às tábuas de madeira pirata nas laterais */
     .playmat-personagem::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
         radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.08) 0%, rgba(16, 9, 5, 0.38) 54%, rgba(22, 12, 7, 0.86) 88%),
-        linear-gradient(90deg, rgba(32, 18, 10, 0.72) 0%, transparent 22%, transparent 78%, rgba(32, 18, 10, 0.72) 100%),
-        linear-gradient(180deg, rgba(10, 6, 4, 0.55) 0%, rgba(10, 6, 4, 0.10) 34%, rgba(10, 6, 4, 0.18) 72%, rgba(8, 5, 3, 0.84) 100%);
+        linear-gradient(180deg, rgba(10, 6, 4, 0.55) 0%, rgba(10, 6, 4, 0.12) 40%, rgba(8, 5, 3, 0.85) 100%);
       pointer-events: none;
-      transition: opacity 0.35s ease;
     }
 
-    .playmat-personagem.ativo {
-      opacity: 1;
-    }
+    .playmat-personagem.ativo { opacity: 1; }
 
-    /* Deixa os painéis do tabuleiro translúcidos quando o tapete vitral está ativo */
-    #mesa-batalha.com-playmat .cenografia-svg-fundo {
-      opacity: 0.16;
-    }
-
-    #mesa-batalha.com-playmat .palco-inimigos-vivos {
-      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.28) 76%);
-      border-color: rgba(255, 228, 143, 0.48);
-      justify-content: space-between;
-      padding: 12px 24px 10px;
-    }
-
-    /* Quando houver apenas 1 inimigo, joga ele para o canto direito para deixar o rosto do vitral livre */
-    #mesa-batalha.com-playmat .palco-inimigos-vivos:has(.inimigo-palco-actor:only-of-type) {
-      justify-content: flex-end;
-      padding-right: 28px;
-    }
-
-    #mesa-batalha.com-playmat .fileira-tabuleiro {
-      background: rgba(14, 9, 6, 0.28);
-      border-color: rgba(255, 228, 143, 0.42);
-    }
-
-    /* MODO INSPECIONAR VITRAL (OCULTA OS PAINÉIS PARA VER A ARTE LIMPA) */
-    #mesa-batalha.inspecionar-vitral .playmat-personagem::after {
-      opacity: 0.10;
-    }
-
+    #mesa-batalha.inspecionar-vitral .playmat-personagem::after { opacity: 0.10; }
     #mesa-batalha.inspecionar-vitral .coluna-comandantes,
     #mesa-batalha.inspecionar-vitral .campo-central,
     #mesa-batalha.inspecionar-vitral .zona-mao-jogador,
@@ -398,71 +255,17 @@
     #mesa-batalha.inspecionar-vitral .barra-iniciativa {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
     }
 
-    .cenografia-svg-fundo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0.26;
-      transition: opacity 0.4s ease;
-    }
-
-    #mesa-batalha::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border: 6px solid #2b180c;
-      box-shadow: inset 0 0 55px rgba(0, 0, 0, 0.92), inset 0 0 0 2px rgba(212, 175, 55, 0.35);
-      pointer-events: none;
-      z-index: 6;
-    }
-
-    .cenario-camada-viva { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-    .luz-tocha {
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 174, 52, 0.22) 0%, transparent 70%);
-      animation: pulsarTocha 3.6s infinite alternate ease-in-out;
-    }
-    .luz-tocha.esq { top: 14%; left: -20px; }
-    .luz-tocha.dir { bottom: 22%; right: -20px; animation-delay: 1.6s; }
-    @keyframes pulsarTocha {
-      0% { transform: scale3d(0.92, 0.92, 1); opacity: 0.65; }
-      100% { transform: scale3d(1.1, 1.1, 1); opacity: 1; }
-    }
-
-    .brasa {
-      position: absolute;
-      bottom: -10px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ffd166;
-      animation: subirBrasa linear infinite;
-    }
-    @keyframes subirBrasa {
-      0% { transform: translate3d(0, 0, 0); opacity: 0; }
-      20% { opacity: 0.85; }
-      100% { transform: translate3d(35px, -100vh, 0); opacity: 0; }
-    }
-
-    /* GRADE DESKTOP */
     .tabuleiro-arena {
       position: relative;
       z-index: 5;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 240px 1fr 205px;
-      grid-template-rows: 74px 1fr 224px;
-      padding: 10px 14px;
+      grid-template-columns: 245px 1fr 200px;
+      grid-template-rows: 68px 1fr 226px;
+      padding: 8px 12px;
       gap: 8px;
     }
 
@@ -478,29 +281,23 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(180deg, rgba(26, 15, 9, 0.92), rgba(12, 7, 4, 0.95));
+      background: rgba(18, 10, 6, 0.94);
       border: 1.5px solid rgba(212, 175, 55, 0.55);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 22px;
       overflow-x: auto;
       max-width: 44vw;
-      transition: opacity 0.3s ease;
     }
 
     .pill-turno {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 14px;
       font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       background: rgba(35, 22, 13, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--pergaminho-escuro);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .pill-turno.ativo {
@@ -508,8 +305,6 @@
       border: 2px solid var(--ouro-brilho);
       color: #fff;
       font-weight: 700;
-      box-shadow: 0 0 14px rgba(255, 224, 130, 0.65);
-      transform: scale3d(1.04, 1.04, 1);
     }
 
     .pill-turno.inimigo.ativo {
@@ -523,73 +318,68 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 4px 0 10px;
+      padding: 4px 0 8px;
       z-index: 10;
-      transition: opacity 0.3s ease;
     }
 
     .comandante-card {
-      background: linear-gradient(180deg, rgba(34, 20, 11, 0.95), rgba(15, 9, 5, 0.97));
+      background: linear-gradient(180deg, rgba(34, 20, 11, 0.94), rgba(15, 9, 5, 0.96));
       border: 2px solid var(--ouro);
       border-radius: 14px;
       padding: 10px;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8), 0 10px 24px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
     }
 
     .comandante-card.inimigo {
       border-color: #dc2626;
-      background: linear-gradient(180deg, rgba(52, 14, 18, 0.95), rgba(18, 8, 8, 0.97));
+      background: linear-gradient(180deg, rgba(52, 14, 18, 0.94), rgba(18, 8, 8, 0.96));
     }
 
-    .comandante-card.alvo-atingido {
-      border-color: #fca5a5;
-      animation: pulsoAlvoAtingido 0.45s ease-in-out 2;
-    }
+    .comandante-topo { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+    .avatar-arena { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--ouro); object-fit: cover; object-position: top; flex-shrink: 0; }
 
-    .comandante-topo { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .avatar-arena { width: 56px; height: 56px; border-radius: 50%; border: 2.5px solid var(--ouro); object-fit: cover; object-position: top; flex-shrink: 0; }
-    .avatar-inimigo-icone {
-      width: 56px; height: 56px; border-radius: 50%; border: 2.5px solid #ef4444;
-      background: radial-gradient(circle, #641e16, #1b0808);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
-    }
-
-    .barra-hp { height: 16px; background: #090604; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 6px; overflow: hidden; position: relative; margin: 4px 0; }
+    .barra-hp { height: 15px; background: #090604; border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 6px; overflow: hidden; position: relative; margin: 4px 0; }
     .barra-hp-fill { height: 100%; transition: width 0.25s ease; }
-    .barra-hp-texto { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 0.68rem; font-weight: 700; text-shadow: 0 1px 2px #000; }
+    .barra-hp-texto { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-size: 0.66rem; font-weight: 700; text-shadow: 0 1px 2px #000; }
 
-    .cristais-linha { display: flex; gap: 4px; align-items: center; margin-top: 5px; }
-    .gema-ep { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #e0f2fe, #0284c7); border: 1px solid #7dd3fc; }
+    .cristais-linha { display: flex; gap: 4px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+    .gema-ep { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #e0f2fe, #0284c7); border: 1px solid #7dd3fc; }
     .gema-ep.vazia { background: #1e293b; border-color: #475569; }
 
-    /* PALCO CENTRAL COM INIMIGOS ILUSTRADOS EM PÉ */
+    .pilhas-deck-hud {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      color: var(--ouro-brilho);
+    }
+
     .campo-central {
       grid-column: 2 / 3;
       grid-row: 2 / 3;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
-      padding: 2px 8px;
-      transition: opacity 0.3s ease;
+      gap: 6px;
+      padding: 2px 6px;
     }
 
     .palco-inimigos-vivos {
       flex: 1.5;
       border-radius: 16px;
-      background:
-        radial-gradient(ellipse at 50% 82%, rgba(212, 175, 55, 0.16), rgba(10, 6, 4, 0.72) 74%),
-        repeating-linear-gradient(180deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 20px);
-      border: 1.5px solid rgba(212, 175, 55, 0.35);
-      box-shadow: inset 0 -18px 34px rgba(0, 0, 0, 0.85);
+      background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.14), rgba(10, 6, 4, 0.34) 76%);
+      border: 1.5px solid rgba(255, 228, 143, 0.45);
       display: flex;
       align-items: flex-end;
-      justify-content: center;
-      gap: 24px;
-      padding: 12px 16px 10px;
+      justify-content: flex-end;
+      gap: 20px;
+      padding: 12px 24px 10px;
       position: relative;
       overflow-x: auto;
-      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .inimigo-palco-actor {
@@ -597,63 +387,41 @@
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transition: transform 0.18s ease;
       position: relative;
       flex-shrink: 0;
       padding: 2px 8px;
     }
 
-    .inimigo-palco-actor:hover { transform: translate3d(0, -4px, 0) scale3d(1.04, 1.04, 1); }
-
     .inimigo-palco-actor.selecionado .silhueta-inimigo {
       border-color: var(--ouro-brilho);
-      box-shadow: 0 0 22px rgba(255, 224, 130, 0.75), inset 0 -12px 18px rgba(0,0,0,0.8);
+      box-shadow: 0 0 22px rgba(255, 224, 130, 0.75);
       transform: scale3d(1.06, 1.06, 1);
-    }
-
-    .inimigo-palco-actor.alvo-atingido {
-      animation: pulsoAlvoAtingido 0.45s ease-in-out 2;
     }
 
     .inimigo-palco-actor.derrotado { opacity: 0.25; filter: grayscale(1); pointer-events: none; }
 
     .balao-intencao {
-      background: linear-gradient(180deg, #1c0b0b, #090404);
+      background: #1c0b0b;
       border: 2px solid #ef4444;
       color: #fecaca;
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: 0.78rem;
-      padding: 2px 11px;
+      font-size: 0.74rem;
+      padding: 2px 10px;
       border-radius: 14px;
-      margin-bottom: 5px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.9);
-      animation: flutuarSuave 2.6s infinite ease-in-out;
-    }
-
-    @keyframes flutuarSuave {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -4px, 0); }
+      margin-bottom: 4px;
     }
 
     .silhueta-inimigo {
-      width: 92px;
-      height: 92px;
-      border-radius: 22px;
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
       background: radial-gradient(circle at 40% 30%, #4a2316, #190b06 78%);
       border: 3px solid #b88328;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.88), inset 0 -10px 18px rgba(0,0,0,0.75);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-      animation: respirarInimigo 3.2s infinite ease-in-out;
-    }
-
-    @keyframes respirarInimigo {
-      0%, 100% { transform: scale3d(1, 1, 1); }
-      50% { transform: scale3d(1.03, 0.98, 1); }
     }
 
     .mira-alvo-tag {
@@ -664,31 +432,29 @@
       color: #fff;
       border: 1.5px solid #ffe082;
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      font-size: 0.74rem;
+      width: 22px;
+      height: 22px;
+      font-size: 0.7rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px #000;
     }
 
     .status-pes-inimigo {
-      margin-top: 6px;
-      background: linear-gradient(180deg, rgba(22, 13, 8, 0.95), rgba(10, 6, 4, 0.98));
+      margin-top: 5px;
+      background: rgba(16, 10, 6, 0.95);
       border: 1px solid rgba(212, 175, 55, 0.5);
       border-radius: 10px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       text-align: center;
       min-width: 104px;
     }
 
     .fileira-tabuleiro {
-      flex: 0.82;
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      flex: 0.8;
+      border: 1px solid rgba(255, 228, 143, 0.38);
       border-radius: 12px;
-      background: rgba(14, 9, 6, 0.62);
-      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.8);
+      background: rgba(14, 9, 6, 0.32);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -696,7 +462,6 @@
       padding: 15px 12px 5px;
       position: relative;
       overflow-x: auto;
-      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .fileira-label {
@@ -704,49 +469,30 @@
       left: 10px;
       top: 3px;
       font-family: 'Cinzel', serif;
-      font-size: 0.6rem;
-      color: rgba(244, 230, 200, 0.68);
-      text-shadow: 0 1px 3px #000;
+      font-size: 0.58rem;
+      color: rgba(244, 230, 200, 0.72);
       text-transform: uppercase;
     }
 
-    @keyframes pulsoAlvoAtingido {
-      0%, 100% { transform: scale3d(1, 1, 1); }
-      50% { transform: scale3d(1.08, 1.08, 1); }
-    }
-
     .carta-em-campo {
-      min-width: 128px;
-      max-width: 152px;
-      height: 80px;
+      min-width: 124px;
+      max-width: 148px;
+      height: 76px;
       flex-shrink: 0;
       border-radius: 9px;
       border: 2px solid var(--ouro);
-      background: linear-gradient(180deg, rgba(51, 32, 18, 0.94), rgba(20, 12, 7, 0.96));
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
+      background: linear-gradient(180deg, rgba(51, 32, 18, 0.95), rgba(20, 12, 7, 0.97));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       padding: 4px;
       text-align: center;
-      animation: manifestarCartaMesa 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .carta-em-campo.inimiga {
       border-color: #f87171;
-      background: linear-gradient(180deg, rgba(76, 5, 25, 0.94), rgba(28, 5, 5, 0.96));
-    }
-
-    @keyframes manifestarCartaMesa {
-      0% { transform: scale3d(1.3, 1.3, 1) translate3d(0, 12px, 0); opacity: 0; }
-      100% { transform: scale3d(1, 1, 1) translate3d(0, 0, 0); opacity: 1; }
-    }
-
-    .carta-armadilha-mesa {
-      padding: 4px 10px; border-radius: 8px;
-      border: 2px solid #c084fc; background: radial-gradient(circle, #3b0764, #140524);
-      display: flex; align-items: center; gap: 6px; font-size: 0.72rem;
+      background: linear-gradient(180deg, rgba(76, 5, 25, 0.95), rgba(28, 5, 5, 0.97));
     }
 
     .coluna-direita {
@@ -756,32 +502,30 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 4px 0 12px;
+      padding: 4px 0 10px;
       z-index: 10;
     }
 
     .placar-poder {
-      background: linear-gradient(180deg, rgba(28, 17, 10, 0.94), rgba(14, 8, 5, 0.97));
+      background: rgba(20, 12, 7, 0.94);
       border: 2px solid var(--ouro);
       border-radius: 12px;
       padding: 7px 10px;
       text-align: center;
       width: 100%;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
-      transition: opacity 0.3s ease;
     }
 
     .medalhao-turno {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       border: 4px solid var(--ouro);
       background: radial-gradient(circle at 35% 35%, #6e4422, #1c1008 75%);
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.5), inset 0 0 14px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.5);
       color: var(--ouro-brilho);
       font-family: 'Cinzel', serif;
       font-weight: 900;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -789,10 +533,7 @@
       justify-content: center;
       text-align: center;
       gap: 2px;
-      transition: transform 0.16s ease, opacity 0.3s ease;
     }
-    .medalhao-turno:hover { transform: scale3d(1.05, 1.05, 1); }
-    .medalhao-turno:active { transform: scale3d(0.93, 0.93, 1); }
 
     /* MÃO DE CARTAS */
     .zona-mao-jogador {
@@ -805,7 +546,6 @@
       padding-bottom: 4px;
       z-index: 20;
       position: relative;
-      transition: opacity 0.3s ease;
     }
 
     .aviso-trava-turno {
@@ -813,23 +553,19 @@
       border: 1.5px solid #fca5a5;
       color: #fef2f2;
       font-family: 'Cinzel', serif;
-      font-size: 0.76rem;
-      padding: 5px 14px;
+      font-size: 0.74rem;
+      padding: 4px 12px;
       border-radius: 14px;
-      margin-bottom: 6px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+      margin-bottom: 5px;
       text-align: center;
     }
 
-    .leque-cartas { display: flex; justify-content: center; align-items: flex-end; }
+    .leque-cartas { display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
 
     .carta-mao {
-      width: 154px;
-      height: 202px;
-      margin: 0 -6px;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 250, 235, 0.75), transparent 70%),
-        linear-gradient(180deg, var(--pergaminho) 0%, var(--pergaminho-medio) 60%, var(--pergaminho-escuro) 100%);
+      width: 158px;
+      height: 206px;
+      background: linear-gradient(180deg, var(--pergaminho) 0%, var(--pergaminho-medio) 60%, var(--pergaminho-escuro) 100%);
       color: var(--texto-escuro);
       border: 3px solid #4a2e16;
       outline: 1.5px solid rgba(212, 175, 55, 0.7);
@@ -847,368 +583,192 @@
     }
 
     .carta-mao:hover:not(.bloqueada) {
-      transform: translate3d(0, -28px, 0) scale3d(1.09, 1.09, 1) !important;
+      transform: translate3d(0, -24px, 0) scale3d(1.08, 1.08, 1) !important;
       z-index: 50;
       border-color: var(--ouro-brilho);
     }
     .carta-mao.bloqueada { filter: grayscale(0.85) brightness(0.65); cursor: not-allowed; }
+    .carta-mao.raridade-RARA { border-color: #eab308; box-shadow: 0 0 16px rgba(234, 179, 8, 0.55); }
+    .carta-mao.raridade-INCOMUM { border-color: #94a3b8; }
 
     .carta-mao-topo { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-    .carta-mao-nome { font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.69rem; line-height: 1.1; color: #1c0e05; }
+    .carta-mao-nome { font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.67rem; line-height: 1.1; color: #1c0e05; }
 
     .carta-mao-custo {
-      width: 23px; height: 23px; border-radius: 50%;
+      width: 22px; height: 22px; border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #38bdf8, #0f4c81 75%);
       color: #fff;
       border: 1.5px solid var(--ouro-brilho);
-      font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.74rem;
+      font-family: 'Cinzel', serif; font-weight: 900; font-size: 0.72rem;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .carta-mao-arte {
-      height: 66px; border-radius: 7px; border: 1.5px solid #5c3d22;
+      height: 56px; border-radius: 7px; border: 1.5px solid #5c3d22;
       background: radial-gradient(circle, #382212, #170d06);
       overflow: hidden; display: flex; align-items: center; justify-content: center; margin: 3px 0;
     }
     .carta-mao-arte img { width: 100%; height: 100%; object-fit: cover; }
 
-    .badge-tipo { font-family: 'Cinzel', serif; font-size: 0.56rem; font-weight: 700; color: #fff; padding: 2px 7px; border-radius: 4px; display: inline-block; letter-spacing: 0.04em; }
+    .badge-tipo { font-family: 'Cinzel', serif; font-size: 0.54rem; font-weight: 700; color: #fff; padding: 2px 6px; border-radius: 4px; display: inline-block; }
     .bg-ATAQUE { background: var(--carmesim); }
     .bg-DEFESA { background: var(--azul-arcano); }
     .bg-ARMADILHA { background: var(--roxo-armadilha); }
     .bg-SUPORTE { background: var(--esmeralda); }
-    .bg-EXPLORACAO { background: var(--ambar-exploracao); }
+    .bg-CONTROLE { background: #0e7490; }
+
+    .tag-keyword {
+      font-family: 'Cinzel', serif;
+      font-size: 0.52rem;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #1c0e05;
+      color: #ffe48f;
+      border: 1px solid #d4af37;
+    }
 
     .carta-mao-desc {
-      font-size: 0.7rem; line-height: 1.15; color: #241409; font-weight: 600; overflow: hidden;
+      font-size: 0.68rem; line-height: 1.14; color: #241409; font-weight: 600; overflow: hidden;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
     }
 
-   /* ==================== RESPONSIVO CELULAR ==================== */
+    /* ==================== RITUAL DO MOMENTO DA ÂNCORA ==================== */
+    #overlay-ancora {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 185;
+      background: radial-gradient(circle at 50% 48%, rgba(28, 17, 7, 0.86), rgba(4, 3, 2, 0.96) 80%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .carta-ancora-palco {
+      width: 175px;
+      height: 230px;
+      background: linear-gradient(180deg, var(--pergaminho) 0%, var(--pergaminho-medio) 60%, var(--pergaminho-escuro) 100%);
+      color: var(--texto-escuro);
+      border: 3.5px solid var(--ouro-brilho);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 228, 143, 0.65), 0 14px 32px rgba(0, 0, 0, 0.95);
+      animation: pulsarBrilhoAncora 1.8s infinite alternate ease-in-out;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .carta-ancora-palco:hover {
+      transform: translate3d(0, -14px, 0) scale3d(1.07, 1.07, 1);
+      box-shadow: 0 0 42px rgba(255, 228, 143, 0.95);
+    }
+
+    .carta-ancora-palco.selecionada {
+      border-color: #4ade80;
+      box-shadow: 0 0 38px rgba(74, 222, 128, 0.9);
+      transform: translate3d(0, -12px, 0) scale3d(1.05, 1.05, 1);
+    }
+
+    .carta-ancora-palco.efemera-bloqueada {
+      opacity: 0.45;
+      filter: grayscale(0.8);
+      border-color: #64748b;
+      box-shadow: none;
+      animation: none;
+      cursor: not-allowed;
+    }
+
+    @keyframes pulsarBrilhoAncora {
+      0% { box-shadow: 0 0 18px rgba(212, 175, 55, 0.55), 0 12px 28px rgba(0,0,0,0.9); }
+      100% { box-shadow: 0 0 36px rgba(255, 228, 143, 0.95), 0 14px 34px rgba(0,0,0,0.95); }
+    }
+
+    /* ==================== TELAS DE VITÓRIA (DRAFT ÀS CEGAS) & DERROTA NARRATIVA ==================== */
+    .tela-fim-combate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      overflow-y: auto;
+      padding: 20px 16px 40px;
+      text-align: center;
+    }
+
+    #tela-vitoria {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(234, 179, 8, 0.25), transparent 60%),
+        linear-gradient(180deg, #1b1208 0%, #0b0704 100%);
+    }
+
+    #tela-derrota {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(153, 27, 27, 0.35), transparent 65%),
+        linear-gradient(180deg, #1a0709 0%, #070304 100%);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .grid-draft-heroi {
+      background: rgba(24, 14, 8, 0.94);
+      border: 2px solid var(--ouro);
+      border-radius: 16px;
+      padding: 16px;
+      margin: 14px auto;
+      max-width: 920px;
+    }
+
+    .carta-verso-draft {
+      width: 148px;
+      height: 200px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, #3b2313, #140b05 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      padding: 12px;
+    }
+
+    .carta-verso-draft:hover {
+      transform: translate3d(0, -10px, 0) scale3d(1.06, 1.06, 1);
+    }
+
+    .carta-verso-draft.borda-COMUM { border: 3.5px solid #cd7f32; box-shadow: 0 0 18px rgba(205, 127, 50, 0.45); }
+    .carta-verso-draft.borda-INCOMUM { border: 3.5px solid #cbd5e1; box-shadow: 0 0 22px rgba(203, 213, 225, 0.6); }
+    .carta-verso-draft.borda-RARA { border: 3.5px solid #facc15; box-shadow: 0 0 28px rgba(250, 204, 21, 0.85); }
+
+    /* ==================== RESPONSIVO CELULAR ==================== */
     @media (max-width: 850px) {
-      #mesa-batalha::before {
-        border-width: 3px;
-      }
-
-      /* Afasta o zoom do vitral para exibir a arte completa sem cortar */
-      .playmat-personagem {
-        background-position: center 42%;
-        background-size: contain;
-      }
-
-      .playmat-personagem::after {
-        background:
-          radial-gradient(circle at 50% 44%, rgba(12, 7, 5, 0.04) 0%, rgba(16, 9, 5, 0.28) 62%, rgba(14, 8, 5, 0.85) 95%),
-          linear-gradient(180deg, rgba(10, 6, 4, 0.62) 0%, rgba(10, 6, 4, 0.06) 30%, rgba(10, 6, 4, 0.12) 74%, rgba(8, 5, 3, 0.88) 100%);
-      }
-
+      .playmat-personagem { background-size: contain; }
       .tabuleiro-arena {
         grid-template-columns: 1fr 64px;
-        grid-template-rows: auto auto 1fr 164px;
+        grid-template-rows: auto auto 1fr 166px;
         padding: 4px 6px;
         gap: 4px;
       }
-
-      /* 1. Barra superior enxuta e barra de turnos em 1 única linha rolável */
-      .zona-topo-inimigo {
-        grid-column: 1 / 3;
-        grid-row: 1 / 2;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 3px;
-      }
-
-      .zona-topo-inimigo > div {
-        display: flex;
-        flex-wrap: nowrap;
-        gap: 3px;
-      }
-
-      .zona-topo-inimigo .btn-pirata {
-        padding: 3px 6px;
-        min-height: 26px;
-        font-size: 0.60rem;
-      }
-
-      #badge-rodada {
-        padding: 3px 6px !important;
-        font-size: 0.60rem !important;
-      }
-
-      .barra-iniciativa {
-        max-width: 100%;
-        width: 100%;
-        order: 3;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding: 2px 6px;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .pill-turno {
-        font-size: 0.60rem;
-        padding: 2px 7px;
-      }
-
-      /* 2. Card do Herói compacto */
-      .coluna-comandantes {
-        grid-column: 1 / 2;
-        grid-row: 2 / 3;
-        flex-direction: row;
-        padding: 0;
-        min-width: 0;
-      }
-
-      #card-comandante-inimigo {
-        display: none;
-      }
-
-      #card-comandante-heroi {
-        width: 100%;
-        min-width: 0;
-      }
-
-      .comandante-card {
-        padding: 5px 8px;
-        border-radius: 10px;
-        background: linear-gradient(180deg, rgba(34, 20, 11, 0.86), rgba(15, 9, 5, 0.90));
-      }
-
-      .comandante-topo {
-        margin-bottom: 2px;
-        gap: 6px;
-      }
-
-      .avatar-arena {
-        width: 32px;
-        height: 32px;
-      }
-
-      .barra-hp {
-        height: 12px;
-        margin: 2px 0;
-      }
-
-      .cristais-linha {
-        margin-top: 2px;
-      }
-
-      .gema-ep {
-        width: 9px;
-        height: 9px;
-      }
-
-      /* Botão Passar Turno menor e alinhado à direita do Herói */
-      .coluna-direita {
-        position: static;
-        grid-column: 2 / 3;
-        grid-row: 2 / 3;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-      }
-
-      .placar-poder {
-        display: none;
-      }
-
-      .medalhao-turno {
-        width: 60px;
-        height: 60px;
-        font-size: 0.52rem;
-        border-width: 2px;
-      }
-
-      .medalhao-turno span:first-child {
-        font-size: 1.05rem !important;
-      }
-
-      /* 3. Arena central ampla para respirar o vitral */
-      .campo-central {
-        grid-column: 1 / 3;
-        grid-row: 3 / 4;
-        padding: 0;
-        gap: 4px;
-        min-height: 0;
-      }
-
-      .palco-inimigos-vivos,
-      #mesa-batalha.com-playmat .palco-inimigos-vivos {
-        flex: 1.8;
-        justify-content: center !important;
-        padding: 14px 12px 6px !important;
-        gap: 12px;
-        overflow-x: auto;
-        background: radial-gradient(ellipse at 50% 85%, rgba(212, 175, 55, 0.08), rgba(10, 6, 4, 0.14) 76%) !important;
-      }
-
-      /* Quando houver 1 inimigo, encosta na direita para deixar o rosto do vitral livre */
-      #mesa-batalha.com-playmat .palco-inimigos-vivos:has(.inimigo-palco-actor:only-of-type) {
-        justify-content: flex-end !important;
-        padding-right: 14px !important;
-      }
-
-      .silhueta-inimigo {
-        width: 50px;
-        height: 50px;
-        border-radius: 12px;
-        border-width: 2px;
-      }
-
-      .silhueta-inimigo svg {
-        width: 38px;
-        height: 38px;
-      }
-
-      .balao-intencao {
-        font-size: 0.60rem;
-        padding: 1px 7px;
-        margin-bottom: 2px;
-      }
-
-      .status-pes-inimigo {
-        margin-top: 2px;
-        padding: 2px 6px;
-        min-width: 82px;
-      }
-
-      /* Fileiras centrais bem finas e translúcidas */
-      .fileira-tabuleiro,
-      #mesa-batalha.com-playmat .fileira-tabuleiro {
-        flex: 0 0 auto;
-        min-height: 28px;
-        padding: 12px 8px 3px;
-        gap: 6px;
-        background: rgba(14, 9, 6, 0.18) !important;
-      }
-
-      .carta-em-campo {
-        min-width: 102px;
-        height: 50px;
-        padding: 2px;
-      }
-
-      /* 4. Mão de cartas mais baixa e proporcional */
-      .zona-mao-jogador {
-        grid-column: 1 / 3;
-        grid-row: 4 / 5;
-        align-items: stretch;
-        justify-content: flex-end;
-        padding: 2px 2px 2px;
-        overflow: hidden;
-      }
-
-      .aviso-trava-turno {
-        font-size: 0.64rem;
-        padding: 2px 8px;
-        margin-bottom: 3px;
-      }
-
-      .leque-cartas {
-        justify-content: flex-start;
-        align-items: stretch;
-        gap: 7px;
-        overflow-x: auto;
-        padding: 2px 4px 3px;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .carta-mao {
-        margin: 0;
-        width: 124px;
-        height: 152px;
-        padding: 5px;
-        border-width: 2px;
-        transform: none !important;
-      }
-
-      .carta-mao-nome {
-        font-size: 0.58rem;
-      }
-
-      .carta-mao-custo {
-        width: 18px;
-        height: 18px;
-        font-size: 0.62rem;
-      }
-
-      .carta-mao-arte {
-        height: 36px;
-        margin: 2px 0;
-      }
-
-      .badge-tipo {
-        font-size: 0.50rem;
-        padding: 1px 5px;
-      }
-
-      .carta-mao-desc {
-        font-size: 0.58rem;
-        line-height: 1.08;
-        -webkit-line-clamp: 3;
-      }
-    }
-    /* ==================== CANVAS 2D OTIMIZADO + HUD FLUTUANTE ==================== */
-    #canvas-vfx {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      pointer-events: none;
-      z-index: 165;
-    }
-
-    #camada-vfx-texto { position: fixed; inset: 0; pointer-events: none; z-index: 170; overflow: hidden; }
-    .tremor-tela { animation: tremerImpacto 0.36s ease-out; }
-    @keyframes tremerImpacto {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-7px, 4px, 0); }
-      50% { transform: translate3d(7px, -4px, 0); }
-      75% { transform: translate3d(-4px, -2px, 0); }
-    }
-
-    .texto-flutuante-vfx {
-      position: fixed;
-      left: 50%;
-      top: 13%;
-      transform: translate3d(-50%, 0, 0);
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.02rem;
-      font-weight: 900;
-      text-align: center;
-      max-width: 92vw;
-      background: rgba(14, 9, 5, 0.95);
-      border: 2px solid var(--ouro);
-      padding: 7px 16px;
-      border-radius: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.92);
-      animation: flutuarAvisoTabuleiro 2.4s ease-out forwards;
-    }
-
-    @keyframes flutuarAvisoTabuleiro {
-      0% { transform: translate3d(-50%, 10px, 0) scale3d(0.92, 0.92, 1); opacity: 0; }
-      14% { transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1); opacity: 1; }
-      85% { transform: translate3d(-50%, -10px, 0) scale3d(1, 1, 1); opacity: 1; }
-      100% { transform: translate3d(-50%, -22px, 0); opacity: 0; }
-    }
-
-    .dano-flutuante-alvo {
-      position: fixed;
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 1.75rem;
-      font-weight: 900;
-      text-shadow: 0 2px 4px #000, 0 0 10px #000;
-      transform: translate3d(-50%, -50%, 0);
-      animation: subirNumeroDano 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes subirNumeroDano {
-      0% { transform: translate3d(-50%, -20%, 0) scale3d(0.6, 0.6, 1); opacity: 0; }
-      20% { transform: translate3d(-50%, -60%, 0) scale3d(1.2, 1.2, 1); opacity: 1; }
-      100% { transform: translate3d(-50%, -160%, 0) scale3d(1, 1, 1); opacity: 0; }
+      .zona-topo-inimigo { grid-column: 1 / 3; grid-row: 1 / 2; flex-wrap: wrap; }
+      .barra-iniciativa { max-width: 100%; width: 100%; order: 3; }
+      .coluna-comandantes { grid-column: 1 / 2; grid-row: 2 / 3; flex-direction: row; padding: 0; }
+      #card-comandante-inimigo { display: none; }
+      #card-comandante-heroi { width: 100%; }
+      .coluna-direita { grid-column: 2 / 3; grid-row: 2 / 3; padding: 0; justify-content: center; }
+      .placar-poder { display: none; }
+      .medalhao-turno { width: 60px; height: 60px; font-size: 0.52rem; border-width: 2px; }
+      .campo-central { grid-column: 1 / 3; grid-row: 3 / 4; padding: 0; gap: 4px; }
+      .silhueta-inimigo { width: 52px; height: 52px; }
+      .zona-mao-jogador { grid-column: 1 / 3; grid-row: 4 / 5; align-items: stretch; }
+      .leque-cartas { justify-content: flex-start; overflow-x: auto; padding: 2px 4px; }
+      .carta-mao { width: 126px; height: 154px; padding: 5px; }
+      .carta-mao-arte { height: 34px; }
     }
 
     /* MODAIS & GAVETAS */
@@ -1216,8 +776,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
-      z-index: 150;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 195;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -1231,122 +791,92 @@
       max-width: 420px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
     }
 
     .gaveta-modal {
-      display: none; position: fixed; top: 56px; right: 12px; width: 395px; max-width: 94vw; max-height: 85dvh;
+      display: none; position: fixed; top: 52px; right: 12px; width: 420px; max-width: 95vw; max-height: 86dvh;
       overflow-y: auto; background: rgba(20, 13, 8, 0.98); border: 2px solid var(--ouro);
-      border-radius: 12px; padding: 16px; z-index: 140; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92);
+      border-radius: 12px; padding: 15px; z-index: 180; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.94);
     }
 
     .input-pirata, .select-pirata {
-      width: 100%; padding: 8px 10px; margin-bottom: 8px; background: #120b07;
+      width: 100%; padding: 7px 10px; margin-bottom: 8px; background: #120b07;
       border: 1px solid var(--ouro); color: var(--texto-claro); border-radius: 6px;
-      font-family: 'Crimson Text', serif; font-size: 1rem;
+      font-family: 'Crimson Text', serif; font-size: 0.98rem;
     }
 
-    .alerta-improviso-mestre {
-      background: linear-gradient(180deg, rgba(120, 53, 15, 0.95), rgba(69, 26, 3, 0.95));
-      border: 2px solid var(--ouro-brilho);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
+    .item-taverna-carta {
+      background: rgba(38, 22, 12, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
     }
 
-    .log-item { padding: 6px 8px; margin-bottom: 6px; background: rgba(0, 0, 0, 0.45); border-left: 3px solid var(--ouro); font-size: 0.9rem; }
+    .log-item { padding: 6px 8px; margin-bottom: 6px; background: rgba(0, 0, 0, 0.45); border-left: 3px solid var(--ouro); font-size: 0.88rem; }
   </style>
 </head>
 <body>
 
-  <!-- TELA 1: EXPLORAÇÃO & CARTA NÁUTICA -->
+  <!-- ==================== TELA 1: EXPLORAÇÃO ==================== -->
   <section id="tela-exploracao">
-    <svg class="rosa-ventos-fundo" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="200" cy="200" r="185" stroke="#d4af37" stroke-width="2" stroke-dasharray="6 6"/>
-      <circle cx="200" cy="200" r="150" stroke="#d4af37" stroke-width="1.5"/>
-      <circle cx="200" cy="200" r="42" stroke="#d4af37" stroke-width="2"/>
-      <polygon points="200,10 222,178 390,200 222,222 200,390 178,222 10,200 178,178" fill="#d4af37" fill-opacity="0.35" stroke="#ffe48f" stroke-width="1.5"/>
-      <polygon points="75,75 190,185 325,75 215,190 325,325 210,215 75,325 185,210" fill="#d4af37" fill-opacity="0.2" stroke="#d4af37" stroke-width="1"/>
-    </svg>
-
     <div class="conteudo-exploracao">
       <div class="barra-topo-exploracao">
         <div style="text-align:left;">
-          <h1 class="titulo-epico" style="font-size: 1.55rem;">
+          <h1 class="titulo-epico" style="font-size: 1.5rem;">
             <span onclick="cliqueBrasaoMestre()" style="cursor:pointer;">☠️</span> Crônicas dos Sete Mares
           </h1>
-          <div style="font-size:0.96rem; color:var(--pergaminho-medio);" id="exp-cenario-titulo">
+          <div style="font-size:0.94rem; color:var(--pergaminho-medio);" id="exp-cenario-titulo">
             🧭 Fase de Exploração — Porto Pirata
           </div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button class="btn-pirata btn-toggle-som" onclick="alternarAudioGlobal()">🔊 Som: ON</button>
           <button class="btn-pirata" onclick="abrirModalSolicitarImproviso()">🎭 Solicitar Improviso</button>
-          <button class="btn-pirata" onclick="toggleGaveta('gaveta-taverna')">⚖️ Taverna</button>
+          <button class="btn-pirata" onclick="toggleGaveta('gaveta-taverna')">⚖️ Taverna &amp; Baralho</button>
           <button class="btn-pirata" onclick="toggleGaveta('gaveta-logs')">📜 Diário</button>
           <button class="btn-pirata" id="btn-mestre-exp" style="display:none; background:#7f1d1d; border-color:#f87171;" onclick="toggleGaveta('gaveta-mestre')">👑 Mestre</button>
         </div>
       </div>
 
-      <!-- PALCO DO BAÚ / ENIGMA INTERATIVO -->
       <div id="box-evento-exploracao"></div>
 
       <div class="painel-acao-combate">
         <div style="text-align:left;">
-          <strong style="font-family:'Cinzel',serif; color:#fca5a5; font-size:1rem;">⚔️ Oponentes à Espreita:</strong>
-          <div id="exp-lista-inimigos" style="font-size:0.95rem; color:var(--pergaminho); margin-top:3px;">
-            Capitão Morgano — Corsário (VLC 4)
-          </div>
+          <strong style="font-family:'Cinzel',serif; color:#fca5a5; font-size:0.96rem;">⚔️ Oponentes à Espreita:</strong>
+          <div id="exp-lista-inimigos" style="font-size:0.92rem; color:var(--pergaminho); margin-top:3px;"></div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn-pirata" style="background:linear-gradient(180deg, #b91c1c, #7f1d1d); border-color:#fca5a5; font-size:0.86rem;" onclick="iniciarCombateServidor('')">
-            ⚔️ Iniciar Combate (Ordem por VLC)
-          </button>
-        </div>
+        <button class="btn-pirata" style="background:linear-gradient(180deg, #b91c1c, #7f1d1d); border-color:#fca5a5; font-size:0.84rem;" onclick="iniciarCombateServidor('')">
+          ⚔️ Iniciar Combate (Comprar 4 Cartas)
+        </button>
       </div>
 
       <div class="grid-herois" id="lista-herois-selecao"></div>
     </div>
   </section>
 
-  <!-- TELA 2: MESA DE BATALHA -->
+  <!-- ==================== TELA 2: MESA DE BATALHA ==================== -->
   <div id="mesa-batalha" class="tema-porto">
-    <!-- TAPETE DE BATALHA (PLAYMAT VITRAL DO PERSONAGEM ATIVO) -->
     <div id="playmat-personagem" class="playmat-personagem"></div>
-
-    <svg class="cenografia-svg-fundo" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="600" cy="175" r="95" fill="#d4af37" fill-opacity="0.22" stroke="#ffe48f" stroke-width="1.5"/>
-      <path d="M130 290 L270 290 L250 335 L150 335 Z" fill="#05070a"/>
-      <rect x="196" y="165" width="6" height="125" fill="#05070a"/>
-      <path d="M202 175 Q255 215 202 260 Z" fill="#080b10" stroke="#d4af37" stroke-opacity="0.35"/>
-      <path d="M880 340 L940 235 L985 275 L1045 200 L1130 340 Z" fill="#05070a"/>
-      <path d="M0 340 Q150 325 300 340 T600 340 T900 340 T1200 340 L1200 375 L0 375 Z" fill="#07111a"/>
-    </svg>
-
-    <div class="cenario-camada-viva" id="camada-viva">
-      <div class="luz-tocha esq"></div>
-      <div class="luz-tocha dir"></div>
-    </div>
 
     <div class="tabuleiro-arena">
       <div class="zona-topo-inimigo">
-        <div style="display:flex; align-items:center; gap:6px;">
+        <div style="display:flex; align-items:center; gap:5px;">
           <button class="btn-pirata" onclick="voltarExploracao()" title="Voltar para Exploração">🧭</button>
-          <button class="btn-pirata btn-toggle-som" onclick="alternarAudioGlobal()" title="Ativar/Silenciar Áudio">🔊</button>
-          <button class="btn-pirata" id="btn-auto-troca" onclick="alternarAutoTrocaTela()" title="Alterna automaticamente entre os jogadores">
-            🖥️ Mesa: ON
-          </button>
-          <span id="badge-rodada" style="font-family:'Cinzel',serif; color:var(--ouro-brilho); background:rgba(0,0,0,0.8); padding:5px 10px; border-radius:14px; border:1px solid var(--ouro); font-size:0.74rem;">
-            R1
-          </span>
+          <button class="btn-pirata" id="btn-auto-troca" onclick="alternarAutoTrocaTela()">🖥️ Mesa: ON</button>
+          <span id="badge-rodada" style="font-family:'Cinzel',serif; color:var(--ouro-brilho); background:rgba(0,0,0,0.8); padding:4px 9px; border-radius:14px; border:1px solid var(--ouro); font-size:0.72rem;">R1</span>
         </div>
 
         <div class="barra-iniciativa" id="barra-iniciativa"></div>
 
         <div style="display:flex; gap:5px;">
-          <button class="btn-pirata" id="btn-ver-vitral" style="display:none;" onclick="alternarInspecionarVitral()" title="Ver arte do vitral completa">👁️ Vitral</button>
+          <button class="btn-pirata" id="btn-ver-vitral" style="display:none;" onclick="alternarInspecionarVitral()">👁️ Vitral</button>
           <button class="btn-pirata" id="btn-improviso-batalha" onclick="abrirModalSolicitarImproviso()">🎭 Improviso (1/1)</button>
           <button class="btn-pirata" onclick="toggleGaveta('gaveta-logs')">📜</button>
           <button class="btn-pirata" id="btn-painel-mestre" style="display:none; background:#7f1d1d; border-color:#f87171;" onclick="toggleGaveta('gaveta-mestre')">👑 Mestre</button>
@@ -1366,17 +896,17 @@
 
       <aside class="coluna-direita">
         <div class="placar-poder">
-          <div style="font-family:'Cinzel',serif; font-size:0.68rem; color:#f5b7b1;">TURNO ATUAL</div>
-          <div style="font-family:'Cinzel',serif; font-size:0.88rem; font-weight:700; color:var(--ouro-brilho); margin-top:2px;" id="nome-turno-lateral">Lua</div>
+          <div style="font-family:'Cinzel',serif; font-size:0.66rem; color:#f5b7b1;">TURNO ATUAL</div>
+          <div style="font-family:'Cinzel',serif; font-size:0.86rem; font-weight:700; color:var(--ouro-brilho); margin-top:2px;" id="nome-turno-lateral">Lua</div>
         </div>
 
-        <button class="medalhao-turno" onclick="encerrarTurno()">
-          <span style="font-size:1.65rem;">☸️</span>
+        <button class="medalhao-turno" onclick="iniciarFluxoPassarTurno()">
+          <span style="font-size:1.55rem;">⚓</span>
           <span>PASSAR<br>TURNO</span>
         </button>
 
         <div class="placar-poder">
-          <div style="font-family:'Cinzel',serif; font-size:0.68rem; color:var(--pergaminho-escuro);" id="badge-cenario-lateral">Porto Pirata</div>
+          <div style="font-family:'Cinzel',serif; font-size:0.65rem; color:var(--pergaminho-escuro);" id="badge-cenario-lateral">Porto Pirata</div>
         </div>
       </aside>
 
@@ -1387,15 +917,59 @@
     </div>
   </div>
 
-  <!-- MODAL DO JOGADOR: SOLICITAR IMPROVISO NARRATIVO -->
+  <!-- ==================== RITUAL DO MOMENTO DA ÂNCORA ==================== -->
+  <div id="overlay-ancora">
+    <h2 class="titulo-epico" style="font-size:1.65rem; margin-bottom:6px;">⚓ Momento da Âncora</h2>
+    <p id="subtitulo-ancora" style="font-size:1.05rem; color:var(--pergaminho); max-width:560px; margin-bottom:18px;">
+      Escolha <strong>1 carta</strong> para ancorar na sua mão para a próxima rodada — as demais irão para o descarte.
+    </p>
+    <div id="lista-cartas-ancora" style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-bottom:20px;"></div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-pirata" style="background:linear-gradient(180deg, #15803d, #14532d); border-color:#4ade80; font-size:0.88rem; padding:10px 18px;" onclick="confirmarAncoraEDescartar()">
+        ⚓ Confirmar Escolha &amp; Encerrar Turno
+      </button>
+      <button class="btn-pirata" style="background:#3b1316;" onclick="fecharModalAncora()">Voltar ao Turno</button>
+    </div>
+  </div>
+
+  <!-- ==================== TELA DE VITÓRIA & DRAFT ÀS CEGAS ==================== -->
+  <div id="tela-vitoria" class="tela-fim-combate">
+    <div style="max-width:960px; margin:0 auto;">
+      <h1 class="titulo-epico" style="font-size:2rem; margin-bottom:6px;">🏆 Vitória nos Sete Mares!</h1>
+      <p style="font-size:1.05rem; color:var(--pergaminho); margin-bottom:16px;">
+        Cada pirata recebeu <strong>+10g de Ouro</strong>! Escolha <strong>1 carta misteriosa</strong> (pela cor da borda) ou recuse para ganhar <strong>+12g extras</strong>:
+      </p>
+      <div id="container-draft-vitoria"></div>
+      <button class="btn-pirata" style="margin-top:16px; background:linear-gradient(180deg, #15803d, #14532d); border-color:#4ade80; font-size:0.92rem; padding:10px 22px;" onclick="voltarExploracao()">
+        🧭 Concluir Recompensas &amp; Voltar à Exploração
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== TELA DE DERROTA NARRATIVA ==================== -->
+  <div id="tela-derrota" class="tela-fim-combate">
+    <div style="max-width:620px; margin:0 auto; background:rgba(22, 8, 10, 0.95); border:2px solid #dc2626; border-radius:18px; padding:28px;">
+      <div style="font-size:3rem; margin-bottom:8px;">🌑</div>
+      <h1 style="font-family:'Cinzel Decorative',serif; color:#fca5a5; font-size:1.85rem; margin-bottom:10px;">
+        A Tripulação Caiu em Combate
+      </h1>
+      <p style="font-size:1.08rem; color:var(--pergaminho); line-height:1.5; margin-bottom:18px;">
+        Nas crônicas dos Sete Mares, a derrota não é o fim da jornada — vocês foram capturados, jogados à deriva ou forçados a recuar. Ouça a narração do <strong>Mestre</strong> antes de prosseguir!
+      </p>
+      <button class="btn-pirata" style="background:linear-gradient(180deg, #7f1d1d, #450a0a); border-color:#fca5a5; font-size:0.9rem; padding:10px 20px;" onclick="voltarExploracao()">
+        🧭 Continuar Crônica (Retornar Feridos à Exploração)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL SOLICITAR IMPROVISO ==================== -->
   <div class="modal-dado-overlay" id="modal-solicitar-improviso">
     <div class="modal-dado-box">
       <h3 style="color:var(--ouro-brilho); margin-bottom:6px;">🎭 Solicitar Improviso Narrativo</h3>
-      <p style="font-size:0.95rem; color:var(--pergaminho-escuro); margin-bottom:10px;">
-        Explique ao Mestre o que <strong id="nome-pirata-improviso" style="color:var(--ouro-brilho);">Lua</strong> pretende fazer e role o <strong>d20 físico</strong> na mesa!
+      <p style="font-size:0.94rem; color:var(--pergaminho-escuro); margin-bottom:10px;">
+        Explique ao Mestre o que <strong id="nome-pirata-improviso" style="color:var(--ouro-brilho);">Lua</strong> vai fazer e role o <strong>d20 físico</strong>!
       </p>
-      <div id="aviso-bonus-improviso-jogador" style="font-size:0.85rem; color:#4ade80; margin-bottom:8px;"></div>
-      <input id="texto-pedido-improviso" class="input-pirata" placeholder="Descreva sua ação (ex: Cortar a corda do lustre)">
+      <input id="texto-pedido-improviso" class="input-pirata" placeholder="Ex: Cortar a corda da vela para derrubar os inimigos">
       <div style="display:flex; gap:8px; margin-top:8px;">
         <button class="btn-pirata" style="flex:1; background:#14532d; border-color:#4ade80;" onclick="enviarSolicitacaoImproviso()">🎲 Enviar ao Mestre</button>
         <button class="btn-pirata" style="background:#3b1316;" onclick="fecharModalImproviso()">Cancelar</button>
@@ -1403,7 +977,7 @@
     </div>
   </div>
 
-  <!-- GAVETA 1: DIÁRIO DE BORDO -->
+  <!-- ==================== GAVETA 1: DIÁRIO DE BORDO ==================== -->
   <div class="gaveta-modal" id="gaveta-logs">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="color:var(--ouro-brilho);">📜 Diário de Bordo</h3>
@@ -1412,33 +986,49 @@
     <div id="lista-logs"></div>
   </div>
 
-  <!-- GAVETA 2: TAVERNA DO JOGADOR -->
+  <!-- ==================== GAVETA 2: TAVERNA, FORJA & QUEIMA DE CARTAS ==================== -->
   <div class="gaveta-modal" id="gaveta-taverna">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h3 style="color:var(--ouro-brilho);">⚖️ Taverna &amp; Forja</h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="color:var(--ouro-brilho);">⚖️ Taverna &amp; Baralho</h3>
       <button class="btn-pirata" style="padding:3px 9px;" onclick="toggleGaveta('gaveta-taverna')">✕</button>
     </div>
-    <p style="font-size:0.88rem; color:var(--pergaminho-escuro); margin-bottom:8px;">
-      Comprando para: <strong id="nome-pirata-taverna" style="color:var(--ouro-brilho);">Lua</strong>
-    </p>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <button class="btn-pirata" onclick="comprarLoja('pocao')">🧪 Elixir Pirata (+6 PV) — 15g</button>
-      <button class="btn-pirata" onclick="comprarLoja('tonico')">⚡ Tônico de Fôlego (+2 EP) — 15g</button>
-      <button class="btn-pirata" onclick="comprarLoja('forja')">🔨 Forjar Primeira Carta — 25g</button>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.45); padding:8px; border-radius:8px; margin-bottom:10px; border:1px solid rgba(212,175,55,0.4);">
+      <div>
+        <strong id="nome-pirata-taverna" style="color:var(--ouro-brilho); font-family:'Cinzel',serif;">Lua</strong>
+        <div id="info-ouro-taverna" style="font-size:0.85rem; color:#fde047;">💰 25g • Baralho: 8 cartas</div>
+      </div>
+      <select class="select-pirata" style="width:120px; margin-bottom:0;" id="select-heroi-taverna" onchange="heroiSelecionadoId = this.value; renderizarTudo();">
+        <option value="lua">Lua</option>
+        <option value="kyan">Kyan</option>
+        <option value="zafira">Zafira</option>
+      </select>
     </div>
+
+    <div style="display:flex; gap:4px; margin-bottom:10px;">
+      <button class="btn-pirata" style="flex:1; padding:5px;" onclick="abaTaverna='comprar'; renderizarTaverna();">🛒 Comprar</button>
+      <button class="btn-pirata" style="flex:1; padding:5px;" onclick="abaTaverna='forja'; renderizarTaverna();">🔨 Forjar (+)</button>
+      <button class="btn-pirata" style="flex:1; padding:5px;" onclick="abaTaverna='queimar'; renderizarTaverna();">🔥 Queimar</button>
+    </div>
+
+    <div id="conteudo-aba-taverna"></div>
   </div>
 
-  <!-- GAVETA 3: PAINEL EXCLUSIVO DO MESTRE -->
+  <!-- ==================== GAVETA 3: PAINEL EXCLUSIVO DO MESTRE ==================== -->
   <div class="gaveta-modal" id="gaveta-mestre">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="color:#fca5a5;">👑 Controle do Mestre</h3>
       <button class="btn-pirata" style="padding:3px 9px;" onclick="toggleGaveta('gaveta-mestre')">✕</button>
     </div>
 
     <div id="box-alerta-improviso-mestre"></div>
 
+    <button class="btn-pirata" style="width:100%; margin-bottom:10px; background:linear-gradient(180deg, #92400e, #451a03); border-color:#fbbf24;" onclick="forcarPassarTurnoMestre()">
+      ⏭️ Forçar Passar Turno (Controle Manual)
+    </button>
+
     <div style="background:rgba(0,0,0,0.45); border:1px solid rgba(212,175,55,0.4); border-radius:8px; padding:8px; margin-bottom:10px;">
-      <label style="font-size:0.78rem; color:var(--ouro-brilho); display:block; margin-bottom:4px;">🎲 Registrar Rolagem d20 de Improviso:</label>
+      <label style="font-size:0.78rem; color:var(--ouro-brilho); display:block; margin-bottom:4px;">🎲 Calcular Teste d20 de Improviso:</label>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
         <select id="mestre-imp-pirata" class="select-pirata" style="margin-bottom:0;">
           <option value="lua">Lua</option>
@@ -1457,46 +1047,50 @@
       </div>
     </div>
 
-    <label style="font-size:0.82rem; color:var(--ouro-brilho);">🎯 Alvo (Pirata ou Inimigo) para PV / Buffs / Debuffs:</label>
+    <label style="font-size:0.82rem; color:var(--ouro-brilho);">🎯 Alvo (Pirata ou Inimigo):</label>
     <select id="select-entidade-mestre" class="select-pirata" onchange="aoMudarEntidadeMestre(this.value)"></select>
 
     <div style="background:rgba(0,0,0,0.45); border:1px solid rgba(212,175,55,0.4); border-radius:8px; padding:8px; margin-bottom:10px;">
       <div style="display:flex; gap:5px; align-items:center; margin-bottom:6px;">
-        <input id="mestre-valor-pv" type="number" min="1" value="5" class="input-pirata" style="width:62px; margin-bottom:0; text-align:center;">
-        <button class="btn-pirata" style="flex:1; background:#14532d; border-color:#4ade80;" onclick="ajustarEntidadeServidor('pv', 1)">💚 +Curar</button>
-        <button class="btn-pirata" style="flex:1; background:#7f1d1d; border-color:#f87171;" onclick="ajustarEntidadeServidor('pv', -1)">💔 -Dano</button>
+        <input id="mestre-valor-pv" type="number" min="1" value="5" class="input-pirata" style="width:60px; margin-bottom:0; text-align:center;">
+        <button class="btn-pirata" style="flex:1; background:#14532d; border-color:#4ade80;" onclick="ajustarEntidadeServidor('pv', 1)">💚 +PV</button>
+        <button class="btn-pirata" style="flex:1; background:#7f1d1d; border-color:#f87171;" onclick="ajustarEntidadeServidor('pv', -1)">💔 -PV</button>
         <button class="btn-pirata" style="background:#0f4c81; border-color:#7dd3fc;" onclick="ajustarEntidadeServidor('pvMax', 1)">✨ Máx</button>
       </div>
 
-      <label style="font-size:0.75rem; color:var(--pergaminho-escuro); display:block; margin-bottom:4px;">⚡ Buffs &amp; Debuffs Narrativos:</label>
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:4px;">
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem;" onclick="ajustarEntidadeServidor('atk', 2)">+2 ATK</button>
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem;" onclick="ajustarEntidadeServidor('def', 2)">+2 DEF</button>
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem;" onclick="ajustarEntidadeServidor('vlc', 2)">+2 VLC</button>
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem; background:#450a0a;" onclick="ajustarEntidadeServidor('atk', -2)">-2 ATK</button>
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem; background:#450a0a;" onclick="ajustarEntidadeServidor('def', -2)">-2 DEF</button>
-        <button class="btn-pirata" style="padding:4px; font-size:0.7rem; background:#450a0a;" onclick="ajustarEntidadeServidor('vlc', -2)">-2 VLC</button>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; margin-bottom:6px;">
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem;" onclick="ajustarEntidadeServidor('atk', 2)">+2 ATK</button>
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem;" onclick="ajustarEntidadeServidor('def', 2)">+2 DEF</button>
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem;" onclick="ajustarEntidadeServidor('vlc', 2)">+2 VLC</button>
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem; background:#450a0a;" onclick="ajustarEntidadeServidor('atk', -2)">-2 ATK</button>
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem; background:#450a0a;" onclick="ajustarEntidadeServidor('def', -2)">-2 DEF</button>
+        <button class="btn-pirata" style="padding:4px; font-size:0.68rem; background:#450a0a;" onclick="ajustarEntidadeServidor('vlc', -2)">-2 VLC</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; border-top:1px solid rgba(255,255,255,0.12); padding-top:6px;">
+        <button class="btn-pirata" style="background:#450a0a; border-color:#ef4444; font-size:0.68rem;" onclick="confirmarMorteNarrativa()">
+          🕯️ Morte Narrativa
+        </button>
+        <button class="btn-pirata" style="background:#14532d; border-color:#4ade80; font-size:0.68rem;" onclick="ajustarEntidadeServidor('desfazer_morte', 0)">
+          🕊️ Desfazer Morte
+        </button>
       </div>
     </div>
 
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:10px;">
       <button class="btn-pirata" onclick="acaoMestreHeroi('nivel')">⭐ +1 Nível Pirata</button>
       <button class="btn-pirata" onclick="acaoMestreHeroi('ouro')">💰 +15 Ouro Pirata</button>
-      <button class="btn-pirata" onclick="acaoMestreHeroi('fruta')">🍎 Fruta (+2 ATK)</button>
+      <button class="btn-pirata" onclick="acaoMestreHeroi('fruta')">🍎 Dar Fruta (+Carta)</button>
       <button class="btn-pirata" onclick="acaoMestreHeroi('bonusDado')">🎲 +3 Bônus Imp.</button>
     </div>
 
-    <label style="font-size:0.82rem; color:#fbbf24;">🔒 Gerar Obstáculo de Exploração:</label>
-    <div style="display:flex; gap:5px; margin-bottom:10px;">
-      <input id="exp-novo-titulo" class="input-pirata" style="margin-bottom:0;" placeholder="Ex: Portão Selado / Baú">
-      <button class="btn-pirata" style="background:#78350f; border-color:#fbbf24;" onclick="criarEventoExploracaoMestre()">Criar</button>
-    </div>
+    <label style="font-size:0.82rem; color:var(--ouro-brilho);">💀 Oponentes em Campo:</label>
+    <div id="lista-inimigos-mestre" style="margin-bottom:8px;"></div>
 
-    <label style="font-size:0.82rem; color:var(--ouro-brilho);">💀 Adicionar Oponente na Fila:</label>
-    <input id="novo-ini-nome" class="input-pirata" placeholder="Nome (ex: Atirador do Cesto)">
+    <input id="novo-ini-nome" class="input-pirata" placeholder="Nome (ex: Escudeiro de Ferro)">
     <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px; margin-bottom:6px;">
       <input id="novo-ini-pv" type="number" class="input-pirata" placeholder="PV (35)">
-      <input id="novo-ini-atk" type="number" class="input-pirata" placeholder="ATK (4)">
+      <input id="novo-ini-atk" type="number" class="input-pirata" placeholder="ATK (5)">
       <input id="novo-ini-vlc" type="number" class="input-pirata" placeholder="VLC (4)">
     </div>
     <select id="novo-ini-arquetipo" class="select-pirata">
@@ -1505,9 +1099,9 @@
       <option value="fera">Baralho: Fera / Monstro Marinho</option>
       <option value="arcano">Baralho: Arcano / Feiticeiro</option>
     </select>
-    <div style="display:flex; gap:6px; margin-bottom:12px;">
-      <button class="btn-pirata" style="flex:1;" onclick="invocarInimigo(false)">➕ Adicionar</button>
-      <button class="btn-pirata" style="background:#5c1116;" onclick="invocarInimigo(true)">🔄 Substituir</button>
+    <div style="display:flex; gap:6px; margin-bottom:10px;">
+      <button class="btn-pirata" style="flex:1;" onclick="invocarInimigo(false)">➕ Colocar Inimigo</button>
+      <button class="btn-pirata" style="background:#5c1116;" onclick="invocarInimigo(true)">🔄 Substituir Todos</button>
     </div>
 
     <label style="font-size:0.82rem; color:var(--ouro-brilho);">🗺️ Cenário:</label>
@@ -1518,33 +1112,26 @@
       <option value="taverna">Taverna Subterrânea</option>
     </select>
 
-    <label style="font-size:0.82rem; color:var(--ouro-brilho);">📖 Campanha:</label>
+    <label style="font-size:0.82rem; color:var(--ouro-brilho);">📖 Save Contínuo &amp; Campanha:</label>
     <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
       <button class="btn-pirata" onclick="baixarSave()">💾 Baixar Save (.json)</button>
       <label class="btn-pirata" style="text-align:center; display:block;">
         📂 Carregar Save (.json)
         <input type="file" accept=".json" style="display:none;" onchange="carregarArquivoSave(event)">
       </label>
-      <button class="btn-pirata" style="background:#5c1116;" onclick="resetarBatalha()">🕊️ Reiniciar Campanha</button>
+      <button class="btn-pirata" style="background:#5c1116;" onclick="resetarBatalha()">🕊️ Reiniciar Campanha (Testes)</button>
     </div>
   </div>
 
-  <!-- MOTOR CANVAS 2D LEVE -->
-  <canvas id="canvas-vfx"></canvas>
-  <div id="camada-vfx-texto"></div>
-
   <script>
-    const CHAVE_SAVE = "cronicas_sete_mares_save_v14";
-    const CHAVE_SOM = "cronicas_sete_mares_som_ativo";
+    const CHAVE_SAVE = "cronicas_sete_mares_deckbuilder_v1";
 
-    /* TAPETES DE BATALHA (PLAYMATS) POR PERSONAGEM */
     const PLAYMATS_PERSONAGENS = {
       lua: "/imagens/lua-vitral.jpg",
       kyan: "/imagens/kyan-vitral.jpg",
       zafira: "/imagens/zafira-vitral.jpg"
     };
 
-    // Pré-carrega os vitrais uma única vez para evitar engasgos na troca de turno
     Object.values(PLAYMATS_PERSONAGENS).forEach(src => {
       const img = new Image();
       img.src = src;
@@ -1552,7 +1139,6 @@
 
     let estadoAtual = null;
     let ultimoEstadoJson = "";
-    let ultimoEventoIdExibido = 0;
     let heroiSelecionadoId = "lua";
     let inimigoSelecionadoId = "";
     let entidadeMestreId = "lua";
@@ -1560,30 +1146,31 @@
     let autoTrocaTela = true;
     let verificouRestauracaoInicial = false;
     let cliquesBrasao = 0;
-    let ultimoAlvoAtingidoId = "";
-    let cartaEmHoverEl = null;
-    let assinaturaEntidadesMestre = "";
     let ultimoPlaymatTurnoId = null;
     let inspecionandoVitral = false;
+    let abaTaverna = "comprar";
+    let cartasAncoraSelecionadas = new Set();
+
+    const iconesTipo = { ATAQUE: "⚔️", DEFESA: "🛡️", ARMADILHA: "🪤", SUPORTE: "✨", CONTROLE: "🌀", INIMIGO: "🩸" };
+
+    const svgsArquetipo = {
+      corsario: `<svg viewBox="0 0 80 80" width="58" height="58"><circle cx="40" cy="45" r="18" fill="#d9a066" stroke="#1c0d06" stroke-width="3"/><path d="M14 32 Q40 12 66 32 L60 40 Q40 26 20 40 Z" fill="#1c0d06" stroke="#f3c65f" stroke-width="2"/><path d="M56 58 L70 22" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/></svg>`,
+      atirador: `<svg viewBox="0 0 80 80" width="58" height="58"><circle cx="40" cy="44" r="16" fill="#cfa072" stroke="#1c0d06" stroke-width="3"/><rect x="14" y="54" width="52" height="8" rx="3" fill="#475569" stroke="#1c0d06" stroke-width="2"/></svg>`,
+      fera: `<svg viewBox="0 0 80 80" width="58" height="58"><path d="M22 44 C20 18, 60 18, 58 44 C64 56, 54 66, 40 62 C26 66, 16 56, 22 44 Z" fill="#0f766e" stroke="#1c0d06" stroke-width="3"/></svg>`,
+      arcano: `<svg viewBox="0 0 80 80" width="58" height="58"><path d="M18 62 L40 16 L62 62 Z" fill="#311042" stroke="#c084fc" stroke-width="3"/></svg>`
+    };
 
     function alternarInspecionarVitral() {
-      MotorAudioPirata.somCliqueBotao();
       inspecionandoVitral = !inspecionandoVitral;
-      const mesaEl = document.getElementById("mesa-batalha");
+      document.getElementById("mesa-batalha").classList.toggle("inspecionar-vitral", inspecionandoVitral);
       const btn = document.getElementById("btn-ver-vitral");
-
-      mesaEl.classList.toggle("inspecionar-vitral", inspecionandoVitral);
-      if (btn) {
-        btn.textContent = inspecionandoVitral ? "⚔️ Voltar Mesa" : "👁️ Vitral";
-        btn.style.borderColor = inspecionandoVitral ? "#4ade80" : "";
-      }
+      if (btn) btn.textContent = inspecionandoVitral ? "⚔️ Voltar Mesa" : "👁️ Vitral";
     }
 
     function atualizarPlaymatTurno() {
-      const mesaEl = document.getElementById("mesa-batalha");
       const playmatEl = document.getElementById("playmat-personagem");
       const btnVitral = document.getElementById("btn-ver-vitral");
-      if (!mesaEl || !playmatEl || !estadoAtual) return;
+      if (!playmatEl || !estadoAtual) return;
 
       const emCombate = estadoAtual.faseJogo === "COMBATE";
       const turno = estadoAtual.turnoAtual;
@@ -1592,803 +1179,20 @@
       if (turnoId === ultimoPlaymatTurnoId) return;
       ultimoPlaymatTurnoId = turnoId;
 
-      inspecionandoVitral = false;
-      mesaEl.classList.remove("inspecionar-vitral");
-
       const imagemPlaymat = PLAYMATS_PERSONAGENS[turnoId];
       if (imagemPlaymat) {
         playmatEl.style.backgroundImage = `url('${imagemPlaymat}')`;
         playmatEl.classList.add("ativo");
-        mesaEl.classList.add("com-playmat");
-        if (btnVitral) {
-          btnVitral.style.display = "inline-block";
-          btnVitral.textContent = "👁️ Vitral";
-          btnVitral.style.borderColor = "";
-        }
+        if (btnVitral) btnVitral.style.display = "inline-block";
       } else {
         playmatEl.classList.remove("ativo");
-        mesaEl.classList.remove("com-playmat");
         if (btnVitral) btnVitral.style.display = "none";
       }
     }
 
-    /* =====================================================================
-       MOTOR DE ÁUDIO PIRATA & FANTASIA (WEB AUDIO API — ZERO TRAVAMENTOS)
-       ===================================================================== */
-    const MotorAudioPirata = (() => {
-      let ctx = null;
-      let masterGain = null;
-      let musicGain = null;
-      let sfxGain = null;
-      let bufferRuido = null;
-      let ativo = localStorage.getItem(CHAVE_SOM) !== "0";
-      let trilhaAtual = "";
-      let timerMusica = null;
-      let passoSequencia = 0;
-      let proximoTempoNota = 0;
-      let ultimoHoverSom = 0;
-
-      const NOTAS = {
-        D2: 73.42, A2: 110.00, C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, C4: 261.63,
-        D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46
-      };
-
-      const MELODIA_EXPLORACAO = [
-        { mel: NOTAS.D4, baix: NOTAS.D2, dur: 0.34 },
-        { mel: NOTAS.F4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.A4, baix: NOTAS.A2, dur: 0.34 },
-        { mel: NOTAS.G4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.F4, baix: NOTAS.C3, dur: 0.34 },
-        { mel: NOTAS.E4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.D4, baix: NOTAS.D2, dur: 0.50 },
-        { mel: 0, baix: NOTAS.A2, dur: 0.25 },
-
-        { mel: NOTAS.F4, baix: NOTAS.F3, dur: 0.34 },
-        { mel: NOTAS.A4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.C5, baix: NOTAS.C3, dur: 0.34 },
-        { mel: NOTAS.Bb4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.A4, baix: NOTAS.A2, dur: 0.34 },
-        { mel: NOTAS.G4, baix: 0, dur: 0.17 },
-        { mel: NOTAS.A4, baix: NOTAS.D2, dur: 0.50 },
-        { mel: 0, baix: NOTAS.A2, dur: 0.25 }
-      ];
-
-      const MELODIA_COMBATE = [
-        { mel: NOTAS.D4, baix: NOTAS.D2, tambor: "BUM", dur: 0.18 },
-        { mel: NOTAS.D4, baix: 0, tambor: "TAK", dur: 0.18 },
-        { mel: NOTAS.F4, baix: NOTAS.D2, tambor: "", dur: 0.18 },
-        { mel: NOTAS.A4, baix: NOTAS.A2, tambor: "BUM", dur: 0.18 },
-        { mel: NOTAS.A4, baix: 0, tambor: "TAK", dur: 0.18 },
-        { mel: NOTAS.Bb4, baix: NOTAS.A2, tambor: "TAK", dur: 0.18 },
-
-        { mel: NOTAS.A4, baix: NOTAS.F3, tambor: "BUM", dur: 0.18 },
-        { mel: NOTAS.G4, baix: 0, tambor: "TAK", dur: 0.18 },
-        { mel: NOTAS.F4, baix: NOTAS.C3, tambor: "", dur: 0.18 },
-        { mel: NOTAS.E4, baix: NOTAS.A2, tambor: "BUM", dur: 0.36 },
-        { mel: NOTAS.C4, baix: NOTAS.A2, tambor: "TAK", dur: 0.18 },
-
-        { mel: NOTAS.D4, baix: NOTAS.D2, tambor: "BUM", dur: 0.18 },
-        { mel: NOTAS.F4, baix: 0, tambor: "TAK", dur: 0.18 },
-        { mel: NOTAS.A4, baix: NOTAS.D2, tambor: "", dur: 0.18 },
-        { mel: NOTAS.D5, baix: NOTAS.Bb3, tambor: "BUM", dur: 0.36 },
-        { mel: NOTAS.C5, baix: NOTAS.A2, tambor: "TAK", dur: 0.18 },
-
-        { mel: NOTAS.Bb4, baix: NOTAS.G3, tambor: "BUM", dur: 0.18 },
-        { mel: NOTAS.A4, baix: 0, tambor: "TAK", dur: 0.18 },
-        { mel: NOTAS.G4, baix: NOTAS.A2, tambor: "", dur: 0.18 },
-        { mel: NOTAS.A4, baix: NOTAS.D2, tambor: "BUM", dur: 0.54 }
-      ];
-
-      function garantirContexto() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return false;
-          ctx = new AudioCtx();
-
-          masterGain = ctx.createGain();
-          masterGain.gain.value = ativo ? 0.65 : 0;
-          masterGain.connect(ctx.destination);
-
-          musicGain = ctx.createGain();
-          musicGain.gain.value = 0.24;
-          musicGain.connect(masterGain);
-
-          sfxGain = ctx.createGain();
-          sfxGain.gain.value = 0.72;
-          sfxGain.connect(masterGain);
-
-          const tamanhoBuffer = Math.floor(ctx.sampleRate * 1.5);
-          bufferRuido = ctx.createBuffer(1, tamanhoBuffer, ctx.sampleRate);
-          const dados = bufferRuido.getChannelData(0);
-          for (let i = 0; i < tamanhoBuffer; i++) {
-            dados[i] = Math.random() * 2 - 1;
-          }
-        }
-        if (ctx.state === "suspended") {
-          ctx.resume();
-        }
-        return true;
-      }
-
-      function tocarNotaCorda(freq, inicio, duracao, volume, tipoOnda = "triangle") {
-        if (!freq || !ctx) return;
-        const osc = ctx.createOscillator();
-        const filtro = ctx.createBiquadFilter();
-        const env = ctx.createGain();
-
-        osc.type = tipoOnda;
-        osc.frequency.setValueAtTime(freq, inicio);
-
-        filtro.type = "lowpass";
-        filtro.frequency.setValueAtTime(freq * 3.8, inicio);
-        filtro.frequency.exponentialRampToValueAtTime(freq * 1.2, inicio + duracao);
-
-        env.gain.setValueAtTime(0.0001, inicio);
-        env.gain.linearRampToValueAtTime(volume, inicio + 0.018);
-        env.gain.exponentialRampToValueAtTime(0.0001, inicio + duracao * 1.35);
-
-        osc.connect(filtro);
-        filtro.connect(env);
-        env.connect(musicGain);
-
-        osc.start(inicio);
-        osc.stop(inicio + duracao * 1.4);
-      }
-
-      function tocarTamborGuerra(inicio, tipo) {
-        if (!tipo || !ctx) return;
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = "sine";
-
-        if (tipo === "BUM") {
-          osc.frequency.setValueAtTime(115, inicio);
-          osc.frequency.exponentialRampToValueAtTime(42, inicio + 0.16);
-          env.gain.setValueAtTime(0.45, inicio);
-          env.gain.exponentialRampToValueAtTime(0.001, inicio + 0.22);
-        } else {
-          osc.frequency.setValueAtTime(195, inicio);
-          osc.frequency.exponentialRampToValueAtTime(85, inicio + 0.09);
-          env.gain.setValueAtTime(0.22, inicio);
-          env.gain.exponentialRampToValueAtTime(0.001, inicio + 0.11);
-        }
-
-        osc.connect(env);
-        env.connect(musicGain);
-        osc.start(inicio);
-        osc.stop(inicio + 0.24);
-      }
-
-      function agendarPassoMusica() {
-        if (!ativo || !ctx || ctx.state !== "running" || document.hidden) return;
-        const horizonte = ctx.currentTime + 0.25;
-
-        while (proximoTempoNota < horizonte) {
-          if (trilhaAtual === "COMBATE") {
-            const passo = MELODIA_COMBATE[passoSequencia % MELODIA_COMBATE.length];
-            tocarNotaCorda(passo.mel, proximoTempoNota, passo.dur, 0.28, "sawtooth");
-            tocarNotaCorda(passo.baix, proximoTempoNota, passo.dur * 1.2, 0.34, "triangle");
-            tocarTamborGuerra(proximoTempoNota, passo.tambor);
-            proximoTempoNota += passo.dur;
-          } else {
-            const passo = MELODIA_EXPLORACAO[passoSequencia % MELODIA_EXPLORACAO.length];
-            tocarNotaCorda(passo.mel, proximoTempoNota, passo.dur, 0.26, "triangle");
-            tocarNotaCorda(passo.baix, proximoTempoNota, passo.dur * 1.4, 0.30, "sine");
-            proximoTempoNota += passo.dur;
-          }
-          passoSequencia++;
-        }
-      }
-
-      function iniciarAgendador() {
-        if (timerMusica) return;
-        proximoTempoNota = ctx.currentTime + 0.05;
-        timerMusica = setInterval(agendarPassoMusica, 90);
-      }
-
-      function definirTrilha(novaTrilha) {
-        if (trilhaAtual === novaTrilha) return;
-        trilhaAtual = novaTrilha;
-        passoSequencia = 0;
-        if (ctx && ctx.state === "running") {
-          proximoTempoNota = ctx.currentTime + 0.06;
-        }
-      }
-
-      function tocarRuidoFiltrado(duracao, freqInicial, freqFinal, tipoFiltro, volume) {
-        if (!ativo || !garantirContexto() || !bufferRuido) return;
-        const agora = ctx.currentTime;
-        const src = ctx.createBufferSource();
-        src.buffer = bufferRuido;
-
-        const filtro = ctx.createBiquadFilter();
-        filtro.type = tipoFiltro;
-        filtro.frequency.setValueAtTime(freqInicial, agora);
-        filtro.frequency.exponentialRampToValueAtTime(Math.max(40, freqFinal), agora + duracao);
-
-        const env = ctx.createGain();
-        env.gain.setValueAtTime(volume, agora);
-        env.gain.exponentialRampToValueAtTime(0.001, agora + duracao);
-
-        src.connect(filtro);
-        filtro.connect(env);
-        env.connect(sfxGain);
-
-        src.start(agora, Math.random() * 0.4, duracao);
-      }
-
-      function somHoverCarta() {
-        const agoraMs = performance.now();
-        if (agoraMs - ultimoHoverSom < 90) return;
-        ultimoHoverSom = agoraMs;
-        tocarRuidoFiltrado(0.055, 2400, 900, "bandpass", 0.14);
-      }
-
-      function somCliqueBotao() {
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(420, t);
-        osc.frequency.exponentialRampToValueAtTime(210, t + 0.06);
-        env.gain.setValueAtTime(0.22, t);
-        env.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
-        osc.connect(env);
-        env.connect(sfxGain);
-        osc.start(t);
-        osc.stop(t + 0.07);
-      }
-
-      function somEspada() {
-        tocarRuidoFiltrado(0.22, 3200, 450, "bandpass", 0.42);
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        [980, 1480].forEach(freq => {
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, t + 0.04);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.72, t + 0.28);
-          env.gain.setValueAtTime(0.18, t + 0.04);
-          env.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-          osc.connect(env);
-          env.connect(sfxGain);
-          osc.start(t + 0.04);
-          osc.stop(t + 0.31);
-        });
-      }
-
-      function somTiroCanhao() {
-        tocarRuidoFiltrado(0.45, 950, 75, "lowpass", 0.65);
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(160, t);
-        osc.frequency.exponentialRampToValueAtTime(34, t + 0.36);
-        env.gain.setValueAtTime(0.65, t);
-        env.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-        osc.connect(env);
-        env.connect(sfxGain);
-        osc.start(t);
-        osc.stop(t + 0.42);
-      }
-
-      function somFogo() {
-        tocarRuidoFiltrado(0.55, 650, 1800, "bandpass", 0.52);
-      }
-
-      function somEscudo() {
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        [330, 495, 660].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(f, t + idx * 0.04);
-          env.gain.setValueAtTime(0.24, t + idx * 0.04);
-          env.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
-          osc.connect(env);
-          env.connect(sfxGain);
-          osc.start(t + idx * 0.04);
-          osc.stop(t + 0.46);
-        });
-      }
-
-      function somCura() {
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        [440, 554.37, 659.25, 880].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, t + idx * 0.065);
-          env.gain.setValueAtTime(0.22, t + idx * 0.065);
-          env.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.065 + 0.38);
-          osc.connect(env);
-          env.connect(sfxGain);
-          osc.start(t + idx * 0.065);
-          osc.stop(t + idx * 0.065 + 0.4);
-        });
-      }
-
-      function somBauOuro() {
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        [1318.5, 1567.98, 2093].forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const env = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, t + idx * 0.055);
-          env.gain.setValueAtTime(0.22, t + idx * 0.055);
-          env.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.055 + 0.25);
-          osc.connect(env);
-          env.connect(sfxGain);
-          osc.start(t + idx * 0.055);
-          osc.stop(t + idx * 0.055 + 0.26);
-        });
-      }
-
-      function somAtaqueInimigo() {
-        tocarRuidoFiltrado(0.28, 800, 140, "lowpass", 0.5);
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(140, t);
-        osc.frequency.exponentialRampToValueAtTime(52, t + 0.28);
-        env.gain.setValueAtTime(0.32, t);
-        env.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-        osc.connect(env);
-        env.connect(sfxGain);
-        osc.start(t);
-        osc.stop(t + 0.31);
-      }
-
-      function somPassarTurno() {
-        if (!ativo || !garantirContexto()) return;
-        const t = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const env = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(784, t);
-        env.gain.setValueAtTime(0.22, t);
-        env.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
-        osc.connect(env);
-        env.connect(sfxGain);
-        osc.start(t);
-        osc.stop(t + 0.44);
-      }
-
-      function dispararPorEvento(ev) {
-        if (!ev) return;
-        const ef = (ev.efeitoEspecial || "").toUpperCase();
-        const tipo = (ev.tipo || "").toUpperCase();
-
-        if (ev.alvoId === "obj_exploracao") {
-          somBauOuro();
-        } else if (tipo === "INIMIGO") {
-          somAtaqueInimigo();
-        } else if (ef.includes("CHAMAS") || ef.includes("QUEIMADURA") || ef.includes("QUEIMAR")) {
-          somFogo();
-        } else if (ef.includes("CRITICO") || ef.includes("TIRO") || ef.includes("CANHAO")) {
-          somTiroCanhao();
-        } else if (tipo === "DEFESA") {
-          somEscudo();
-        } else if (tipo === "SUPORTE") {
-          somCura();
-        } else if (tipo === "ARMADILHA") {
-          somCliqueBotao();
-        } else {
-          somEspada();
-        }
-      }
-
-      function desbloquearNoToque() {
-        if (garantirContexto()) {
-          iniciarAgendador();
-        }
-      }
-
-      function alternarMute() {
-        ativo = !ativo;
-        localStorage.setItem(CHAVE_SOM, ativo ? "1" : "0");
-        if (ativo) {
-          garantirContexto();
-          iniciarAgendador();
-        }
-        if (masterGain && ctx) {
-          masterGain.gain.setTargetAtTime(ativo ? 0.65 : 0, ctx.currentTime, 0.04);
-        }
-        return ativo;
-      }
-
-      return {
-        isAtivo: () => ativo,
-        desbloquearNoToque,
-        alternarMute,
-        definirTrilha,
-        dispararPorEvento,
-        somHoverCarta,
-        somCliqueBotao,
-        somPassarTurno
-      };
-    })();
-
-    function atualizarBotoesAudio() {
-      const ligado = MotorAudioPirata.isAtivo();
-      document.querySelectorAll(".btn-toggle-som").forEach(btn => {
-        btn.textContent = btn.closest("#tela-exploracao")
-          ? (ligado ? "🔊 Som: ON" : "🔇 Mudo")
-          : (ligado ? "🔊" : "🔇");
-      });
-    }
-
-    function alternarAudioGlobal() {
-      MotorAudioPirata.alternarMute();
-      atualizarBotoesAudio();
-      if (MotorAudioPirata.isAtivo()) {
-        MotorAudioPirata.somCliqueBotao();
-      }
-    }
-
-    window.addEventListener("pointerdown", () => {
-      MotorAudioPirata.desbloquearNoToque();
-    }, { once: true });
-
-    const iconesTipo = { ATAQUE: "⚔️", DEFESA: "🛡️", ARMADILHA: "🪤", SUPORTE: "✨", INIMIGO: "🩸", EXPLORACAO: "🗝️" };
-
-    const svgsArquetipo = {
-      corsario: `<svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 34 Q40 12 68 34 L62 42 Q40 28 18 42 Z" fill="#1c0d06" stroke="#f3c65f" stroke-width="2.5"/>
-        <circle cx="40" cy="48" r="16" fill="#d9a066" stroke="#1c0d06" stroke-width="2.5"/>
-        <path d="M26 44 L44 48" stroke="#1c0d06" stroke-width="2.5"/>
-        <circle cx="33" cy="46" r="4" fill="#1c0d06"/>
-        <circle cx="47" cy="47" r="2.2" fill="#1c0d06"/>
-        <path d="M33 56 Q40 53 47 57" stroke="#1c0d06" stroke-width="2.5" fill="none"/>
-        <path d="M58 58 L72 22" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M54 53 L64 57" stroke="#d4af37" stroke-width="3"/>
-      </svg>`,
-      atirador: `<svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
-        <rect x="24" y="16" width="32" height="16" rx="4" fill="#29170c" stroke="#f3c65f" stroke-width="2"/>
-        <ellipse cx="40" cy="32" rx="24" ry="5" fill="#1c0d06" stroke="#f3c65f" stroke-width="2"/>
-        <circle cx="40" cy="46" r="15" fill="#cfa072" stroke="#1c0d06" stroke-width="2.5"/>
-        <circle cx="34" cy="44" r="2.5" fill="#1c0d06"/>
-        <circle cx="47" cy="44" r="4.5" fill="#38bdf8" stroke="#d4af37" stroke-width="2"/>
-        <rect x="14" y="56" width="52" height="8" rx="3" fill="#475569" stroke="#1c0d06" stroke-width="2"/>
-        <circle cx="67" cy="60" r="4" fill="#fb923c"/>
-      </svg>`,
-      fera: `<svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
-        <path d="M22 44 C20 18, 60 18, 58 44 C64 56, 54 66, 40 62 C26 66, 16 56, 22 44 Z" fill="#0f766e" stroke="#1c0d06" stroke-width="2.5"/>
-        <circle cx="33" cy="38" r="4" fill="#fef08a" stroke="#1c0d06" stroke-width="2"/>
-        <circle cx="47" cy="38" r="4" fill="#fef08a" stroke="#1c0d06" stroke-width="2"/>
-        <path d="M20 56 Q10 66 18 72 M32 60 Q28 72 36 74 M48 60 Q52 72 44 74 M60 56 Q70 66 62 72" stroke="#14b8a6" stroke-width="4" stroke-linecap="round" fill="none"/>
-      </svg>`,
-      arcano: `<svg viewBox="0 0 80 80" width="66" height="66" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 62 L40 16 L62 62 Z" fill="#311042" stroke="#c084fc" stroke-width="2.5"/>
-        <circle cx="40" cy="44" r="12" fill="#12071a" stroke="#a855f7" stroke-width="2"/>
-        <circle cx="36" cy="43" r="2.5" fill="#38bdf8"/>
-        <circle cx="44" cy="43" r="2.5" fill="#38bdf8"/>
-        <circle cx="62" cy="32" r="7" fill="#38bdf8" stroke="#ffe48f" stroke-width="2"/>
-      </svg>`
-    };
-
-    const svgBauTesouro = `<svg viewBox="0 0 80 80" width="58" height="58" xmlns="http://www.w3.org/2000/svg">
-      <rect x="14" y="26" width="52" height="38" rx="6" fill="#78350f" stroke="#1c0d06" stroke-width="3"/>
-      <path d="M14 38 L66 38" stroke="#fbbf24" stroke-width="4"/>
-      <path d="M22 26 L22 64 M58 26 L58 64" stroke="#d97706" stroke-width="4"/>
-      <rect x="33" y="33" width="14" height="16" rx="3" fill="#fde047" stroke="#1c0d06" stroke-width="2.5"/>
-      <circle cx="40" cy="40" r="2.5" fill="#1c0d06"/>
-    </svg>`;
-
-    const svgOrnamentoCanto = `<svg class="canto-ornamento canto-tl" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M2 30 L2 6 Q2 2 6 2 L30 2" stroke="#ffe48f" stroke-width="2.5"/>
-      <circle cx="7" cy="7" r="3" fill="#d4af37"/>
-    </svg>`;
-
-    /* =====================================================================
-       MOTOR CANVAS 2D OTIMIZADO (ZERO SHADOWBLUR + LOOP SOB DEMANDA)
-       ===================================================================== */
-    const canvasVfx = document.getElementById('canvas-vfx');
-    const ctxVfx = canvasVfx.getContext('2d', { alpha: true });
-    const MAX_PARTICULAS = 140;
-    let particulas = [];
-    let efeitosAtivos = [];
-    let loopAtivo = false;
-
-    function redimensionarCanvas() {
-      canvasVfx.width = window.innerWidth;
-      canvasVfx.height = window.innerHeight;
-    }
-    window.addEventListener('resize', redimensionarCanvas);
-    redimensionarCanvas();
-
-    function iniciarLoopCanvas() {
-      if (!loopAtivo) {
-        loopAtivo = true;
-        requestAnimationFrame(loopRenderCanvas);
-      }
-    }
-
-    function obterCentroElemento(seletor, fallbackX, fallbackY) {
-      const el = document.querySelector(seletor);
-      if (el) {
-        const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) {
-          return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.5 };
-        }
-      }
-      return { x: fallbackX, y: fallbackY };
-    }
-
-    function criarParticulasExplosao(x, y, qtd, cores, velMin, velMax, tamMin, tamMax, vidaMax, gravidade = 0.08) {
-      if (particulas.length >= MAX_PARTICULAS) return;
-      const disponivel = Math.min(qtd, MAX_PARTICULAS - particulas.length);
-      for (let i = 0; i < disponivel; i++) {
-        const ang = Math.random() * 6.28318;
-        const vel = velMin + Math.random() * (velMax - velMin);
-        particulas.push({
-          x, y,
-          vx: Math.cos(ang) * vel,
-          vy: Math.sin(ang) * vel,
-          cor: cores[(Math.random() * cores.length) | 0],
-          tam: tamMin + Math.random() * (tamMax - tamMin),
-          vida: 0,
-          vidaMax: vidaMax * (0.7 + Math.random() * 0.4),
-          gravidade
-        });
-      }
-      iniciarLoopCanvas();
-    }
-
-    function dispararEfeitoVisualCanvas(ev) {
-      if (!ev || !ev.mensagem) return;
-      const ef = (ev.efeitoEspecial || '').toUpperCase();
-      const tipo = (ev.tipo || '').toUpperCase();
-      const isInimigo = tipo === 'INIMIGO';
-
-      const posHeroi = obterCentroElemento('#card-comandante-heroi', window.innerWidth * 0.25, window.innerHeight * 0.65);
-      const posAlvoIni = obterCentroElemento(`[data-entidade-id="${ev.alvoId}"]`, window.innerWidth * 0.55, window.innerHeight * 0.32);
-      const posIniComandante = obterCentroElemento('#card-comandante-inimigo', window.innerWidth * 0.22, window.innerHeight * 0.30);
-
-      const origem = isInimigo ? posIniComandante : posHeroi;
-      const destino = isInimigo ? posHeroi : (tipo === 'DEFESA' || tipo === 'SUPORTE' ? posHeroi : posAlvoIni);
-
-      efeitosAtivos.push({
-        tipo: 'LINHA_TRACEJADA',
-        x1: origem.x, y1: origem.y,
-        x2: destino.x, y2: destino.y,
-        cor: isInimigo ? '#ef4444' : '#ffe48f',
-        t: 0, duracao: 24
-      });
-
-      if (ef.includes('CHAMAS') || ef.includes('QUEIMADURA') || ef.includes('QUEIMAR')) {
-        efeitosAtivos.push({ tipo: 'JATO_FOGO', x1: origem.x, y1: origem.y, x2: destino.x, y2: destino.y, t: 0, duracao: 34 });
-      }
-      else if (ef.includes('CRITICO') || ef.includes('TIRO') || ef.includes('CANHAO')) {
-        efeitosAtivos.push({ tipo: 'PROJETIL_BALA', x1: origem.x, y1: origem.y, x2: destino.x, y2: destino.y, t: 0, duracao: 18 });
-      }
-      else if (tipo === 'DEFESA') {
-        efeitosAtivos.push({ tipo: 'ESCUDO_HEXAGONAL', x: destino.x, y: destino.y, t: 0, duracao: 36 });
-        criarParticulasExplosao(destino.x, destino.y, 26, ['#38bdf8', '#7dd3fc', '#ffffff'], 1.5, 5, 2.5, 5, 30, -0.04);
-      }
-      else if (tipo === 'SUPORTE') {
-        efeitosAtivos.push({ tipo: 'ESPIRAL_CURA', x: destino.x, y: destino.y, t: 0, duracao: 36 });
-        criarParticulasExplosao(destino.x, destino.y, 28, ['#4ade80', '#fde047', '#ffffff'], 1, 4.2, 2.5, 5, 34, -0.08);
-      }
-      else if (isInimigo) {
-        efeitosAtivos.push({ tipo: 'GOLPE_INIMIGO_GARRA', x1: origem.x, y1: origem.y, x2: destino.x, y2: destino.y, t: 0, duracao: 24 });
-      }
-      else {
-        efeitosAtivos.push({ tipo: 'CORTE_CRUZADO', x1: origem.x, y1: origem.y, x2: destino.x, y2: destino.y, t: 0, duracao: 24 });
-      }
-
-      iniciarLoopCanvas();
-
-      if (ev.valorDestaque) {
-        const num = document.createElement('div');
-        num.className = 'dano-flutuante-alvo';
-        num.style.left = destino.x + 'px';
-        num.style.top = (destino.y - 18) + 'px';
-        num.style.color = (tipo === 'SUPORTE' || tipo === 'DEFESA') ? '#4ade80' : (isInimigo ? '#ff6b6b' : '#ffe48f');
-        num.textContent = ev.valorDestaque;
-        document.getElementById('camada-vfx-texto').appendChild(num);
-        setTimeout(() => num.remove(), 1400);
-      }
-    }
-
-    function loopRenderCanvas() {
-      ctxVfx.clearRect(0, 0, canvasVfx.width, canvasVfx.height);
-
-      if (cartaEmHoverEl && inimigoSelecionadoId && estadoAtual && estadoAtual.faseJogo === 'COMBATE') {
-        const rCarta = cartaEmHoverEl.getBoundingClientRect();
-        const posAlvo = obterCentroElemento(`[data-entidade-id="${inimigoSelecionadoId}"]`, 0, 0);
-        if (rCarta.width > 0 && posAlvo.x > 0) {
-          ctxVfx.save();
-          ctxVfx.setLineDash([10, 8]);
-          ctxVfx.lineDashOffset = -(performance.now() * 0.045) % 36;
-          ctxVfx.strokeStyle = 'rgba(255, 236, 179, 0.92)';
-          ctxVfx.lineWidth = 3.5;
-          ctxVfx.beginPath();
-          ctxVfx.moveTo(rCarta.left + rCarta.width * 0.5, rCarta.top + 10);
-          ctxVfx.lineTo(posAlvo.x, posAlvo.y);
-          ctxVfx.stroke();
-
-          ctxVfx.fillStyle = '#ffe48f';
-          ctxVfx.beginPath();
-          ctxVfx.arc(posAlvo.x, posAlvo.y, 6, 0, 6.28318);
-          ctxVfx.fill();
-          ctxVfx.restore();
-        }
-      }
-
-      ctxVfx.save();
-      ctxVfx.globalCompositeOperation = 'lighter';
-
-      for (let i = efeitosAtivos.length - 1; i >= 0; i--) {
-        const ef = efeitosAtivos[i];
-        ef.t++;
-        const p = ef.t / ef.duracao;
-
-        if (ef.tipo === 'LINHA_TRACEJADA') {
-          ctxVfx.save();
-          ctxVfx.setLineDash([12, 8]);
-          ctxVfx.strokeStyle = ef.cor;
-          ctxVfx.globalAlpha = 1 - p;
-          ctxVfx.lineWidth = 4;
-          ctxVfx.beginPath();
-          ctxVfx.moveTo(ef.x1, ef.y1);
-          ctxVfx.lineTo(ef.x2, ef.y2);
-          ctxVfx.stroke();
-          ctxVfx.restore();
-        }
-        else if (ef.tipo === 'JATO_FOGO') {
-          const prog = Math.min(1, p * 1.4);
-          const cx = ef.x1 + (ef.x2 - ef.x1) * prog;
-          const cy = ef.y1 + (ef.y2 - ef.y1) * prog;
-          criarParticulasExplosao(cx, cy, 6, ['#fef08a', '#fb923c', '#ef4444'], 1, 4.5, 4, 11, 20, -0.07);
-          if (ef.t === Math.floor(ef.duracao * 0.65)) {
-            criarParticulasExplosao(ef.x2, ef.y2, 32, ['#fef08a', '#f97316', '#dc2626'], 2, 9.5, 4, 12, 26, -0.04);
-          }
-        }
-        else if (ef.tipo === 'PROJETIL_BALA') {
-          const prog = Math.min(1, p);
-          const cx = ef.x1 + (ef.x2 - ef.x1) * prog;
-          const cy = ef.y1 + (ef.y2 - ef.y1) * prog;
-
-          ctxVfx.strokeStyle = 'rgba(255, 243, 196, 0.85)';
-          ctxVfx.lineWidth = 5;
-          ctxVfx.beginPath();
-          ctxVfx.moveTo(ef.x1 + (cx - ef.x1) * 0.35, ef.y1 + (cy - ef.y1) * 0.35);
-          ctxVfx.lineTo(cx, cy);
-          ctxVfx.stroke();
-
-          ctxVfx.fillStyle = '#fffbeb';
-          ctxVfx.beginPath();
-          ctxVfx.arc(cx, cy, 7, 0, 6.28318);
-          ctxVfx.fill();
-
-          if (ef.t === ef.duracao) {
-            criarParticulasExplosao(ef.x2, ef.y2, 34, ['#ffffff', '#fde047', '#f97316'], 3, 11, 2.5, 6.5, 24, 0.12);
-          }
-        }
-        else if (ef.tipo === 'CORTE_CRUZADO') {
-          const alpha = 1 - p * p;
-          ctxVfx.save();
-          ctxVfx.translate(ef.x2, ef.y2);
-          const len1 = Math.min(1, p * 2.4) * 85;
-          ctxVfx.strokeStyle = `rgba(224, 242, 254, ${alpha})`;
-          ctxVfx.lineWidth = 6 * alpha;
-          ctxVfx.beginPath();
-          ctxVfx.moveTo(-len1, -len1);
-          ctxVfx.lineTo(len1, len1);
-          ctxVfx.stroke();
-
-          if (p > 0.18) {
-            const len2 = Math.min(1, (p - 0.18) * 2.4) * 85;
-            ctxVfx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
-            ctxVfx.lineWidth = 6 * alpha;
-            ctxVfx.beginPath();
-            ctxVfx.moveTo(len2, -len2);
-            ctxVfx.lineTo(-len2, len2);
-            ctxVfx.stroke();
-          }
-          ctxVfx.restore();
-
-          if (ef.t === 4) {
-            criarParticulasExplosao(ef.x2, ef.y2, 22, ['#ffffff', '#7dd3fc', '#fde047'], 2.5, 9, 2, 4.5, 20, 0.18);
-          }
-        }
-        else if (ef.tipo === 'ESCUDO_HEXAGONAL') {
-          const alpha = Math.sin(p * 3.14159);
-          const raio = 50 + p * 30;
-          ctxVfx.save();
-          ctxVfx.translate(ef.x, ef.y);
-          ctxVfx.rotate(p);
-          ctxVfx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-          ctxVfx.fillStyle = `rgba(14, 165, 233, ${alpha * 0.2})`;
-          ctxVfx.lineWidth = 3.5;
-          ctxVfx.beginPath();
-          for (let k = 0; k < 6; k++) {
-            const a = 1.04719 * k;
-            const px = Math.cos(a) * raio;
-            const py = Math.sin(a) * raio;
-            if (k === 0) ctxVfx.moveTo(px, py);
-            else ctxVfx.lineTo(px, py);
-          }
-          ctxVfx.closePath();
-          ctxVfx.fill();
-          ctxVfx.stroke();
-          ctxVfx.restore();
-        }
-        else if (ef.tipo === 'ESPIRAL_CURA') {
-          const ang = p * 16;
-          const r = 40 * (1 - p * 0.5);
-          criarParticulasExplosao(ef.x + Math.cos(ang) * r, ef.y + 24 - p * 70, 2, ['#4ade80', '#fde047'], 0.4, 1.4, 2.5, 4.5, 18, -0.05);
-        }
-        else if (ef.tipo === 'GOLPE_INIMIGO_GARRA') {
-          const alpha = 1 - p;
-          ctxVfx.save();
-          ctxVfx.translate(ef.x2, ef.y2);
-          ctxVfx.strokeStyle = `rgba(248, 113, 113, ${alpha})`;
-          ctxVfx.lineWidth = 5.5 * alpha;
-          for (let g = -1; g <= 1; g++) {
-            ctxVfx.beginPath();
-            ctxVfx.moveTo(-58 + g * 16, -48);
-            ctxVfx.lineTo(58 + g * 16, 48);
-            ctxVfx.stroke();
-          }
-          ctxVfx.restore();
-          if (ef.t === 3) {
-            criarParticulasExplosao(ef.x2, ef.y2, 24, ['#ef4444', '#fca5a5'], 2.5, 9, 2.5, 5.5, 22, 0.16);
-          }
-        }
-
-        if (ef.t >= ef.duracao) {
-          efeitosAtivos.splice(i, 1);
-        }
-      }
-
-      for (let i = particulas.length - 1; i >= 0; i--) {
-        const pt = particulas[i];
-        pt.vida++;
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += pt.gravidade;
-        pt.vx *= 0.96;
-
-        const alpha = 1 - pt.vida / pt.vidaMax;
-        if (alpha <= 0) {
-          particulas.splice(i, 1);
-          continue;
-        }
-        ctxVfx.globalAlpha = alpha;
-        ctxVfx.fillStyle = pt.cor;
-        ctxVfx.beginPath();
-        ctxVfx.arc(pt.x, pt.y, pt.tam, 0, 6.28318);
-        ctxVfx.fill();
-      }
-
-      ctxVfx.restore();
-
-      if (particulas.length > 0 || efeitosAtivos.length > 0 || cartaEmHoverEl) {
-        requestAnimationFrame(loopRenderCanvas);
-      } else {
-        loopAtivo = false;
-      }
-    }
-
-    /* =====================================================================
-       LÓGICA DO JOGO & SINCRONIZAÇÃO
-       ===================================================================== */
     function alternarAutoTrocaTela() {
-      MotorAudioPirata.somCliqueBotao();
       autoTrocaTela = !autoTrocaTela;
-      const btn = document.getElementById('btn-auto-troca');
-      btn.textContent = autoTrocaTela ? "🖥️ Mesa: ON" : "📱 Meu Pirata";
+      document.getElementById('btn-auto-troca').textContent = autoTrocaTela ? "🖥️ Mesa: ON" : "📱 Meu Pirata";
       sincronizarCameraTurno();
       renderizarTudo();
     }
@@ -2396,7 +1200,6 @@
     function sincronizarCameraTurno() {
       if (!estadoAtual || !estadoAtual.turnoAtual) return;
       const turno = estadoAtual.turnoAtual;
-
       if (turno.tipo === 'HEROI' && autoTrocaTela) {
         heroiSelecionadoId = turno.id;
       } else if (turno.tipo === 'INIMIGO') {
@@ -2405,72 +1208,23 @@
     }
 
     function cliqueBrasaoMestre() {
-      MotorAudioPirata.somCliqueBotao();
       cliquesBrasao++;
       if (cliquesBrasao >= 3) {
         modoMestre = true;
-        document.getElementById('btn-mestre-exp').style.display = 'inline-block';
-        manifestarVfxNoTabuleiro({
-          tipo: 'SUPORTE', efeitoEspecial: 'FOCO', autor: 'Mestre', alvo: '',
-          cartaNome: 'Controle de Mestre', valorDestaque: 'Ativado',
-          mensagem: '👑 Controle de Mestre ativado neste dispositivo!'
-        });
+        renderizarTudo();
       }
-    }
-
-    function iniciarParticulasVivas() {
-      const camada = document.getElementById('camada-viva');
-      for (let i = 0; i < 8; i++) {
-        const brasa = document.createElement('div');
-        brasa.className = 'brasa';
-        brasa.style.left = (10 + Math.random() * 80) + 'vw';
-        brasa.style.animationDuration = (6 + Math.random() * 6) + 's';
-        brasa.style.animationDelay = (Math.random() * 5) + 's';
-        camada.appendChild(brasa);
-      }
-    }
-
-    function manifestarVfxNoTabuleiro(ev) {
-      if (!ev || !ev.mensagem) return;
-      const vfxTexto = document.getElementById('camada-vfx-texto');
-      const mesa = document.getElementById('mesa-batalha');
-      const isInimigo = ev.tipo === 'INIMIGO';
-
-      if (ev.alvoId) {
-        ultimoAlvoAtingidoId = ev.alvoId;
-        setTimeout(() => {
-          ultimoAlvoAtingidoId = "";
-          if (estadoAtual && estadoAtual.faseJogo === 'COMBATE') renderizarArena();
-        }, 1200);
-      }
-
-      MotorAudioPirata.dispararPorEvento(ev);
-      dispararEfeitoVisualCanvas(ev);
-
-      if (ev.tipo === 'ATAQUE' || isInimigo) {
-        mesa.classList.remove('tremor-tela');
-        requestAnimationFrame(() => mesa.classList.add('tremor-tela'));
-      }
-
-      const txt = document.createElement('div');
-      txt.className = 'texto-flutuante-vfx';
-      txt.style.borderColor = isInimigo ? '#ef4444' : 'var(--ouro-brilho)';
-      txt.style.color = isInimigo ? '#fca5a5' : '#ffe48f';
-      txt.textContent = ev.mensagem;
-      vfxTexto.appendChild(txt);
-      setTimeout(() => txt.remove(), 2400);
     }
 
     function toggleGaveta(id) {
-      MotorAudioPirata.somCliqueBotao();
       const el = document.getElementById(id);
       const visivel = el.style.display === 'block';
       document.querySelectorAll('.gaveta-modal').forEach(g => g.style.display = 'none');
       el.style.display = visivel ? 'none' : 'block';
+      if (!visivel && id === 'gaveta-taverna') renderizarTaverna();
     }
 
     function ehEstadoInicialVirgem(estado) {
-      return estado.herois.every(h => h.nivel === 1 && h.ouro === 20 && h.pv === h.pvMax) &&
+      return estado.herois.every(h => h.nivel === 1 && h.ouro === 25 && h.baralho.length === 8 && !h.mortoNarrativo) &&
              estado.logs && estado.logs.length <= 1;
     }
 
@@ -2509,64 +1263,553 @@
 
         sincronizarCameraTurno();
         renderizarTudo();
-
-        const ev = estadoAtual.ultimoEventoVisual;
-        if (ev && ev.id && ev.id > ultimoEventoIdExibido) {
-          if (ultimoEventoIdExibido !== 0) {
-            manifestarVfxNoTabuleiro(ev);
-          }
-          ultimoEventoIdExibido = ev.id;
-        }
       } catch (e) { console.error(e); }
     }
 
     function renderizarTudo() {
       if (!estadoAtual) return;
-      const emCombate = estadoAtual.faseJogo === 'COMBATE';
+      const fase = estadoAtual.faseJogo;
 
-      MotorAudioPirata.definirTrilha(emCombate ? "COMBATE" : "EXPLORACAO");
-      atualizarBotoesAudio();
-
-      document.getElementById('tela-exploracao').style.display = emCombate ? 'none' : 'block';
+      document.getElementById('tela-exploracao').style.display = (fase === 'EXPLORACAO') ? 'block' : 'none';
       const mesaEl = document.getElementById('mesa-batalha');
-      mesaEl.style.display = emCombate ? 'block' : 'none';
+      mesaEl.style.display = (fase === 'COMBATE') ? 'block' : 'none';
       mesaEl.classList.remove('tema-porto', 'tema-conves', 'tema-ruinas', 'tema-taverna');
       mesaEl.classList.add(`tema-${estadoAtual.cenario || 'porto'}`);
+
+      document.getElementById('tela-vitoria').style.display = (fase === 'VITORIA') ? 'block' : 'none';
+      document.getElementById('tela-derrota').style.display = (fase === 'DERROTA') ? 'flex' : 'none';
 
       atualizarPlaymatTurno();
 
       document.getElementById('btn-painel-mestre').style.display = modoMestre ? 'inline-block' : 'none';
       document.getElementById('btn-mestre-exp').style.display = modoMestre ? 'inline-block' : 'none';
 
-      const hAtivo = estadoAtual.herois.find(h => h.id === heroiSelecionadoId) || estadoAtual.herois[0];
-      document.getElementById('nome-pirata-taverna').textContent = hAtivo.nome;
-
       atualizarPainelMestre();
 
-      if (emCombate) {
+      if (fase === 'COMBATE') {
         renderizarArena();
-      } else {
+      } else if (fase === 'VITORIA') {
+        renderizarTelaVitoriaDraft();
+      } else if (fase === 'EXPLORACAO') {
         renderizarExploracao();
+      }
+
+      if (document.getElementById('gaveta-taverna').style.display === 'block') {
+        renderizarTaverna();
+      }
+
+      document.getElementById('lista-logs').innerHTML = (estadoAtual.logs || [])
+        .map(l => `<div class="log-item">${l}</div>`).join('');
+    }
+
+    /* ==================== RENDERIZAÇÃO: EXPLORAÇÃO ==================== */
+    function renderizarExploracao() {
+      document.getElementById('exp-cenario-titulo').textContent = `🧭 Fase de Exploração — ${estadoAtual.cenarioTitulo}`;
+      const inimigosLista = estadoAtual.inimigos || [];
+      document.getElementById('exp-lista-inimigos').textContent = inimigosLista.length
+        ? inimigosLista.map(i => `${i.nome} (PV ${i.pv} | VLC ${i.vlc})`).join('  •  ')
+        : 'Nenhum oponente posicionado ainda';
+
+      const evExp = estadoAtual.eventoExploracaoAtivo;
+      const hAtivo = estadoAtual.herois.find(h => h.id === heroiSelecionadoId && !h.mortoNarrativo) || estadoAtual.herois[0];
+      const boxExp = document.getElementById('box-evento-exploracao');
+
+      if (evExp && evExp.ativo) {
+        const cartasExp = hAtivo.baralho.slice(0, 3);
+        boxExp.innerHTML = `
+          <div class="palco-objeto-exploracao">
+            <div style="text-align:left; flex:1;">
+              <div style="font-family:'Cinzel',serif; font-size:0.74rem; color:#fbbf24;">
+                ${evExp.resolvido ? '✅ OBSTÁCULO SUPERADO!' : `🧭 INTERAÇÃO COM BARALHO (${hAtivo.nome})`}
+              </div>
+              <h3 style="color:#fff; font-size:1.15rem;">${evExp.titulo}</h3>
+              <p style="font-size:0.92rem; color:var(--pergaminho-medio);">${evExp.descricao} (Trava: ${evExp.resistencia}/${evExp.resistenciaMax})</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${evExp.resolvido
+                ? `<span style="font-family:'Cinzel',serif; color:#4ade80; font-weight:700;">💰 Recompensa coletada!</span>`
+                : cartasExp.map(c => `
+                    <button class="btn-pirata" onclick="usarCartaExploracao('${hAtivo.id}', '${c.uid}')">
+                      🃏 Usar [${c.nome}]
+                    </button>
+                  `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        boxExp.innerHTML = '';
+      }
+
+      document.getElementById('lista-herois-selecao').innerHTML = estadoAtual.herois.map(h => {
+        const focado = h.id === heroiSelecionadoId ? 'focado' : '';
+        const mortoClass = h.mortoNarrativo ? 'morto-narrativo' : '';
+        return `
+          <div class="card-heroi-selecao ${focado} ${mortoClass}">
+            <div class="moldura-retrato" onclick="heroiSelecionadoId='${h.id}'; renderizarTudo();">
+              <img src="${h.imagemUrl}" alt="${h.nome}">
+              <span class="tag-profissao">${h.mortoNarrativo ? '🕯️ MORTO NA HISTÓRIA' : `${h.profissao} • Nv.${h.nivel}`}</span>
+            </div>
+            <div class="info-heroi-selecao">
+              <h3>${h.nome}</h3>
+              <div style="color:var(--pergaminho-escuro); font-style:italic; font-size:0.92rem;">"${h.titulo}" ${h.frutaNome ? `• 🍎 ${h.frutaNome}` : ''}</div>
+              <div class="atributos-mini">
+                <span>❤️ ${h.pv}/${h.pvMax}</span>
+                <span>⚔️ ${h.atk}</span>
+                <span>💨 ${h.vlc}</span>
+                <span>💰 ${h.ouro}g</span>
+              </div>
+              <div style="font-size:0.82rem; color:var(--ouro-brilho); margin-bottom:8px;">
+                🃏 Baralho: <strong>${h.baralho.length} cartas</strong>
+              </div>
+              <button class="btn-pirata" style="width:100%;" ${h.mortoNarrativo ? 'disabled' : ''} onclick="iniciarCombateServidor('${h.id}')">
+                ⚡ Emboscar com ${h.nome} (1º Turno)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function usarCartaExploracao(personagemId, cartaUid) {
+      await fetch('/api/jogo/explorar/usar-carta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ personagemId, cartaUid })
+      });
+      await carregarEstado(true);
+    }
+
+    async function iniciarCombateServidor(iniciadorId) {
+      if (iniciadorId) heroiSelecionadoId = iniciadorId;
+      await fetch('/api/jogo/iniciar-combate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ iniciadorId })
+      });
+      await carregarEstado(true);
+    }
+
+    async function voltarExploracao() {
+      await fetch('/api/jogo/voltar-exploracao', { method: 'POST' });
+      await carregarEstado(true);
+    }
+
+    /* ==================== RENDERIZAÇÃO: ARENA DE COMBATE ==================== */
+    function renderizarArena() {
+      const h = estadoAtual.herois.find(item => item.id === heroiSelecionadoId) || estadoAtual.herois[0];
+      const inimigosLista = estadoAtual.inimigos || [];
+      const iniFocado = inimigosLista.find(i => i.id === inimigoSelecionadoId) || inimigosLista[0];
+      const turno = estadoAtual.turnoAtual || { id: '', nome: '', tipo: 'HEROI' };
+
+      document.getElementById('badge-rodada').textContent = `R${estadoAtual.numeroRodada || 1}`;
+      document.getElementById('badge-cenario-lateral').textContent = estadoAtual.cenarioTitulo;
+      document.getElementById('nome-turno-lateral').textContent = turno.nome;
+
+      const jaUsouImp = (estadoAtual.improvisosUsadosBatalha || []).includes(h.id);
+      const btnImp = document.getElementById('btn-improviso-batalha');
+      btnImp.disabled = jaUsouImp || h.mortoNarrativo;
+      btnImp.textContent = jaUsouImp ? "🎭 Usado (0/1)" : `🎭 Improviso (1/1)${h.bonusImproviso > 0 ? ' +'+h.bonusImproviso : ''}`;
+
+      document.getElementById('barra-iniciativa').innerHTML = (estadoAtual.ordemTurnos || []).map(item => {
+        const ativo = item.id === turno.id ? 'ativo' : '';
+        const classeTipo = item.tipo === 'INIMIGO' ? 'inimigo' : '';
+        return `<span class="pill-turno ${classeTipo} ${ativo}">${item.tipo === 'INIMIGO' ? '💀' : '⚓'} ${item.nome.split('—')[0]} (${item.vlc})</span>`;
+      }).join('');
+
+      if (iniFocado) {
+        const pctIni = Math.max(0, Math.min(100, (iniFocado.pv / iniFocado.pvMax) * 100));
+        document.getElementById('card-comandante-inimigo').innerHTML = `
+          <div class="comandante-card inimigo">
+            <div style="font-family:'Cinzel',serif; font-weight:700; font-size:0.8rem; color:#ff8a8a;">${iniFocado.nome}</div>
+            <div style="font-size:0.72rem; color:#f5b7b1;">⚔️ ${iniFocado.atk} • 🛡️ ${iniFocado.def} • 💨 ${iniFocado.vlc}</div>
+            <div class="barra-hp">
+              <div class="barra-hp-fill" style="width:${pctIni}%; background:linear-gradient(90deg,#7f1d1d,#dc2626);"></div>
+              <div class="barra-hp-texto">🩸 ${iniFocado.pv}/${iniFocado.pvMax} ${iniFocado.escudo ? '(+🛡️'+iniFocado.escudo+')' : ''}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const pctHeroi = Math.max(0, Math.min(100, (h.pv / h.pvMax) * 100));
+      let gemas = '';
+      for (let i = 0; i < Math.max(h.epMax, h.ep); i++) {
+        gemas += `<span class="gema-ep ${i < h.ep ? '' : 'vazia'}"></span>`;
+      }
+
+      document.getElementById('card-comandante-heroi').innerHTML = `
+        <div class="comandante-card">
+          <div class="comandante-topo">
+            <img class="avatar-arena" src="${h.imagemUrl}" alt="${h.nome}">
+            <div>
+              <div style="font-family:'Cinzel',serif; font-weight:700; font-size:0.86rem; color:var(--ouro-brilho);">${h.nome} (Nv.${h.nivel})</div>
+              <div style="font-size:0.7rem; color:var(--pergaminho-escuro);">⚔️ ${h.atk + h.atkTemp} • 🛡️ ${h.def + h.defTemp} • 💨 ${h.vlc}</div>
+            </div>
+          </div>
+          <div class="barra-hp">
+            <div class="barra-hp-fill" style="width:${pctHeroi}%; background:linear-gradient(90deg,#14532d,#16a34a);"></div>
+            <div class="barra-hp-texto">❤️ ${h.pv}/${h.pvMax} ${h.escudo > 0 ? '(+🛡️' + h.escudo + ')' : ''}</div>
+          </div>
+          <div class="cristais-linha"><span style="font-family:'Cinzel',serif; font-size:0.66rem;">EP:</span>${gemas}</div>
+          <div class="pilhas-deck-hud">
+            <span title="Pilha de Compra">📚 Compra: ${(h.pilhaCompra || []).length}</span>
+            <span title="Pilha de Descarte">🗑️ Descarte: ${(h.pilhaDescarte || []).length}</span>
+            <span title="Uso Único Exilado">✨ Exílio: ${(h.pilhaExilio || []).length}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('fileira-inimiga').innerHTML = `
+        <span class="fileira-label">⚔️ Oponentes em Campo (Toque para mirar)</span>
+        ${inimigosLista.map(ini => {
+          const sel = ini.id === inimigoSelecionadoId ? 'selecionado' : '';
+          const morto = ini.pv <= 0 ? 'derrotado' : '';
+          const svgActor = svgsArquetipo[ini.arquetipo] || svgsArquetipo.corsario;
+          return `
+            <div class="inimigo-palco-actor ${sel} ${morto}" onclick="inimigoSelecionadoId='${ini.id}'; renderizarArena();">
+              <div class="balao-intencao">${ini.intencaoTexto || ('⚔️ ' + ini.atk)}</div>
+              <div class="silhueta-inimigo">
+                ${sel ? '<span class="mira-alvo-tag">🎯</span>' : ''}
+                ${svgActor}
+              </div>
+              <div class="status-pes-inimigo">
+                <div style="font-family:'Cinzel',serif; font-size:0.68rem; font-weight:700; color:#fde68a;">${ini.nome.split('—')[0]}</div>
+                <div style="font-size:0.74rem; font-weight:700; color:#fca5a5;">
+                  ❤️ ${ini.pv}/${ini.pvMax} ${ini.escudo ? `<span style="color:#38bdf8;">🛡️${ini.escudo}</span>` : ''}
+                </div>
+                <div style="font-size:0.62rem; color:#cbd5e1;">
+                  ${ini.vulneravel ? '🎯 VULN • ' : ''}${ini.queimadura > 0 ? `🔥${ini.queimadura} • ` : ''}DEF ${ini.def}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      const traps = estadoAtual.armadilhasAtivas || [];
+      document.getElementById('fileira-armadilhas').innerHTML = `
+        <span class="fileira-label">🪤 Emboscadas (${traps.length})</span>
+        ${traps.length === 0
+          ? '<span style="font-size:0.74rem; color:rgba(244,230,200,0.52); font-style:italic;">Nenhuma armadilha oculta</span>'
+          : traps.map(t => `<span style="padding:3px 9px; border-radius:8px; border:1.5px solid #c084fc; background:#3b0764; font-size:0.7rem;">🪤 Carta Oculta (${t.donoNome})</span>`).join('')}
+      `;
+
+      const mesaCartas = estadoAtual.cartasNaMesa || [];
+      document.getElementById('fileira-aliada').innerHTML = `
+        <span class="fileira-label">⚓ Ações Manifestadas em Campo</span>
+        ${mesaCartas.map(c => `
+          <div class="carta-em-campo ${c.tipo === 'INIMIGO' ? 'inimiga' : ''}">
+            <div style="font-family:'Cinzel',serif; font-size:0.55rem; color:${c.tipo === 'INIMIGO' ? '#fca5a5' : '#fde68a'};">
+              ${c.autor.split('—')[0]} ➔ ${c.alvo ? c.alvo.split('—')[0] : ''}
+            </div>
+            <strong style="font-family:'Cinzel',serif; font-size:0.64rem; color:#fff;">${c.nome}</strong>
+            <div style="font-size:0.6rem; font-weight:700; color:#fbbf24;">${c.efeito}</div>
+          </div>
+        `).join('')}
+      `;
+
+      const mostrandoMaoInimigo = modoMestre && (turno.tipo === 'INIMIGO');
+      const podeAgir = modoMestre
+        ? (turno.tipo === 'INIMIGO')
+        : (turno.tipo === 'HEROI' && turno.id === h.id && !h.mortoNarrativo);
+
+      const avisoTrava = document.getElementById('aviso-trava-turno');
+      if (turno.tipo === 'INIMIGO' && !modoMestre) {
+        avisoTrava.style.display = 'block';
+        avisoTrava.style.background = 'rgba(153, 27, 27, 0.96)';
+        avisoTrava.textContent = `☠️ TURNO DO INIMIGO: ${turno.nome}`;
+      } else if (!podeAgir) {
+        avisoTrava.style.display = 'block';
+        avisoTrava.style.background = 'rgba(30, 41, 59, 0.94)';
+        avisoTrava.textContent = `⏳ Aguardando turno de: ${turno.nome}`;
+      } else if (mostrandoMaoInimigo) {
+        avisoTrava.style.display = 'block';
+        avisoTrava.style.background = 'rgba(153, 27, 27, 0.96)';
+        avisoTrava.textContent = `👑 Turno do Inimigo: ${turno.nome} (Alvo selecionado: ${h.nome})`;
+      } else {
+        avisoTrava.style.display = 'none';
+      }
+
+      const cartasMao = mostrandoMaoInimigo ? (iniFocado ? iniFocado.baralho : []) : (h.mao || []);
+      document.getElementById('container-cartas').innerHTML = cartasMao.map(c => {
+        const custoAtual = mostrandoMaoInimigo ? c.custoEp : Math.max(0, (c.custoEpAtual ?? c.custoEp) - (h.descontoProximoEp || 0));
+        const semEp = !mostrandoMaoInimigo && (h.ep < custoAtual);
+        const bloqueada = (!podeAgir || semEp) ? 'bloqueada' : '';
+        const idCard = mostrandoMaoInimigo ? c.id : c.uid;
+        const poderExibir = c.poderTotal ?? c.valorBase;
+
+        return `
+          <div class="carta-mao ${bloqueada} raridade-${c.raridade || 'COMUM'}"
+               onclick="aoClicarCarta('${idCard}', ${podeAgir}, ${mostrandoMaoInimigo})">
+            <div>
+              <div class="carta-mao-topo">
+                <span class="carta-mao-nome">${c.nome}</span>
+                <span class="carta-mao-custo">${custoAtual}</span>
+              </div>
+              <div class="carta-mao-arte">
+                ${c.imagemUrl
+                  ? `<img src="${c.imagemUrl}" alt="${c.nome}" onerror="this.parentElement.innerHTML='<span style=\\'font-size:1.7rem;\\'>${iconesTipo[c.tipo] || '🃏'}</span>'">`
+                  : `<span style="font-size:1.7rem;">${iconesTipo[c.tipo] || '🃏'}</span>`}
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:2px;">
+                <span class="badge-tipo bg-${c.tipo}">${c.tipo}</span>
+                ${c.palavraChave ? `<span class="tag-keyword">${c.palavraChave}</span>` : ''}
+              </div>
+            </div>
+            <p class="carta-mao-desc">${c.descricao} <strong style="color:#7c2d12;">[Base: ${poderExibir}]</strong></p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function aoClicarCarta(idCard, podeAgir, isInimigoTurno) {
+      if (!podeAgir) return;
+      if (isInimigoTurno) {
+        const resp = await fetch('/api/jogo/mestre/jogar-carta-inimigo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inimigoId: inimigoSelecionadoId, cartaId: idCard, alvoId: heroiSelecionadoId })
+        });
+        const res = await resp.json();
+        if (res.erro) alert(res.erro);
+      } else {
+        const resp = await fetch('/api/jogo/jogar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            personagemId: heroiSelecionadoId,
+            cartaUid: idCard,
+            inimigoAlvoId: inimigoSelecionadoId,
+            aliadoAlvoId: heroiSelecionadoId
+          })
+        });
+        const res = await resp.json();
+        if (res.erro) alert(res.erro);
+      }
+      await carregarEstado(true);
+    }
+
+    /* ==================== RITUAL DO MOMENTO DA ÂNCORA ==================== */
+    function iniciarFluxoPassarTurno() {
+      const turno = estadoAtual?.turnoAtual;
+      if (!turno) return;
+
+      if (turno.tipo === 'INIMIGO') {
+        confirmarAncoraEDescartar();
+        return;
+      }
+
+      const h = estadoAtual.herois.find(item => item.id === turno.id);
+      const mao = h ? (h.mao || []) : [];
+
+      if (mao.length === 0) {
+        confirmarAncoraEDescartar();
+        return;
+      }
+
+      cartasAncoraSelecionadas.clear();
+      const limite = h.ancorasPermitidasTurno || 1;
+      document.getElementById('subtitulo-ancora').innerHTML =
+        `Escolha até <strong>${limite} carta(s)</strong> para ancorar na mão de <strong>${h.nome}</strong> — as demais irão para o descarte.`;
+
+      document.getElementById('lista-cartas-ancora').innerHTML = mao.map(c => {
+        const efemera = c.palavraChave === 'EFEMERA';
+        return `
+          <div class="carta-ancora-palco ${efemera ? 'efemera-bloqueada' : ''}"
+               id="ancora-card-${c.uid}"
+               onclick="alternarSelecaoAncora('${c.uid}', ${efemera}, ${limite})">
+            <div>
+              <div class="carta-mao-topo">
+                <span class="carta-mao-nome">${c.nome}</span>
+                <span class="carta-mao-custo">${c.custoEpAtual ?? c.custoEp}</span>
+              </div>
+              <div style="margin:6px 0;">
+                <span class="badge-tipo bg-${c.tipo}">${c.tipo}</span>
+                ${c.palavraChave ? `<span class="tag-keyword">${c.palavraChave}</span>` : ''}
+              </div>
+            </div>
+            <p class="carta-mao-desc" style="-webkit-line-clamp:4;">${c.descricao}</p>
+            <div style="font-family:'Cinzel',serif; font-size:0.68rem; font-weight:900; color:${efemera ? '#991b1b' : '#78350f'};">
+              ${efemera ? '💨 Efêmera (Não Ancora)' : '⚓ Toque para Ancorar'}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('overlay-ancora').style.display = 'flex';
+    }
+
+    function alternarSelecaoAncora(uid, efemera, limite) {
+      if (efemera) return;
+      if (cartasAncoraSelecionadas.has(uid)) {
+        cartasAncoraSelecionadas.delete(uid);
+      } else {
+        if (cartasAncoraSelecionadas.size >= limite) {
+          const primeiro = cartasAncoraSelecionadas.values().next().value;
+          cartasAncoraSelecionadas.delete(primeiro);
+        }
+        cartasAncoraSelecionadas.add(uid);
+      }
+
+      document.querySelectorAll('.carta-ancora-palco').forEach(el => {
+        const cardUid = el.id.replace('ancora-card-', '');
+        el.classList.toggle('selecionada', cartasAncoraSelecionadas.has(cardUid));
+      });
+    }
+
+    function fecharModalAncora() {
+      document.getElementById('overlay-ancora').style.display = 'none';
+    }
+
+    async function confirmarAncoraEDescartar() {
+      fecharModalAncora();
+      await fetch('/api/jogo/turno', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ancoradasUids: Array.from(cartasAncoraSelecionadas) })
+      });
+      cartasAncoraSelecionadas.clear();
+      await carregarEstado(true);
+    }
+
+    /* ==================== TELA DE VITÓRIA & DRAFT ÀS CEGAS ==================== */
+    function renderizarTelaVitoriaDraft() {
+      const container = document.getElementById('container-draft-vitoria');
+      container.innerHTML = estadoAtual.herois.filter(h => !h.mortoNarrativo).map(h => {
+        const opcoes = h.draftOpcoes || [];
+        return `
+          <div class="grid-draft-heroi">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <h3 style="color:var(--ouro-brilho);">⚓ ${h.nome} (Ouro atual: ${h.ouro}g)</h3>
+              ${!h.draftConcluido
+                ? `<button class="btn-pirata" style="background:#78350f; border-color:#fbbf24;" onclick="escolherDraft('${h.id}', 'OURO', 0)">
+                     💰 Recusar Cartas (+12g Ouro)
+                   </button>`
+                : `<span style="color:#4ade80; font-family:'Cinzel',serif; font-weight:700;">✅ Recompensa Coletada!</span>`}
+            </div>
+
+            ${h.draftConcluido
+              ? `<p style="color:var(--pergaminho-escuro); font-style:italic;">Baralho atual de ${h.nome}: ${h.baralho.length} cartas.</p>`
+              : `<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px;">
+                  ${opcoes.map((c, idx) => `
+                    <div class="carta-verso-draft borda-${c.raridade}" onclick="escolherDraft('${h.id}', 'PEGAR', ${idx})">
+                      <span style="font-size:2.2rem;">${iconesTipo[c.tipo] || '🃏'}</span>
+                      <strong style="font-family:'Cinzel',serif; font-size:0.78rem; color:var(--ouro-brilho);">
+                        ${c.raridade === 'RARA' ? '✨ RARA (OURO)' : (c.raridade === 'INCOMUM' ? '💠 INCOMUM (PRATA)' : '🥉 COMUM (BRONZE)')}
+                      </strong>
+                      <span style="font-size:0.75rem; color:var(--pergaminho-escuro);">${c.tipo} • Toque para Revelar</span>
+                    </div>
+                  `).join('')}
+                </div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function escolherDraft(personagemId, acao, indice) {
+      const resp = await fetch('/api/jogo/draft/escolher', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ personagemId, acao, indice })
+      });
+      const res = await resp.json();
+      if (res.erro) alert(res.erro);
+      if (res.cartaRevelada) {
+        alert(`🎉 Você revelou: ${res.cartaRevelada.nome} (${res.cartaRevelada.raridade})!\n${res.cartaRevelada.descricao}`);
+      }
+      await carregarEstado(true);
+    }
+
+    /* ==================== TAVERNA COMPLETA (COMPRAR, FORJAR & QUEIMAR) ==================== */
+    function renderizarTaverna() {
+      const h = estadoAtual.herois.find(item => item.id === heroiSelecionadoId) || estadoAtual.herois[0];
+      document.getElementById('select-heroi-taverna').value = h.id;
+      document.getElementById('nome-pirata-taverna').textContent = `${h.nome} (Nv.${h.nivel})`;
+      document.getElementById('info-ouro-taverna').textContent = `💰 ${h.ouro}g • Baralho: ${h.baralho.length} cartas`;
+
+      const box = document.getElementById('conteudo-aba-taverna');
+      if (abaTaverna === 'comprar') {
+        const estoque = (estadoAtual.estoqueTaverna && estadoAtual.estoqueTaverna[h.id]) || [];
+        box.innerHTML = `
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <button class="btn-pirata" style="flex:1;" onclick="comprarLoja('pocao', '')">🧪 Elixir +8 PV (15g)</button>
+            <button class="btn-pirata" style="flex:1;" onclick="comprarLoja('renovar', '')">🔄 Renovar Balcão (5g)</button>
+          </div>
+          ${estoque.map(c => {
+            const preco = c.raridade === 'RARA' ? 45 : (c.raridade === 'INCOMUM' ? 28 : 16);
+            return `
+              <div class="item-taverna-carta">
+                <div>
+                  <strong style="color:var(--ouro-brilho); font-family:'Cinzel',serif; font-size:0.84rem;">
+                    ${c.nome} <span style="font-size:0.7rem; color:#cbd5e1;">(${c.custoEp} EP • ${c.raridade})</span>
+                  </strong>
+                  <div style="font-size:0.82rem; color:var(--pergaminho);">${c.descricao}</div>
+                </div>
+                <button class="btn-pirata" ${h.ouro < preco ? 'disabled' : ''} onclick="comprarLoja('comprar_carta', '${c.uid}')">
+                  💰 ${preco}g
+                </button>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (abaTaverna === 'forja') {
+        box.innerHTML = `
+          <p style="font-size:0.84rem; color:var(--pergaminho-escuro); margin-bottom:8px;">
+            Aprimore permanentemente qualquer carta (+2 poder) por <strong>25g</strong>:
+          </p>
+          ${h.baralho.map(c => `
+            <div class="item-taverna-carta">
+              <div>
+                <strong style="color:var(--ouro-brilho); font-size:0.84rem;">${c.nome} (Nv.${c.nivel})</strong>
+                <div style="font-size:0.78rem; color:var(--pergaminho-escuro);">${c.descricao}</div>
+              </div>
+              <button class="btn-pirata" ${h.ouro < 25 ? 'disabled' : ''} onclick="comprarLoja('forja', '${c.uid}')">
+                🔨 25g
+              </button>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        const custoQueima = h.queimasRealizadas === 0 ? 15 : (h.queimasRealizadas === 1 ? 25 : 35);
+        box.innerHTML = `
+          <p style="font-size:0.84rem; color:#fca5a5; margin-bottom:8px;">
+            Remova cartas fracas para deixar o baralho mais rápido (Mínimo 6 cartas). Custo atual: <strong>${custoQueima}g</strong>
+          </p>
+          ${h.baralho.map(c => `
+            <div class="item-taverna-carta">
+              <div>
+                <strong style="color:#fff; font-size:0.84rem;">${c.nome} ${c.basica ? '(Inicial)' : ''}</strong>
+                <div style="font-size:0.78rem; color:var(--pergaminho-escuro);">${c.descricao}</div>
+              </div>
+              <button class="btn-pirata" style="background:#5c1116;" ${(h.ouro < custoQueima || h.baralho.length <= 6) ? 'disabled' : ''} onclick="comprarLoja('queimar', '${c.uid}')">
+                🔥 ${custoQueima}g
+              </button>
+            </div>
+          `).join('')}
+        `;
       }
     }
 
+    async function comprarLoja(item, cartaUid) {
+      const resp = await fetch('/api/jogo/loja', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ personagemId: heroiSelecionadoId, item, cartaUid })
+      });
+      const res = await resp.json();
+      if (res.erro) alert(res.erro);
+      await carregarEstado(true);
+    }
+
+    /* ==================== PAINEL DO MESTRE & MORTE NARRATIVA ==================== */
     function atualizarPainelMestre() {
       const sel = document.getElementById('select-entidade-mestre');
-      const novaAssinatura = [
-        ...estadoAtual.herois.map(h => `${h.id}:${h.pv}/${h.pvMax}:${h.vlc}`),
-        ...(estadoAtual.inimigos || []).map(i => `${i.id}:${i.pv}/${i.pvMax}:${i.vlc}`)
-      ].join('|');
-
-      if (novaAssinatura !== assinaturaEntidadesMestre) {
-        assinaturaEntidadesMestre = novaAssinatura;
-        const opcoesHerois = estadoAtual.herois.map(h =>
-          `<option value="${h.id}">⚓ Pirata: ${h.nome} (PV ${h.pv}/${h.pvMax} | VLC ${h.vlc})</option>`
-        ).join('');
-        const opcoesInimigos = (estadoAtual.inimigos || []).map(i =>
-          `<option value="${i.id}">💀 Inimigo: ${i.nome.split('—')[0]} (PV ${i.pv}/${i.pvMax} | VLC ${i.vlc})</option>`
-        ).join('');
-        sel.innerHTML = opcoesHerois + opcoesInimigos;
-      }
+      const opcoesHerois = estadoAtual.herois.map(h =>
+        `<option value="${h.id}">⚓ ${h.nome} ${h.mortoNarrativo ? '[🕯️ MORTO]' : `(PV ${h.pv}/${h.pvMax} | VLC ${h.vlc})`}</option>`
+      ).join('');
+      const opcoesInimigos = (estadoAtual.inimigos || []).map(i =>
+        `<option value="${i.id}">💀 ${i.nome.split('—')[0]} (PV ${i.pv}/${i.pvMax} | VLC ${i.vlc})</option>`
+      ).join('');
+      sel.innerHTML = opcoesHerois + opcoesInimigos;
 
       if ([...estadoAtual.herois, ...(estadoAtual.inimigos || [])].some(e => e.id === entidadeMestreId)) {
         sel.value = entidadeMestreId;
@@ -2575,21 +1818,20 @@
         sel.value = entidadeMestreId;
       }
 
+      document.getElementById('lista-inimigos-mestre').innerHTML = (estadoAtual.inimigos || []).map(i => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.45); padding:5px 8px; border-radius:6px; margin-bottom:4px; font-size:0.82rem;">
+          <span>💀 ${i.nome} (${i.pv}/${i.pvMax} PV)</span>
+          <button class="btn-pirata" style="padding:2px 7px; min-height:24px; background:#5c1116;" onclick="removerInimigoMestre('${i.id}')">🗑️</button>
+        </div>
+      `).join('');
+
       const boxAlerta = document.getElementById('box-alerta-improviso-mestre');
       const sol = estadoAtual.solicitacaoImprovisoAtiva;
       if (sol) {
         document.getElementById('mestre-imp-pirata').value = sol.personagemId;
         boxAlerta.innerHTML = `
-          <div class="alerta-improviso-mestre">
-            <div style="font-family:'Cinzel',serif; font-size:0.76rem; color:var(--ouro-brilho);">🎭 PEDIDO DE IMPROVISO ATIVO!</div>
-            <div style="font-size:0.92rem; color:#fff; margin:3px 0;">
-              <strong>${sol.personagemNome}:</strong> "${sol.descricao}"
-            </div>
-            <div style="font-size:0.82rem; color:#4ade80; font-weight:700;">
-              ${sol.bonusAcumulado > 0
-                ? `✨ ALERTA: ${sol.personagemNome} possui +${sol.bonusAcumulado} de bônus de cartas para este teste!`
-                : 'Sem bônus extras de cartas acumulados.'}
-            </div>
+          <div style="background:#78350f; border:1.5px solid #ffe48f; border-radius:8px; padding:8px; margin-bottom:8px; font-size:0.85rem;">
+            <strong>🎭 ${sol.personagemNome}:</strong> "${sol.descricao}"
           </div>
         `;
       } else {
@@ -2605,358 +1847,89 @@
       }
     }
 
-    function renderizarExploracao() {
-      document.getElementById('exp-cenario-titulo').textContent = `🧭 Fase de Exploração — ${estadoAtual.cenarioTitulo}`;
-      const inimigosLista = estadoAtual.inimigos || [];
-      document.getElementById('exp-lista-inimigos').textContent = inimigosLista.length
-        ? inimigosLista.map(i => `${i.nome} (PV ${i.pv} | VLC ${i.vlc})`).join('  •  ')
-        : 'Nenhum oponente posicionado ainda';
-
-      const evExp = estadoAtual.eventoExploracaoAtivo;
-      const hAtivo = estadoAtual.herois.find(h => h.id === heroiSelecionadoId) || estadoAtual.herois[0];
-      const boxExp = document.getElementById('box-evento-exploracao');
-
-      if (evExp && evExp.ativo) {
-        const pctRes = Math.max(0, Math.min(100, (evExp.resistencia / evExp.resistenciaMax) * 100));
-        const cartasExp = hAtivo.baralho.filter(c => c.tipo === 'EXPLORACAO' || c.tipo === 'ATAQUE').slice(0, 3);
-
-        boxExp.innerHTML = `
-          <div class="palco-objeto-exploracao">
-            <div class="objeto-cena-visual">
-              <div class="emblema-objeto">${evExp.resolvido ? '<span style="font-size:2.3rem;">✨</span>' : svgBauTesouro}</div>
-              <div style="flex:1;">
-                <div style="font-family:'Cinzel',serif; font-size:0.76rem; color:#fbbf24; font-weight:700;">
-                  ${evExp.resolvido ? '✅ OBSTÁCULO SUPERADO!' : `🧭 INTERAÇÃO COM CARTAS (${hAtivo.nome})`}
-                </div>
-                <h3 style="color:#fff; font-size:1.2rem;">${evExp.titulo}</h3>
-                <p style="font-size:0.95rem; color:var(--pergaminho-medio);">${evExp.descricao}</p>
-                <div class="barra-hp" style="max-width:270px; margin-top:6px;">
-                  <div class="barra-hp-fill" style="width:${pctRes}%; background:linear-gradient(90deg,#92400e,#f59e0b);"></div>
-                  <div class="barra-hp-texto">🔒 Trava: ${evExp.resistencia}/${evExp.resistenciaMax}</div>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
-              ${evExp.resolvido
-                ? `<span style="font-family:'Cinzel',serif; color:#4ade80; font-size:0.88rem; font-weight:700;">💰 Recompensa coletada!</span>`
-                : cartasExp.map(c => `
-                    <button class="btn-pirata" style="background:${c.tipo === 'EXPLORACAO' ? 'linear-gradient(180deg,#92400e,#451a03)' : ''}; border-color:#fbbf24;"
-                            onclick="usarCartaExploracao('${hAtivo.id}', '${c.id}')">
-                      ${iconesTipo[c.tipo] || '🃏'} Usar [${c.nome}]
-                    </button>
-                  `).join('')}
-            </div>
-          </div>
-        `;
-      } else {
-        boxExp.innerHTML = '';
+    function confirmarMorteNarrativa() {
+      const h = estadoAtual.herois.find(item => item.id === entidadeMestreId);
+      if (!h) {
+        alert("Selecione um pirata no menu de Alvo acima para aplicar Morte Narrativa.");
+        return;
       }
-
-      const container = document.getElementById('lista-herois-selecao');
-      container.innerHTML = estadoAtual.herois.map(h => {
-        const focado = h.id === heroiSelecionadoId ? 'focado' : '';
-        return `
-          <div class="card-heroi-selecao ${focado}">
-            ${svgOrnamentoCanto}
-            <svg class="canto-ornamento canto-tr" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2 30 L2 6 Q2 2 6 2 L30 2" stroke="#ffe48f" stroke-width="2.5"/>
-              <circle cx="7" cy="7" r="3" fill="#d4af37"/>
-            </svg>
-            <div class="moldura-retrato" onclick="MotorAudioPirata.somCliqueBotao(); heroiSelecionadoId='${h.id}'; renderizarTudo();">
-              <img src="${h.imagemUrl}" alt="${h.nome}">
-              <span class="tag-profissao">${h.profissao} • Nv.${h.nivel}</span>
-            </div>
-            <div class="info-heroi-selecao">
-              <h3>${h.nome}</h3>
-              <div class="epitetos">"${h.titulo}"</div>
-              <div class="atributos-mini">
-                <span>❤️ ${h.pv}/${h.pvMax}</span>
-                <span>⚔️ ${h.atk}</span>
-                <span>💨 ${h.vlc}</span>
-                <span>💰 ${h.ouro}g</span>
-              </div>
-              <button class="btn-pirata" style="width:100%; background:linear-gradient(180deg, #92400e, #451a03);" onclick="iniciarCombateServidor('${h.id}')">
-                ⚡ Emboscar com ${h.nome} (1º Turno)
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('lista-logs').innerHTML = (estadoAtual.logs || [])
-        .map(l => `<div class="log-item">${l}</div>`).join('');
+      if (confirm(`Deseja marcar ${h.nome} como MORTO NARRATIVAMENTE na campanha? (Você poderá desfazer a qualquer momento)`)) {
+        ajustarEntidadeServidor('matar_narrativo', 0);
+      }
     }
 
-    async function usarCartaExploracao(personagemId, cartaId) {
-      const resp = await fetch('/api/jogo/explorar/usar-carta', {
+    async function forcarPassarTurnoMestre() {
+      await fetch('/api/jogo/turno', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ personagemId, cartaId })
-      });
-      const res = await resp.json();
-      if (res.erro) alert(res.erro);
-      await carregarEstado(true);
-    }
-
-    async function criarEventoExploracaoMestre() {
-      MotorAudioPirata.somCliqueBotao();
-      const titulo = document.getElementById('exp-novo-titulo').value || "Baú Corsário Acorrentado";
-      await fetch('/api/jogo/mestre/evento-exploracao', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ titulo, descricao: "Um obstáculo misterioso bloqueia o caminho da tripulação.", icone: "🔒", resistencia: 6, ouro: 15 })
-      });
-      document.getElementById('exp-novo-titulo').value = '';
-      await carregarEstado(true);
-    }
-
-    async function iniciarCombateServidor(iniciadorId) {
-      MotorAudioPirata.somCliqueBotao();
-      if (iniciadorId) heroiSelecionadoId = iniciadorId;
-      await fetch('/api/jogo/iniciar-combate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ iniciadorId })
+        body: JSON.stringify({ forcarMestre: true })
       });
       await carregarEstado(true);
     }
 
-    async function voltarExploracao() {
-      MotorAudioPirata.somCliqueBotao();
-      await fetch('/api/jogo/voltar-exploracao', { method: 'POST' });
+    async function ajustarEntidadeServidor(tipoAjuste, sinal) {
+      const qtd = Math.abs(parseInt(document.getElementById('mestre-valor-pv').value) || 0);
+      const valorFinal = (tipoAjuste === 'pv') ? (sinal * qtd) : sinal;
+
+      await fetch('/api/jogo/mestre/ajustar-entidade', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ alvoId: entidadeMestreId, tipoAjuste, valor: valorFinal })
+      });
       await carregarEstado(true);
     }
 
-    function selecionarInimigoNaArena(id) {
-      MotorAudioPirata.somCliqueBotao();
-      inimigoSelecionadoId = id;
-      renderizarArena();
+    async function invocarInimigo(limpar) {
+      const nome = document.getElementById('novo-ini-nome').value || "Corsário Sombrio";
+      const pv = document.getElementById('novo-ini-pv').value || 35;
+      const atk = document.getElementById('novo-ini-atk').value || 5;
+      const vlc = document.getElementById('novo-ini-vlc').value || 4;
+      const arquetipo = document.getElementById('novo-ini-arquetipo').value;
+
+      await fetch('/api/jogo/mestre/novo-inimigo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, pv, atk, def: 1, vlc, arquetipo, limpar })
+      });
+      await carregarEstado(true);
     }
 
-    function renderizarArena() {
-      const h = estadoAtual.herois.find(item => item.id === heroiSelecionadoId) || estadoAtual.herois[0];
-      const inimigosLista = estadoAtual.inimigos || [];
-      const iniFocado = inimigosLista.find(i => i.id === inimigoSelecionadoId) || inimigosLista[0];
-      const turno = estadoAtual.turnoAtual || { id: '', nome: '', tipo: 'HEROI' };
-
-      document.getElementById('badge-rodada').textContent = `R${estadoAtual.numeroRodada || 1}`;
-      document.getElementById('badge-cenario-lateral').textContent = estadoAtual.cenarioTitulo;
-      document.getElementById('nome-turno-lateral').textContent = turno.nome;
-
-      const jaUsouImp = (estadoAtual.improvisosUsadosBatalha || []).includes(h.id);
-      const btnImp = document.getElementById('btn-improviso-batalha');
-      btnImp.disabled = jaUsouImp;
-      btnImp.textContent = jaUsouImp ? "🎭 Usado (0/1)" : `🎭 Improviso (1/1)${h.bonusImproviso > 0 ? ' +'+h.bonusImproviso : ''}`;
-
-      document.getElementById('barra-iniciativa').innerHTML = (estadoAtual.ordemTurnos || []).map(item => {
-        const ativo = item.id === turno.id ? 'ativo' : '';
-        const classeTipo = item.tipo === 'INIMIGO' ? 'inimigo' : '';
-        return `<span class="pill-turno ${classeTipo} ${ativo}">${item.tipo === 'INIMIGO' ? '💀' : '⚓'} ${item.nome.split('—')[0]} (VLC ${item.vlc})</span>`;
-      }).join('');
-
-      if (iniFocado) {
-        const pctIni = Math.max(0, Math.min(100, (iniFocado.pv / iniFocado.pvMax) * 100));
-        const atingidoIni = ultimoAlvoAtingidoId === iniFocado.id ? 'alvo-atingido' : '';
-        const svgIniMini = svgsArquetipo[iniFocado.arquetipo] || svgsArquetipo.corsario;
-        document.getElementById('card-comandante-inimigo').innerHTML = `
-          <div class="comandante-card inimigo ${atingidoIni}">
-            <div class="comandante-topo">
-              <div class="avatar-inimigo-icone">${svgIniMini}</div>
-              <div style="min-width:0;">
-                <div style="font-family:'Cinzel',serif; font-weight:700; font-size:0.8rem; color:#ff8a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${iniFocado.nome}</div>
-                <div style="font-size:0.72rem; color:#f5b7b1;">⚔️ ${iniFocado.atk} • 🛡️ ${iniFocado.def} • 💨 ${iniFocado.vlc}</div>
-              </div>
-            </div>
-            <div class="barra-hp">
-              <div class="barra-hp-fill" style="width:${pctIni}%; background:linear-gradient(90deg,#7f1d1d,#dc2626);"></div>
-              <div class="barra-hp-texto">🩸 ${iniFocado.pv}/${iniFocado.pvMax} ${iniFocado.escudo ? '(+🛡️'+iniFocado.escudo+')' : ''}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      const pctHeroi = Math.max(0, Math.min(100, (h.pv / h.pvMax) * 100));
-      const atingidoHeroi = ultimoAlvoAtingidoId === h.id ? 'alvo-atingido' : '';
-      let gemas = '';
-      for (let i = 0; i < h.epMax; i++) gemas += `<span class="gema-ep ${i < h.ep ? '' : 'vazia'}"></span>`;
-
-      document.getElementById('card-comandante-heroi').innerHTML = `
-        <div class="comandante-card ${atingidoHeroi}" data-entidade-id="${h.id}">
-          <div class="comandante-topo">
-            <img class="avatar-arena" src="${h.imagemUrl}" alt="${h.nome}">
-            <div style="min-width:0;">
-              <div style="font-family:'Cinzel',serif; font-weight:700; font-size:0.88rem; color:var(--ouro-brilho);">${h.nome} (Nv.${h.nivel})</div>
-              <div style="font-size:0.72rem; color:var(--pergaminho-escuro);">⚔️ ${h.atk}${h.atkTemp ? (h.atkTemp > 0 ? '+'+h.atkTemp : h.atkTemp) : ''} • 🛡️ ${h.def}${h.defTemp ? (h.defTemp > 0 ? '+'+h.defTemp : h.defTemp) : ''} • 💨 ${h.vlc}</div>
-            </div>
-          </div>
-          <div class="barra-hp">
-            <div class="barra-hp-fill" style="width:${pctHeroi}%; background:linear-gradient(90deg,#14532d,#16a34a);"></div>
-            <div class="barra-hp-texto">❤️ ${h.pv}/${h.pvMax} ${h.escudo > 0 ? '(+🛡️' + h.escudo + ')' : ''}</div>
-          </div>
-          <div class="cristais-linha"><span style="font-family:'Cinzel',serif; font-size:0.68rem;">EP:</span>${gemas}</div>
-        </div>
-      `;
-
-      document.getElementById('fileira-inimiga').innerHTML = `
-        <span class="fileira-label">⚔️ Oponentes em Campo (Toque para mirar)</span>
-        ${inimigosLista.map(ini => {
-          const sel = ini.id === inimigoSelecionadoId ? 'selecionado' : '';
-          const atingido = ultimoAlvoAtingidoId === ini.id ? 'alvo-atingido' : '';
-          const morto = ini.pv <= 0 ? 'derrotado' : '';
-          const svgActor = svgsArquetipo[ini.arquetipo] || svgsArquetipo.corsario;
-          return `
-            <div class="inimigo-palco-actor ${sel} ${atingido} ${morto}" data-entidade-id="${ini.id}" onclick="selecionarInimigoNaArena('${ini.id}')">
-              <div class="balao-intencao">${ini.intencaoTexto || ('⚔️ ' + ini.atk)}</div>
-              <div class="silhueta-inimigo">
-                ${sel ? '<span class="mira-alvo-tag">🎯</span>' : ''}
-                ${svgActor}
-              </div>
-              <div class="status-pes-inimigo">
-                <div style="font-family:'Cinzel',serif; font-size:0.68rem; font-weight:700; color:#fde68a;">${ini.nome.split('—')[0]}</div>
-                <div style="font-size:0.74rem; font-weight:700; color:#fca5a5;">
-                  ❤️ ${ini.pv}/${ini.pvMax} ${ini.escudo ? `<span style="color:#38bdf8;">🛡️${ini.escudo}</span>` : ''}
-                </div>
-                <div style="font-size:0.62rem; color:#cbd5e1;">DEF ${ini.def} • VLC ${ini.vlc}</div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      `;
-
-      const traps = estadoAtual.armadilhasAtivas || [];
-      document.getElementById('fileira-armadilhas').innerHTML = `
-        <span class="fileira-label">🪤 Emboscadas (${traps.length})</span>
-        ${traps.length === 0
-          ? '<span style="font-size:0.76rem; color:rgba(244,230,200,0.52); text-shadow:0 1px 3px #000; font-style:italic;">Nenhuma armadilha oculta</span>'
-          : traps.map(t => `
-              <div class="carta-armadilha-mesa">
-                <span>🪤</span>
-                <strong style="font-family:'Cinzel',serif; color:#e9d5ff;">Carta Oculta</strong>
-                <span style="color:#d8b4fe;">(${t.donoNome})</span>
-              </div>
-            `).join('')}
-      `;
-
-      const mesaCartas = estadoAtual.cartasNaMesa || [];
-      document.getElementById('fileira-aliada').innerHTML = `
-        <span class="fileira-label">⚓ Ações Manifestadas em Campo</span>
-        ${mesaCartas.map(c => `
-          <div class="carta-em-campo ${c.tipo === 'INIMIGO' ? 'inimiga' : ''}">
-            <div style="font-family:'Cinzel',serif; font-size:0.56rem; color:${c.tipo === 'INIMIGO' ? '#fca5a5' : '#fde68a'};">
-              ${c.autor.split('—')[0]} ➔ ${c.alvo ? c.alvo.split('—')[0] : ''}
-            </div>
-            <strong style="font-family:'Cinzel',serif; font-size:0.64rem; color:#fff;">${c.nome}</strong>
-            <div style="font-size:0.6rem; font-weight:700; color:#fbbf24;">${c.efeito}</div>
-          </div>
-        `).join('')}
-      `;
-
-      const mostrandoMaoInimigo = modoMestre && (turno.tipo === 'INIMIGO');
-      const podeAgir = modoMestre
-        ? (turno.tipo === 'INIMIGO')
-        : (turno.tipo === 'HEROI' && turno.id === h.id);
-
-      const avisoTrava = document.getElementById('aviso-trava-turno');
-      if (turno.tipo === 'INIMIGO' && !modoMestre) {
-        avisoTrava.style.display = 'block';
-        avisoTrava.style.background = 'rgba(153, 27, 27, 0.96)';
-        avisoTrava.textContent = `☠️ TURNO DO INIMIGO: ${turno.nome} — Preparem-se!`;
-      } else if (!podeAgir) {
-        avisoTrava.style.display = 'block';
-        avisoTrava.style.background = 'rgba(30, 41, 59, 0.94)';
-        avisoTrava.textContent = `⏳ Aguardando turno de: ${turno.nome}`;
-      } else if (mostrandoMaoInimigo) {
-        avisoTrava.style.display = 'block';
-        avisoTrava.style.background = 'rgba(153, 27, 27, 0.96)';
-        avisoTrava.textContent = `👑 Turno do Inimigo: ${turno.nome} (Alvo no painel Mestre: ${h.nome})`;
-      } else {
-        avisoTrava.style.display = 'none';
-      }
-
-      const baralhoHeroiCombate = h.baralho.filter(c => c.tipo !== 'EXPLORACAO');
-      const cartasMao = mostrandoMaoInimigo
-        ? (iniFocado ? iniFocado.baralho : [])
-        : baralhoHeroiCombate;
-
-      const total = cartasMao.length;
-      document.getElementById('container-cartas').innerHTML = cartasMao.map((c, idx) => {
-        const angulo = (idx - (total - 1) / 2) * 3;
-        const elevacao = Math.abs(idx - (total - 1) / 2) * 3;
-        const semEp = !mostrandoMaoInimigo && (h.ep < c.custoEp);
-        const bloqueada = (!podeAgir || semEp) ? 'bloqueada' : '';
-
-        return `
-          <div class="carta-mao ${bloqueada}"
-               style="transform: rotate(${angulo}deg) translate3d(0, ${elevacao}px, 0); ${mostrandoMaoInimigo ? 'border-color:#dc2626;' : ''}"
-               onmouseenter="MotorAudioPirata.somHoverCarta(); if('${c.tipo}'==='ATAQUE') { cartaEmHoverEl = this; iniciarLoopCanvas(); }"
-               onmouseleave="cartaEmHoverEl = null;"
-               onclick="cartaEmHoverEl = null; aoClicarCarta('${c.id}', ${podeAgir}, ${mostrandoMaoInimigo})">
-            <div>
-              <div class="carta-mao-topo">
-                <span class="carta-mao-nome">${c.nome}</span>
-                <span class="carta-mao-custo" style="${mostrandoMaoInimigo ? 'background:radial-gradient(circle,#ef4444,#7f1d1d);' : ''}">${c.custoEp}</span>
-              </div>
-              <div class="carta-mao-arte">
-                ${c.imagemUrl
-                  ? `<img src="${c.imagemUrl}" alt="${c.nome}" onerror="this.parentElement.innerHTML='<span style=\\'font-size:1.85rem;\\'>${iconesTipo[c.tipo] || '🃏'}</span>'">`
-                  : `<span style="font-size:1.85rem;">${iconesTipo[c.tipo] || '🃏'}</span>`}
-              </div>
-              <span class="badge-tipo bg-${c.tipo}">${c.tipo}</span>
-            </div>
-            <p class="carta-mao-desc">${c.descricao}</p>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('lista-logs').innerHTML = (estadoAtual.logs || [])
-        .map(l => `<div class="log-item">${l}</div>`).join('');
+    async function removerInimigoMestre(inimigoId) {
+      await fetch('/api/jogo/mestre/remover-inimigo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ inimigoId })
+      });
+      await carregarEstado(true);
     }
 
-    async function aoClicarCarta(cartaId, podeAgir, isInimigoTurno) {
-      if (!podeAgir) return;
+    async function acaoMestreHeroi(acao) {
+      const frutaNome = acao === 'fruta' ? (prompt("Nome da Fruta do Poder:") || "Fruta Mística") : "";
+      await fetch('/api/jogo/mestre/heroi', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ personagemId: heroiSelecionadoId, acao, frutaNome })
+      });
+      await carregarEstado(true);
+    }
 
-      if (isInimigoTurno) {
-        const resp = await fetch('/api/jogo/mestre/jogar-carta-inimigo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            inimigoId: inimigoSelecionadoId,
-            cartaId: cartaId,
-            alvoId: heroiSelecionadoId
-          })
-        });
-        const res = await resp.json();
-        if (res.erro) alert(res.erro);
-      } else {
-        const resp = await fetch('/api/jogo/jogar', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            personagemId: heroiSelecionadoId,
-            cartaId: cartaId,
-            inimigoAlvoId: inimigoSelecionadoId
-          })
-        });
-        const res = await resp.json();
-        if (res.erro) alert(res.erro);
-      }
+    async function mudarCenario(cenario) {
+      await fetch('/api/jogo/mestre/cenario', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cenario })
+      });
       await carregarEstado(true);
     }
 
     function abrirModalSolicitarImproviso() {
-      MotorAudioPirata.somCliqueBotao();
       const h = estadoAtual.herois.find(item => item.id === heroiSelecionadoId) || estadoAtual.herois[0];
       document.getElementById('nome-pirata-improviso').textContent = h.nome;
-      document.getElementById('aviso-bonus-improviso-jogador').textContent = h.bonusImproviso > 0
-        ? `✨ Você possui +${h.bonusImproviso} de bônus acumulado de cartas para este improviso!`
-        : '';
       document.getElementById('texto-pedido-improviso').value = '';
       document.getElementById('modal-solicitar-improviso').style.display = 'flex';
     }
 
     function fecharModalImproviso() {
-      MotorAudioPirata.somCliqueBotao();
       document.getElementById('modal-solicitar-improviso').style.display = 'none';
     }
 
@@ -2983,91 +1956,13 @@
       await fetch('/api/jogo/mestre/improviso', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          personagemId: pirataId,
-          dadoFisico: dado,
-          atributo: atributo,
-          descricao: desc
-        })
+        body: JSON.stringify({ personagemId: pirataId, dadoFisico: dado, atributo, descricao: desc })
       });
       document.getElementById('mestre-imp-d20').value = '';
       await carregarEstado(true);
     }
 
-    async function ajustarEntidadeServidor(tipoAjuste, sinal) {
-      MotorAudioPirata.somCliqueBotao();
-      const qtd = Math.abs(parseInt(document.getElementById('mestre-valor-pv').value) || 0);
-      const valorFinal = (tipoAjuste === 'pv') ? (sinal * qtd) : sinal;
-
-      await fetch('/api/jogo/mestre/ajustar-entidade', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          alvoId: entidadeMestreId,
-          tipoAjuste: tipoAjuste,
-          valor: valorFinal
-        })
-      });
-      await carregarEstado(true);
-    }
-
-    async function encerrarTurno() {
-      MotorAudioPirata.somPassarTurno();
-      await fetch('/api/jogo/turno', { method: 'POST' });
-      await carregarEstado(true);
-    }
-
-    async function comprarLoja(item) {
-      MotorAudioPirata.somCliqueBotao();
-      const resp = await fetch('/api/jogo/loja', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ personagemId: heroiSelecionadoId, item })
-      });
-      const res = await resp.json();
-      if (res.erro) alert(res.erro);
-      await carregarEstado(true);
-    }
-
-    async function acaoMestreHeroi(acao) {
-      MotorAudioPirata.somCliqueBotao();
-      const frutaNome = acao === 'fruta' ? (prompt("Nome da Fruta do Poder:") || "Fruta Mística") : "";
-      await fetch('/api/jogo/mestre/heroi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ personagemId: heroiSelecionadoId, acao, frutaNome })
-      });
-      await carregarEstado(true);
-    }
-
-    async function mudarCenario(cenario) {
-      MotorAudioPirata.somCliqueBotao();
-      await fetch('/api/jogo/mestre/cenario', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cenario })
-      });
-      await carregarEstado(true);
-    }
-
-    async function invocarInimigo(limpar) {
-      MotorAudioPirata.somCliqueBotao();
-      const nome = document.getElementById('novo-ini-nome').value || "Corsário Sombrio";
-      const pv = document.getElementById('novo-ini-pv').value || 35;
-      const atk = document.getElementById('novo-ini-atk').value || 4;
-      const vlc = document.getElementById('novo-ini-vlc').value || 4;
-      const arquetipo = document.getElementById('novo-ini-arquetipo').value;
-
-      await fetch('/api/jogo/mestre/novo-inimigo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, pv, atk, def: 2, vlc, arquetipo, limpar })
-      });
-      await carregarEstado(true);
-    }
-
     function baixarSave() {
-      MotorAudioPirata.somCliqueBotao();
       if (!estadoAtual) return;
       const blob = new Blob([JSON.stringify(estadoAtual, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -3092,14 +1987,12 @@
     }
 
     async function resetarBatalha() {
-      MotorAudioPirata.somCliqueBotao();
+      if (!confirm("Tem certeza que deseja reiniciar toda a campanha para o estado inicial?")) return;
       localStorage.removeItem(CHAVE_SAVE);
       await fetch('/api/jogo/mestre/resetar', { method: 'POST' });
       await carregarEstado(true);
     }
 
-    atualizarBotoesAudio();
-    iniciarParticulasVivas();
     carregarEstado(true);
     setInterval(() => carregarEstado(false), 2000);
   </script>
