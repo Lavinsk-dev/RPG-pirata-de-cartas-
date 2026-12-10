@@ -257,6 +257,17 @@
 
     .playmat-personagem.ativo { opacity: 1; }
 
+    .playmat-personagem.playmat-inimigo {
+      background-size: cover;
+      background-position: center 32%;
+    }
+
+    .playmat-personagem.playmat-inimigo::after {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(8, 12, 20, 0.04) 0%, rgba(10, 14, 24, 0.34) 58%, rgba(6, 9, 16, 0.84) 92%),
+        linear-gradient(180deg, rgba(6, 10, 18, 0.55) 0%, rgba(6, 10, 18, 0.08) 42%, rgba(6, 8, 14, 0.86) 100%);
+    }
+
     #mesa-batalha.inspecionar-vitral .playmat-personagem::after { opacity: 0.10; }
     #mesa-batalha.inspecionar-vitral .coluna-comandantes,
     #mesa-batalha.inspecionar-vitral .campo-central,
@@ -1378,11 +1389,18 @@
   <script>
     const CHAVE_SAVE = "cronicas_sete_mares_deckbuilder_v1";
 
-    const PLAYMATS_PERSONAGENS = {
+  const PLAYMATS_PERSONAGENS = {
       lua: "/imagens/lua-vitral.jpg",
       kyan: "/imagens/kyan-vitral.jpg",
       zafira: "/imagens/zafira-vitral.jpg"
     };
+
+    const PLAYMAT_INIMIGO_PADRAO = "/imagens/Marinheiros.jpg";
+
+    [...Object.values(PLAYMATS_PERSONAGENS), PLAYMAT_INIMIGO_PADRAO].forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
 
     Object.values(PLAYMATS_PERSONAGENS).forEach(src => {
       const img = new Image();
@@ -1604,22 +1622,29 @@
 
       const emCombate = estadoAtual.faseJogo === "COMBATE";
       const turno = estadoAtual.turnoAtual;
-      const turnoId = (emCombate && turno && turno.tipo === "HEROI") ? turno.id : "";
+      const chavePlaymat = (emCombate && turno)
+        ? (turno.tipo === "HEROI" ? `HEROI_${turno.id}` : `INIMIGO_${turno.id}`)
+        : "";
 
-      if (turnoId === ultimoPlaymatTurnoId) return;
-      ultimoPlaymatTurnoId = turnoId;
+      if (chavePlaymat === ultimoPlaymatTurnoId) return;
+      ultimoPlaymatTurnoId = chavePlaymat;
 
-      const imagemPlaymat = PLAYMATS_PERSONAGENS[turnoId];
-      if (imagemPlaymat) {
-        playmatEl.style.backgroundImage = `url('${imagemPlaymat}')`;
+      if (emCombate && turno && turno.tipo === "HEROI" && PLAYMATS_PERSONAGENS[turno.id]) {
+        playmatEl.classList.remove("playmat-inimigo");
+        playmatEl.style.backgroundImage = `url('${PLAYMATS_PERSONAGENS[turno.id]}')`;
+        playmatEl.classList.add("ativo");
+        if (btnVitral) btnVitral.style.display = "inline-block";
+      } else if (emCombate && turno && turno.tipo === "INIMIGO") {
+        playmatEl.classList.add("playmat-inimigo");
+        playmatEl.style.backgroundImage = `url('${PLAYMAT_INIMIGO_PADRAO}')`;
         playmatEl.classList.add("ativo");
         if (btnVitral) btnVitral.style.display = "inline-block";
       } else {
-        playmatEl.classList.remove("ativo");
+        playmatEl.classList.remove("ativo", "playmat-inimigo");
         if (btnVitral) btnVitral.style.display = "none";
       }
     }
-
+    
     function alternarAutoTrocaTela() {
       autoTrocaTela = !autoTrocaTela;
       document.getElementById('btn-auto-troca').textContent = autoTrocaTela ? "🖥️ Mesa: ON" : "📱 Meu Pirata";
