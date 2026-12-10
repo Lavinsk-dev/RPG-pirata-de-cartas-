@@ -14,15 +14,15 @@ import java.util.stream.Collectors;
 public class JogoController {
 
     private final Map<String, Personagem> herois = new LinkedHashMap<>();
-    private final List> inimigos = new ArrayList<>();
-    private final List> ordemTurnos = new ArrayList<>();
+    private final List inimigos = new ArrayList<>();
+    private final List ordemTurnos = new ArrayList<>();
     private int indiceTurnoAtual = 0;
     private int numeroRodada = 1;
     private String faseJogo = "EXPLORACAO"; // EXPLORACAO, COMBATE, VITORIA, DERROTA
 
     private final List<String> logs = new ArrayList<>();
-    private final List> armadilhasAtivas = new ArrayList<>();
-    private final List> cartasNaMesa = new ArrayList<>();
+    private final List armadilhasAtivas = new ArrayList<>();
+    private final List cartasNaMesa = new ArrayList<>();
     private final Set<String> improvisosUsadosBatalha = new HashSet<>();
     private Map<String, Object> solicitacaoImprovisoAtiva = null;
     private Map<String, Object> eventoExploracaoAtivo = new LinkedHashMap<>();
@@ -434,7 +434,7 @@ public class JogoController {
             idAtual = ordemTurnos.get(indiceTurnoAtual).get("id").toString();
         }
 
-        List> novaFila = new ArrayList<>();
+        List novaFila = new ArrayList<>();
         for (Personagem p : herois.values()) {
             if (!p.isMortoNarrativo() && p.getPv() > 0) {
                 Map<String, Object> item = new LinkedHashMap<>();
@@ -682,7 +682,7 @@ public class JogoController {
         switch (carta.getTipo()) {
             case "ATAQUE" -> {
                 boolean isAoe = ef.startsWith("AOE_");
-                List> alvos = new ArrayList<>();
+                List alvos = new ArrayList<>();
                 if (isAoe) {
                     for (Map<String, Object> ini : inimigos) {
                         if ((int) ini.get("pv") > 0) alvos.add(ini);
@@ -1402,7 +1402,7 @@ public class JogoController {
 
         if (save.get("inimigos") instanceof List) {
             this.inimigos.clear();
-            List> listaIni = (List>) save.get("inimigos");
+            List listaIni = (List) save.get("inimigos");
             for (Map<String, Object> m : listaIni) {
                 String arq = String.valueOf(m.getOrDefault("arquetipo", "corsario"));
                 int atk = Integer.parseInt(m.get("atk").toString());
@@ -1411,7 +1411,7 @@ public class JogoController {
             }
         }
         if (save.get("herois") instanceof List) {
-            List> listaHerois = (List>) save.get("herois");
+            List listaHerois = (List) save.get("herois");
             for (Map<String, Object> dadosH : listaHerois) {
                 Personagem p = herois.get(dadosH.get("id").toString());
                 if (p != null) {
@@ -1431,7 +1431,7 @@ public class JogoController {
                     p.setPvAntesMorte(Integer.parseInt(dadosH.getOrDefault("pvAntesMorte", p.getPvMax()).toString()));
 
                     if (dadosH.get("baralho") instanceof List) {
-                        List> listaCartas = (List>) dadosH.get("baralho");
+                        List listaCartas = (List) dadosH.get("baralho");
                         if (!listaCartas.isEmpty()) {
                             p.getBaralho().clear();
                             for (Map<String, Object> cDados : listaCartas) {
